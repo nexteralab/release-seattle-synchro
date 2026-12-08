@@ -1,3 +1,14 @@
+/* TikTok Sans (OFL, ver public/fonts/TikTokSans-OFL.txt): títulos del sitio.
+   Variable (peso 300–900, ancho 75–150, tamaño óptico), recortada a latín. */
+@font-face {
+  font-family: 'TikTok Sans';
+  src: url('/fonts/TikTokSans-Variable.woff2') format('woff2-variations'), url('/fonts/TikTokSans-Variable.woff2') format('woff2');
+  font-weight: 300 900;
+  font-stretch: 75% 150%;
+  font-style: normal;
+  font-display: swap;
+}
+
 @font-face {
   font-family: 'Space Grotesk';
   src: url('./fonts/SpaceGrotesk-Light.woff') format('woff');
@@ -306,7 +317,7 @@
 
 @theme inline {
   --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-  --font-heading: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'TikTok Sans', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
 
   /* Brand colors — uso: bg-brand-navy, text-brand-green, etc. */
   --color-brand-navy: #0A0A67;
@@ -377,6 +388,12 @@
 
   html {
     @apply overflow-x-hidden;
+  }
+
+  /* Títulos del sitio en TikTok Sans; el cuerpo sigue en Space Grotesk.
+     En el admin manda .admin-surface (más abajo). */
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-heading);
   }
 
   body {
@@ -556,6 +573,9 @@
      que escribes se parezca a lo que se publica. */
   .admin-surface .tiptap {
     font-family: var(--font-sans);
+  }
+  .admin-surface .tiptap :is(h1, h2, h3, h4) {
+    font-family: var(--font-heading);
   }
 
   /* Cifras alineadas en columna: en tablas y KPIs los dígitos de ancho

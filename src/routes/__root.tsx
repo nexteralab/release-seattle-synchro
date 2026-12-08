@@ -34,6 +34,8 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
         rel: 'stylesheet',
         href: appCss,
       },
+      // Fuente de los títulos: se pide de una vez para que no salten de fuente al cargar.
+      { rel: 'preload', href: '/fonts/TikTokSans-Variable.woff2', as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
       // Google prefiere el icono más grande y cuadrado que encuentre, y prueba
       // /favicon.ico en la raíz aunque no esté enlazado. Por eso se declaran
       // todos y se enlaza el manifest.
