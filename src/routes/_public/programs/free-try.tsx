@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { getFreeTryData, FreeTryPage } from '#/features/programs/free-try'
+import { faqJsonLd } from '#/lib/seo'
 
 const SITE_URL = 'https://seattlesynchro.com'
 const PAGE_URL = `${SITE_URL}/programs/free-try`
@@ -54,7 +55,7 @@ const EVENT_JSONLD = JSON.stringify({
 
 export const Route = createFileRoute('/_public/programs/free-try')({
   loader: () => getFreeTryData(),
-  head: () => ({
+  head: ({ loaderData }) => ({
     meta: [
       { title: TITLE },
       { name: 'description', content: DESCRIPTION },
@@ -82,6 +83,7 @@ export const Route = createFileRoute('/_public/programs/free-try')({
         type: 'application/ld+json',
         children: EVENT_JSONLD,
       },
+      ...(loaderData?.faq.length ? [faqJsonLd(loaderData.faq)] : []),
     ],
   }),
   component: RouteComponent,

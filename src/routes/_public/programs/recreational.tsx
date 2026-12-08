@@ -1,5 +1,6 @@
 import { RecreationalPage, getRecreationalData } from "#/features/programs/recreational";
 import { createFileRoute } from "@tanstack/react-router";
+import { faqJsonLd } from "#/lib/seo";
 
 const SITE_URL = "https://seattlesynchro.com";
 const PAGE_URL = `${SITE_URL}/programs/recreational`;
@@ -30,7 +31,7 @@ const SCHEMA_JSONLD = JSON.stringify({
 });
 
 export const Route = createFileRoute("/_public/programs/recreational")({
-  head: () => ({
+  head: ({ loaderData }) => ({
     meta: [
       { title: TITLE },
       { name: "description", content: DESCRIPTION },
@@ -49,7 +50,10 @@ export const Route = createFileRoute("/_public/programs/recreational")({
       { name: "twitter:image", content: OG_IMAGE },
     ],
     links: [{ rel: "canonical", href: PAGE_URL }],
-    scripts: [{ type: "application/ld+json", children: SCHEMA_JSONLD }],
+    scripts: [
+      { type: "application/ld+json", children: SCHEMA_JSONLD },
+      ...(loaderData?.faq.items.length ? [faqJsonLd(loaderData.faq.items)] : []),
+    ],
   }),
   loader: () => getRecreationalData(),
   component: RouteComponent,

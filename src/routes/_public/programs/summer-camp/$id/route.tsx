@@ -1,5 +1,6 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { getLocation, LocationCampPage } from '#/features/programs/summer-camp'
+import { faqJsonLd } from '#/lib/seo'
 
 const SITE_URL = 'https://seattlesynchro.com'
 
@@ -57,7 +58,10 @@ export const Route = createFileRoute('/_public/programs/summer-camp/$id')({
         { property: 'og:site_name', content: 'Seattle Synchro' },
       ],
       links: [{ rel: 'canonical', href: url }],
-      scripts: [{ type: 'application/ld+json', children: JSON.stringify(jsonLd) }],
+      scripts: [
+        { type: 'application/ld+json', children: JSON.stringify(jsonLd) },
+        faqJsonLd(loc.faqs.map((f) => ({ question: f.q, answer: f.a }))),
+      ],
     }
   },
   component: RouteComponent,

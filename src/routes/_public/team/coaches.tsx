@@ -36,7 +36,7 @@ const SCHEMA_JSONLD = JSON.stringify({
 export const Route = createFileRoute("/_public/team/coaches")({
   loader: ({ context: { queryClient } }) =>
     queryClient.ensureQueryData(publicCoachesQueryOptions),
-  head: () => ({
+  head: ({ loaderData }) => ({
     meta: [
       { title: TITLE },
       { name: "description", content: DESCRIPTION },
@@ -55,7 +55,29 @@ export const Route = createFileRoute("/_public/team/coaches")({
       { name: "twitter:image", content: OG_IMAGE },
     ],
     links: [{ rel: "canonical", href: PAGE_URL }],
-    scripts: [{ type: "application/ld+json", children: SCHEMA_JSONLD }],
+    scripts: [
+      { type: "application/ld+json", children: SCHEMA_JSONLD },
+      ...(loaderData?.length
+        ? [{
+            type: "application/ld+json",
+            children: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": loaderData.map((c) => ({
+                "@type": "Person",
+                name: c.name,
+                jobTitle: c.title || undefined,
+                description: c.bio || undefined,
+                image: c.image_url || undefined,
+                knowsAbout: c.specialties.length ? c.specialties : undefined,
+                hasCredential: c.certifications.length
+                  ? c.certifications.map((name) => ({ "@type": "EducationalOccupationalCredential", name }))
+                  : undefined,
+                worksFor: { "@type": "SportsOrganization", name: "Seattle Synchro", url: SITE_URL },
+              })),
+            }),
+          }]
+        : []),
+    ],
   }),
   component: CoachesPage,
 });

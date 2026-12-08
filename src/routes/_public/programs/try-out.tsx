@@ -1,5 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { getTryOutData, TryOutPage } from '#/features/programs/try-out'
+import { FAQS } from '#/features/programs/try-out/components/TryOutFaq'
+import { faqJsonLd } from '#/lib/seo'
 
 const SITE_URL = 'https://seattlesynchro.com'
 const PAGE_URL = `${SITE_URL}/programs/try-out`
@@ -33,6 +35,7 @@ export const Route = createFileRoute('/_public/programs/try-out')({
       { name: 'twitter:image', content: OG_IMAGE },
     ],
     links: [{ rel: 'canonical', href: PAGE_URL }],
+    scripts: [faqJsonLd(FAQS.map(([question, answer]) => ({ question, answer })))],
   }),
   component: RouteComponent,
 })

@@ -1,0 +1,42 @@
+# Seattle Synchro
+
+> Seattle Synchro is the Pacific Northwest's premier artistic swimming (synchronized swimming) team, based in the Seattle/Bellevue area of Washington State since 2001. It offers competitive, recreational, beginner and summer camp programs for young athletes, plus free trial sessions and tryouts.
+
+Contact: info@seattlesynchro.com · https://seattlesynchro.com/contact-us
+
+## Programs
+
+- [Competitive](https://seattlesynchro.com/programs/competitive): Year-round training and competition for advanced artistic swimmers.
+- [Recreational](https://seattlesynchro.com/programs/recreational): Technique, fitness and friendships on a balanced training schedule.
+- [Beginner](https://seattlesynchro.com/programs/beginner): First steps in artistic swimming for new swimmers.
+- [Private Lessons](https://seattlesynchro.com/programs/private-lessons): One-on-one coaching.
+- [Elite Clinic](https://seattlesynchro.com/programs/elite-clinic): Intensive clinic with elite-level coaching.
+- [Summer Camp](https://seattlesynchro.com/programs/summer-camp): Summer artistic swimming camps in the Bellevue area.
+- [Free Try](https://seattlesynchro.com/programs/free-try): Free trial session for kids who want to try the sport.
+- [Try Out](https://seattlesynchro.com/programs/try-out): Tryouts for the Novice Team.
+- [Shows](https://seattlesynchro.com/programs/shows): Artistic swimming performances for events.
+
+## Team
+
+- [About Us](https://seattlesynchro.com/team/about-us): History, mission and values of the club.
+- [Coaches](https://seattlesynchro.com/team/coaches): The coaching staff and their experience.
+- [Blog](https://seattlesynchro.com/team/blog): Articles about training and artistic swimming.
+- [News](https://seattlesynchro.com/team/news): Competition results and team announcements.
+
+## Athletes
+
+- [Hall of Fame](https://seattlesynchro.com/athletes/hall-of-fame): Notable athletes from the club.
+- [Safety](https://seattlesynchro.com/athletes/safety): Athlete safety policies.
+- [Health](https://seattlesynchro.com/athletes/health): Health and wellness guidance.
+- [Knoxing](https://seattlesynchro.com/athletes/knoxing): How to prepare hair for competition with gelatin.
+- [Sport Psychology](https://seattlesynchro.com/athletes/sport-psychology): Mental training resources.
+
+## Booster
+
+- [Donate](https://seattlesynchro.com/booster/donate): Support the team with a donation.
+- [Fundraising](https://seattlesynchro.com/booster/fundraising): Fundraising opportunities.
+
+## Optional
+
+- [Contact](https://seattlesynchro.com/contact-us)
+- [Sitemap](https://seattlesynchro.com/sitemap-principal.xml)

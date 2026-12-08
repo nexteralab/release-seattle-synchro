@@ -4,7 +4,7 @@ import faqImage from '/images/programs/try-out/frequently.webp'
 
 const vp = { once: true, margin: '-40px' }
 
-const FAQS: [string, string][] = [
+export const FAQS: [string, string][] = [
   [
     'Is the tryout the same as signing up for the team?',
     "No. The tryout is a separate event that you register for and attend. It is how our coaches determine your athlete's level. Team enrollment happens afterward, once her placement is confirmed.",

@@ -4,7 +4,7 @@ import { Resend } from 'resend'
 import { env } from 'cloudflare:workers'
 
 const FROM = 'Seattle Synchro <support@thenexteralab.com>'
-const TO = 'coachpaty@seattlesynchro.com'
+const TO = 'info@seattlesynchro.com'
 
 let client: Resend | null = null
 
