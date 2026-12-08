@@ -9,6 +9,27 @@ npm install
 npm run dev
 ```
 
+## Usuario admin (login de /app)
+
+No hay registro público (Better Auth con `disableSignUp`). Los usuarios viven en D1
+(`seattle-synchro-db`): en local en `.wrangler/state/`, en producción en Cloudflare.
+
+- Admin local actual: `juan.gonzalez@pharmarket.co` (rol `admin`).
+- La contraseña **no se puede recuperar** (se guarda hasheada). Si se pierde, se resetea.
+
+```bash
+# Ver usuarios
+npx wrangler d1 execute seattle-synchro-db --local --command "SELECT email, role FROM user"
+
+# Crear usuario (admin por defecto; --role=user para editor)
+node scripts/create-admin.mjs <email> <password> "<Nombre>" [--role=admin|user] [--remote]
+
+# Resetear contraseña
+node scripts/create-admin.mjs <email> <nueva-password> --reset [--remote]
+```
+
+Sin `--remote` opera sobre la base local; con `--remote`, sobre producción.
+
 # Building For Production
 
 To build this application for production:
