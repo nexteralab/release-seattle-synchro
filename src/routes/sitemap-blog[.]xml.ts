@@ -20,7 +20,7 @@ export const Route = createFileRoute('/sitemap-blog.xml')({
 
         const result = await getPublishedPosts().catch(() => [])
 
-        const entries = result.map((post) => {
+        const entries = result.filter((post) => !post.noindex).map((post) => {
           const lastmod = post.published_at
             ? new Date(post.published_at).toISOString().split('T')[0]
             : today

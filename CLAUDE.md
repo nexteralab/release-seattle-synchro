@@ -861,25 +861,24 @@ src/routes/app/
 - **`create.tsx` = formulario nuevo**. Nunca `new.tsx`.
 - **`$id.tsx` o `$id/index.tsx` = formulario de edición**.
 - **`route.tsx`** solo si la sección necesita un layout propio (ej. sin `MainLayout`, con `AdminLayout` fijo).
-- Los sub-routes del form (`create`, `$id`) NO se envuelven en `MainLayout` — `PostFormPage` y similares manejan su propio layout de altura completa (`flex-1 min-h-0`).
+- Los sub-routes del form (`create`, `$id`) NO se envuelven en `MainLayout` — `ArticleEditor` y similares manejan su propio layout (ver abajo: un solo scroll).
 - El `index.tsx` de cada sección SÍ usa `MainLayout` para el padding y scroll estándar del admin.
 
-### Layout de páginas form (full-height, scroll aislado)
+### Layout de páginas form (un solo scroll)
 
-Las páginas de creación/edición necesitan este patrón para que solo el área del editor scrollee:
+El layout del admin (`#content`, `h-svh overflow-y-auto`) ya scrollea. Las páginas de creación/edición **no** deben abrir otro `overflow-y-auto` propio: sale una segunda barra de scroll. Se fija lo necesario con `sticky`:
 
 ```tsx
-// El componente de la página form:
-<div className="peer-[.header-fixed]/header:mt-16 flex flex-col flex-1 min-h-0">
-  <div className="shrink-0">          {/* Header fijo — nunca scrollea */}
-  <div className="flex flex-1 min-h-0">
-    <div className="flex-1 min-h-0 overflow-y-auto">  {/* ÚNICO área que scrollea */}
-    <div className="w-72 overflow-y-auto">             {/* Panel lateral independiente */}
-  </div>
+<div className="peer-[.header-fixed]/header:mt-16 flex flex-col">
+  <div className="sticky top-16 z-20 border-b bg-background">   {/* Header del form, pegado bajo la barra del admin */}
+  <form className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+    <div className="min-w-0 space-y-6">            {/* Contenido */}
+    <div className="lg:sticky lg:top-36 space-y-6"> {/* Lateral: Publish + Details */}
+  </form>
 </div>
 ```
 
-`min-h-0` en cada nivel es obligatorio — sin él el flex item no puede contraerse y la página entera crece.
+Referencia: `src/features/admin/components/ArticleEditor.tsx` (editor compartido de blog y news).
 
 ---
 

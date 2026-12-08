@@ -10,9 +10,11 @@ import type { NewsItem } from '../services/news.service'
 interface Props {
   item: NewsItem | null
   onClose: () => void
+  /** Tras borrar con éxito (p. ej. salir del editor). */
+  onDeleted?: () => void
 }
 
-export function DeleteNewsDialog({ item, onClose }: Props) {
+export function DeleteNewsDialog({ item, onClose, onDeleted }: Props) {
   const del = useDeleteNews()
 
   async function handleDelete() {
@@ -21,6 +23,7 @@ export function DeleteNewsDialog({ item, onClose }: Props) {
       await del.mutateAsync(item.id)
       toast.success('Announcement deleted')
       onClose()
+      onDeleted?.()
     } catch {
       toast.error('Could not delete announcement')
     }

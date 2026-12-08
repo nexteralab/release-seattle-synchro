@@ -13,6 +13,8 @@ import {
 
 interface Props {
   post: Post
+  /** Vista previa desde el admin: no cuenta en las analíticas. */
+  preview?: boolean
 }
 
 function fmtDate(dateStr: string | null): string {
@@ -24,8 +26,8 @@ function fmtDate(dateStr: string | null): string {
   })
 }
 
-export function BlogPostPage({ post }: Props) {
-  usePostAnalytics(post.id, 'blog')
+export function BlogPostPage({ post, preview = false }: Props) {
+  usePostAnalytics(preview ? '' : post.id, 'blog')
 
   return (
     <div className="w-full bg-white">
@@ -127,7 +129,7 @@ export function BlogPostPage({ post }: Props) {
             >
               <img
                 src={post.cover_url}
-                alt={post.title}
+                alt={post.cover_alt || post.title}
                 className="w-full h-full object-cover"
               />
             </motion.div>

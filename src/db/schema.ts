@@ -18,6 +18,7 @@ export const posts = sqliteTable('posts', {
   content: text('content').notNull().default(''),
 
   cover_url: text('cover_url'),
+  cover_alt: text('cover_alt').notNull().default(''),
 
   author: text('author').notNull().default(''),
   user_id: text('user_id'),
@@ -25,6 +26,9 @@ export const posts = sqliteTable('posts', {
   tags: text('tags', { mode: 'json' }).$type<string[]>().notNull().default([]),
   meta_title: text('meta_title'),
   meta_description: text('meta_description'),
+  og_image: text('og_image').notNull().default(''),
+  noindex: integer('noindex', { mode: 'boolean' }).notNull().default(false),
+  json_ld: text('json_ld').notNull().default(''), // JSON-LD extra (objeto o array), texto crudo
 
   read_time_minutes: integer('read_time_minutes'),
 
@@ -51,6 +55,7 @@ export const news = sqliteTable('news', {
   content: text('content').notNull().default(''),
 
   cover_url: text('cover_url'),
+  cover_alt: text('cover_alt').notNull().default(''),
   category: text('category'),
 
   author: text('author').notNull().default(''),
@@ -59,6 +64,9 @@ export const news = sqliteTable('news', {
   tags: text('tags', { mode: 'json' }).$type<string[]>().notNull().default([]),
   meta_title: text('meta_title'),
   meta_description: text('meta_description'),
+  og_image: text('og_image').notNull().default(''),
+  noindex: integer('noindex', { mode: 'boolean' }).notNull().default(false),
+  json_ld: text('json_ld').notNull().default(''), // JSON-LD extra (objeto o array), texto crudo
 
   read_time_minutes: integer('read_time_minutes'),
 

@@ -1,5 +1,5 @@
 import { createServerFn } from '@tanstack/react-start'
-import { and, desc, eq } from 'drizzle-orm'
+import { and, desc, eq, lte } from 'drizzle-orm'
 import { db } from '#/db'
 import { news } from '#/db/schema'
 import type { NewsItem } from '#/features/admin/news/services/news.service'
@@ -12,6 +12,8 @@ const listFn = createServerFn({ method: 'GET' }).handler(() =>
       slug: news.slug,
       excerpt: news.excerpt,
       cover_url: news.cover_url,
+      cover_alt: news.cover_alt,
+      noindex: news.noindex,
       category: news.category,
       author: news.author,
       tags: news.tags,
@@ -20,7 +22,7 @@ const listFn = createServerFn({ method: 'GET' }).handler(() =>
       created_at: news.created_at,
     })
     .from(news)
-    .where(eq(news.published, true))
+    .where(and(eq(news.published, true), lte(news.published_at, new Date().toISOString())))
     .orderBy(desc(news.published_at))
     .all(),
 )
@@ -31,7 +33,7 @@ const bySlugFn = createServerFn({ method: 'GET' })
     const row = await db
       .select()
       .from(news)
-      .where(and(eq(news.slug, data), eq(news.published, true)))
+      .where(and(eq(news.slug, data), eq(news.published, true), lte(news.published_at, new Date().toISOString())))
       .get()
     return row ?? null
   })

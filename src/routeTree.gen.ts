@@ -74,6 +74,7 @@ import { Route as PublicAthletesHallOfFameRouteImport } from './routes/_public/a
 import { Route as PublicTeamNewsIndexRouteImport } from './routes/_public/team/news/index'
 import { Route as PublicTeamBlogIndexRouteImport } from './routes/_public/team/blog/index'
 import { Route as PublicProgramsSummerCampIndexRouteImport } from './routes/_public/programs/summer-camp/index'
+import { Route as AppBlogsPreviewPostIdRouteImport } from './routes/app/blogs.preview.$postId'
 import { Route as PublicTeamNewsSlugRouteImport } from './routes/_public/team/news/$slug'
 import { Route as PublicTeamBlogSlugRouteImport } from './routes/_public/team/blog/$slug'
 import { Route as PublicProgramsSummerCampIdRouteRouteImport } from './routes/_public/programs/summer-camp/$id/route'
@@ -410,6 +411,11 @@ const PublicProgramsSummerCampIndexRoute =
     path: '/programs/summer-camp/',
     getParentRoute: () => PublicRoute,
   } as any)
+const AppBlogsPreviewPostIdRoute = AppBlogsPreviewPostIdRouteImport.update({
+  id: '/preview/$postId',
+  path: '/preview/$postId',
+  getParentRoute: () => AppBlogsRoute,
+} as any)
 const PublicTeamNewsSlugRoute = PublicTeamNewsSlugRouteImport.update({
   id: '/team/news/$slug',
   path: '/team/news/$slug',
@@ -492,6 +498,7 @@ export interface FileRoutesByFullPath {
   '/programs/summer-camp/$id': typeof PublicProgramsSummerCampIdRouteRoute
   '/team/blog/$slug': typeof PublicTeamBlogSlugRoute
   '/team/news/$slug': typeof PublicTeamNewsSlugRoute
+  '/app/blogs/preview/$postId': typeof AppBlogsPreviewPostIdRoute
   '/programs/summer-camp/': typeof PublicProgramsSummerCampIndexRoute
   '/team/blog/': typeof PublicTeamBlogIndexRoute
   '/team/news/': typeof PublicTeamNewsIndexRoute
@@ -555,6 +562,7 @@ export interface FileRoutesByTo {
   '/programs/summer-camp/$id': typeof PublicProgramsSummerCampIdRouteRoute
   '/team/blog/$slug': typeof PublicTeamBlogSlugRoute
   '/team/news/$slug': typeof PublicTeamNewsSlugRoute
+  '/app/blogs/preview/$postId': typeof AppBlogsPreviewPostIdRoute
   '/programs/summer-camp': typeof PublicProgramsSummerCampIndexRoute
   '/team/blog': typeof PublicTeamBlogIndexRoute
   '/team/news': typeof PublicTeamNewsIndexRoute
@@ -626,6 +634,7 @@ export interface FileRoutesById {
   '/_public/programs/summer-camp/$id': typeof PublicProgramsSummerCampIdRouteRoute
   '/_public/team/blog/$slug': typeof PublicTeamBlogSlugRoute
   '/_public/team/news/$slug': typeof PublicTeamNewsSlugRoute
+  '/app/blogs/preview/$postId': typeof AppBlogsPreviewPostIdRoute
   '/_public/programs/summer-camp/': typeof PublicProgramsSummerCampIndexRoute
   '/_public/team/blog/': typeof PublicTeamBlogIndexRoute
   '/_public/team/news/': typeof PublicTeamNewsIndexRoute
@@ -697,6 +706,7 @@ export interface FileRouteTypes {
     | '/programs/summer-camp/$id'
     | '/team/blog/$slug'
     | '/team/news/$slug'
+    | '/app/blogs/preview/$postId'
     | '/programs/summer-camp/'
     | '/team/blog/'
     | '/team/news/'
@@ -760,6 +770,7 @@ export interface FileRouteTypes {
     | '/programs/summer-camp/$id'
     | '/team/blog/$slug'
     | '/team/news/$slug'
+    | '/app/blogs/preview/$postId'
     | '/programs/summer-camp'
     | '/team/blog'
     | '/team/news'
@@ -830,6 +841,7 @@ export interface FileRouteTypes {
     | '/_public/programs/summer-camp/$id'
     | '/_public/team/blog/$slug'
     | '/_public/team/news/$slug'
+    | '/app/blogs/preview/$postId'
     | '/_public/programs/summer-camp/'
     | '/_public/team/blog/'
     | '/_public/team/news/'
@@ -1310,6 +1322,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicProgramsSummerCampIndexRouteImport
       parentRoute: typeof PublicRoute
     }
+    '/app/blogs/preview/$postId': {
+      id: '/app/blogs/preview/$postId'
+      path: '/preview/$postId'
+      fullPath: '/app/blogs/preview/$postId'
+      preLoaderRoute: typeof AppBlogsPreviewPostIdRouteImport
+      parentRoute: typeof AppBlogsRoute
+    }
     '/_public/team/news/$slug': {
       id: '/_public/team/news/$slug'
       path: '/team/news/$slug'
@@ -1361,12 +1380,14 @@ interface AppBlogsRouteChildren {
   AppBlogsPostIdRoute: typeof AppBlogsPostIdRoute
   AppBlogsNewRoute: typeof AppBlogsNewRoute
   AppBlogsIndexRoute: typeof AppBlogsIndexRoute
+  AppBlogsPreviewPostIdRoute: typeof AppBlogsPreviewPostIdRoute
 }
 
 const AppBlogsRouteChildren: AppBlogsRouteChildren = {
   AppBlogsPostIdRoute: AppBlogsPostIdRoute,
   AppBlogsNewRoute: AppBlogsNewRoute,
   AppBlogsIndexRoute: AppBlogsIndexRoute,
+  AppBlogsPreviewPostIdRoute: AppBlogsPreviewPostIdRoute,
 }
 
 const AppBlogsRouteWithChildren = AppBlogsRoute._addFileChildren(

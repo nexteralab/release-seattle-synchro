@@ -52,7 +52,9 @@ export function AdminLayout({ children }: { children?: React.ReactNode }) {
           'peer-data-[state=collapsed]:w-[calc(100%-var(--sidebar-width-icon)-1rem)]',
           'peer-data-[state=expanded]:w-[calc(100%-var(--sidebar-width))]',
           'sm:transition-[width] sm:duration-200 sm:ease-linear',
-          'flex h-svh flex-col overflow-y-auto',
+          // relative: los inputs ocultos (absolute) de Switch/Checkbox/Select quedan dentro de este scroll
+          // y no alargan la página entera (segunda barra de scroll).
+          'relative flex h-svh flex-col overflow-y-auto',
           'group-data-[scroll-locked=1]/body:h-full',
           'has-[main.fixed-main]:group-data-[scroll-locked=1]/body:h-svh'
         )}

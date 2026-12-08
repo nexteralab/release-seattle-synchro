@@ -20,7 +20,7 @@ export const Route = createFileRoute('/sitemap-news.xml')({
 
         const result = await getPublishedNews().catch(() => [])
 
-        const entries = result.map((item) => {
+        const entries = result.filter((item) => !item.noindex).map((item) => {
           const lastmod = item.published_at
             ? new Date(item.published_at).toISOString().split('T')[0]
             : today

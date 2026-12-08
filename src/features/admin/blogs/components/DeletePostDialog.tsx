@@ -10,9 +10,11 @@ import type { Post } from '../services/posts.service'
 interface Props {
   post: Post | null
   onClose: () => void
+  /** Tras borrar con éxito (p. ej. salir del editor). */
+  onDeleted?: () => void
 }
 
-export function DeletePostDialog({ post, onClose }: Props) {
+export function DeletePostDialog({ post, onClose, onDeleted }: Props) {
   const del = useDeletePost()
 
   async function handleDelete() {
@@ -20,6 +22,7 @@ export function DeletePostDialog({ post, onClose }: Props) {
     try {
       await del.mutateAsync(post.id)
       toast.success('Post deleted')
+      onDeleted?.()
     } catch {
       toast.error('Could not delete post')
     } finally {

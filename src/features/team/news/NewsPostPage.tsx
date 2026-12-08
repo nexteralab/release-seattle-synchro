@@ -133,7 +133,7 @@ export function NewsPostPage({ news }: Props) {
             >
               <img
                 src={news.cover_url}
-                alt={news.title}
+                alt={news.cover_alt || news.title}
                 className="w-full h-full object-cover"
               />
             </motion.div>

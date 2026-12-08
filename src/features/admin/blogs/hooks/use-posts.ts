@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   getPosts, createPost, updatePost, deletePost,
-  type PostInsert, type PostUpdate,
+  type Post, type PostInsert, type PostUpdate,
 } from '../services/posts.service'
 
 const QK = ['posts']
@@ -14,7 +14,11 @@ export function useCreatePost() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: (payload: PostInsert) => createPost(payload),
-    onSuccess: () => qc.invalidateQueries({ queryKey: QK }),
+    // En caché ya: el editor navega a /app/blogs/<id> y lo busca en esta lista.
+    onSuccess: (row) => {
+      qc.setQueryData<Post[]>(QK, (old) => (old ? [row, ...old] : old))
+      qc.invalidateQueries({ queryKey: QK })
+    },
   })
 }
 

@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { useReactTable, getCoreRowModel, flexRender, type ColumnDef } from '@tanstack/react-table'
-import { Pencil, Trash2, Globe, FileText } from 'lucide-react'
+import { Link } from '@tanstack/react-router'
+import { Eye, Pencil, Trash2, Globe, FileText } from 'lucide-react'
 import { Badge } from '#/components/ui/badge'
 import { usePosts } from '../hooks/use-posts'
 import type { Post } from '../services/posts.service'
@@ -109,6 +110,10 @@ export function PostList({ onEdit, onDelete }: Props) {
         const p = row.original
         return (
           <div className="flex items-center gap-0.5 justify-end pr-2">
+            <Link to="/app/blogs/preview/$postId" params={{ postId: p.id }} aria-label="Preview post"
+              className="p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">
+              <Eye size={13} />
+            </Link>
             <button onClick={() => onEdit(p)}
               className="p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">
               <Pencil size={13} />

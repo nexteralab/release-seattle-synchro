@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { newsBySlugQueryOptions, useNewsBySlug } from '#/features/team/news/hooks/use-news-posts'
 import { NewsPostPage } from '#/features/team/news/NewsPostPage'
+import { postJsonLd } from '#/features/team/blog/post-schema'
 
 const SITE_URL = 'https://seattlesynchro.com'
 const FALLBACK_IMAGE = `${SITE_URL}/images/header.png`
@@ -16,8 +17,9 @@ export const Route = createFileRoute('/_public/team/news/$slug')({
     const url = `${SITE_URL}/team/news/${params.slug}`
     const title = news?.meta_title || news?.title || 'News'
     const description = news?.meta_description || news?.excerpt || FALLBACK_DESCRIPTION
-    const image = news?.cover_url || FALLBACK_IMAGE
-    const fullTitle = news ? `${title} | Seattle Synchro` : 'News Not Found | Seattle Synchro'
+    const image = news?.og_image || news?.cover_url || FALLBACK_IMAGE
+    // El SEO title puede traer ya la marca: no duplicarla.
+    const fullTitle = !news ? 'News Not Found | Seattle Synchro' : /seattle synchro/i.test(title) ? title : `${title} | Seattle Synchro`
     const tagKeywords = Array.isArray(news?.tags) && news.tags.length
       ? news.tags.join(', ')
       : ''
@@ -26,36 +28,14 @@ export const Route = createFileRoute('/_public/team/news/$slug')({
       .join(', ')
 
     const articleJsonLd = news
-      ? JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'NewsArticle',
-          headline: news.title,
-          description,
-          url,
-          image,
-          inLanguage: 'en-US',
-          datePublished: news.published_at ?? undefined,
-          dateModified: news.updated_at ?? news.published_at ?? undefined,
-          articleSection: news.category ?? undefined,
-          author: news.author
-            ? { '@type': 'Person', name: news.author }
-            : { '@type': 'SportsOrganization', name: 'Seattle Synchro' },
-          publisher: {
-            '@type': 'SportsOrganization',
-            name: 'Seattle Synchro',
-            url: SITE_URL,
-            logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` },
-          },
-          mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-          keywords: tagKeywords || undefined,
-        })
+      ? JSON.stringify(postJsonLd({ ...news, description, tags: news.tags ?? [], kind: 'news' }))
       : null
 
     return {
       meta: [
         { title: fullTitle },
         { name: 'description', content: description },
-        { name: 'robots', content: news ? 'index, follow' : 'noindex, follow' },
+        { name: 'robots', content: news && !news.noindex ? 'index, follow' : 'noindex, follow' },
         { name: 'keywords', content: keywords },
         { property: 'og:title', content: title },
         { property: 'og:description', content: description },

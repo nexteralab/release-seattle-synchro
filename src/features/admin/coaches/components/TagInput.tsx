@@ -44,13 +44,13 @@ export function TagInput({ label, placeholder = 'Type and press Enter', tags, on
             {tags.map(tag => (
               <span
                 key={tag}
-                className="inline-flex items-center gap-1 bg-secondary/10 text-secondary dark:bg-secondary/20 dark:text-secondary-foreground text-[12px] font-medium px-2.5 py-0.5 rounded-[4px]"
+                className="inline-flex items-center gap-1 bg-muted text-foreground text-[12px] font-medium px-2.5 py-0.5 rounded-[4px]"
               >
                 {tag}
                 <button
                   type="button"
                   onClick={() => removeTag(tag)}
-                  className="text-secondary/50 hover:text-secondary transition-colors"
+                  className="text-muted-foreground hover:text-foreground transition-colors"
                   aria-label={`Remove ${tag}`}
                 >
                   <X size={11} strokeWidth={2.5} />

@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { postBySlugQueryOptions, usePostBySlug } from '#/features/team/blog/hooks/use-blog-posts'
 import { BlogPostPage } from '#/features/team/blog/BlogPostPage'
+import { postJsonLd } from '#/features/team/blog/post-schema'
 
 const SITE_URL = 'https://seattlesynchro.com'
 const FALLBACK_IMAGE = `${SITE_URL}/images/header.png`
@@ -16,43 +17,23 @@ export const Route = createFileRoute('/_public/team/blog/$slug')({
     const url = `${SITE_URL}/team/blog/${params.slug}`
     const title = post?.meta_title || post?.title || 'Blog Post'
     const description = post?.meta_description || post?.excerpt || FALLBACK_DESCRIPTION
-    const image = post?.cover_url || FALLBACK_IMAGE
-    const fullTitle = post ? `${title} | Seattle Synchro` : 'Post Not Found | Seattle Synchro'
+    const image = post?.og_image || post?.cover_url || FALLBACK_IMAGE
+    // El SEO title puede traer ya la marca: no duplicarla.
+    const fullTitle = !post ? 'Post Not Found | Seattle Synchro' : /seattle synchro/i.test(title) ? title : `${title} | Seattle Synchro`
     const tagKeywords = Array.isArray(post?.tags) && post.tags.length
       ? post.tags.join(', ')
       : ''
     const keywords = tagKeywords ? `${tagKeywords}, ${BASE_KEYWORDS}` : BASE_KEYWORDS
 
     const articleJsonLd = post
-      ? JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'BlogPosting',
-          headline: post.title,
-          description,
-          url,
-          image,
-          inLanguage: 'en-US',
-          datePublished: post.published_at ?? undefined,
-          dateModified: post.updated_at ?? post.published_at ?? undefined,
-          author: post.author
-            ? { '@type': 'Person', name: post.author }
-            : { '@type': 'SportsOrganization', name: 'Seattle Synchro' },
-          publisher: {
-            '@type': 'SportsOrganization',
-            name: 'Seattle Synchro',
-            url: SITE_URL,
-            logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` },
-          },
-          mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-          keywords: tagKeywords || undefined,
-        })
+      ? JSON.stringify(postJsonLd({ ...post, description, tags: post.tags ?? [] }))
       : null
 
     return {
       meta: [
         { title: fullTitle },
         { name: 'description', content: description },
-        { name: 'robots', content: post ? 'index, follow' : 'noindex, follow' },
+        { name: 'robots', content: post && !post.noindex ? 'index, follow' : 'noindex, follow' },
         { name: 'keywords', content: keywords },
         { property: 'og:title', content: title },
         { property: 'og:description', content: description },

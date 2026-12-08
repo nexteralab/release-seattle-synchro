@@ -83,7 +83,7 @@ function FeaturedNews({ news }: { news: NewsItem }) {
             {news.cover_url ? (
               <img
                 src={news.cover_url}
-                alt={news.title}
+                alt={news.cover_alt || news.title}
                 className="w-full h-[500px] object-cover"
               />
             ) : (
@@ -160,7 +160,7 @@ function NewsCard({ news }: { news: NewsItem }) {
           {news.cover_url ? (
             <img
               src={news.cover_url}
-              alt={news.title}
+              alt={news.cover_alt || news.title}
               className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
               loading="lazy"
             />
