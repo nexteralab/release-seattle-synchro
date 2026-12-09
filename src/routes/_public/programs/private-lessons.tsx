@@ -1,4 +1,6 @@
-import PrivateLessonsPage from "#/features/programs/private-lessons";
+import { PageBlocks } from "#/features/site-blocks/page-blocks";
+import { loadPageBlocks } from "#/features/site-blocks/designs";
+import { usePageDraft } from "#/features/site-blocks/preview";
 import { createFileRoute } from "@tanstack/react-router";
 
 const SITE_URL = "https://seattlesynchro.com";
@@ -51,5 +53,11 @@ export const Route = createFileRoute("/_public/programs/private-lessons")({
     links: [{ rel: "canonical", href: PAGE_URL }],
     scripts: [{ type: "application/ld+json", children: SCHEMA_JSONLD }],
   }),
-  component: () => <PrivateLessonsPage />,
+  // Secciones de Admin › Pages (sin editar = el diseño de siempre).
+  loader: () => loadPageBlocks("/programs/private-lessons"),
+  component: RouteComponent,
 });
+
+function RouteComponent() {
+  return <PageBlocks blocks={usePageDraft("/programs/private-lessons", Route.useLoaderData())} />;
+}

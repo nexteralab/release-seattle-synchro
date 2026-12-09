@@ -1,4 +1,7 @@
-import { RecreationalPage, getRecreationalData } from "#/features/programs/recreational";
+import { PageBlocks } from "#/features/site-blocks/page-blocks";
+import { loadPageBlocks } from "#/features/site-blocks/designs";
+import { usePageDraft } from "#/features/site-blocks/preview";
+import type { PageBlock } from "#/lib/page-blocks";
 import { createFileRoute } from "@tanstack/react-router";
 import { faqJsonLd } from "#/lib/seo";
 
@@ -30,6 +33,12 @@ const SCHEMA_JSONLD = JSON.stringify({
   audience: { "@type": "Audience", audienceType: "Recreational swimmers" },
 });
 
+/** Preguntas del bloque de FAQ visible (para el JSON-LD de Google). */
+function faqItems(blocks: PageBlock[] | undefined) {
+  const faq = blocks?.find((b) => b.type === ("recreationalFaq" as PageBlock["type"]) && !b.hidden);
+  return ((faq?.props.items ?? []) as { question: string; answer: string }[]).filter((i) => i.question && i.answer);
+}
+
 export const Route = createFileRoute("/_public/programs/recreational")({
   head: ({ loaderData }) => ({
     meta: [
@@ -52,14 +61,14 @@ export const Route = createFileRoute("/_public/programs/recreational")({
     links: [{ rel: "canonical", href: PAGE_URL }],
     scripts: [
       { type: "application/ld+json", children: SCHEMA_JSONLD },
-      ...(loaderData?.faq.items.length ? [faqJsonLd(loaderData.faq.items)] : []),
+      ...(faqItems(loaderData).length ? [faqJsonLd(faqItems(loaderData))] : []),
     ],
   }),
-  loader: () => getRecreationalData(),
+  // Secciones de Admin › Pages (sin editar = lo publicado en config['recreational']).
+  loader: () => loadPageBlocks("/programs/recreational"),
   component: RouteComponent,
 });
 
 function RouteComponent() {
-  const data = Route.useLoaderData();
-  return <RecreationalPage data={data} />;
+  return <PageBlocks blocks={usePageDraft("/programs/recreational", Route.useLoaderData())} />;
 }

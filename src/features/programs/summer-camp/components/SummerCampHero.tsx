@@ -11,7 +11,7 @@ const HERO_IMAGE_FALLBACK =
 // La imagen va contenida como en FreeTryHero — con margen, esquinas redondeadas
 // y sin ocupar la pantalla entera — pero el texto sigue dentro de la imagen y
 // centrado, no debajo.
-export function SummerCampHero({ hero }: { hero: SummerCampHeroContent }) {
+export function SummerCampHero({ hero, alt = 'Artistic swimming coach training kids poolside' }: { hero: SummerCampHeroContent; alt?: string }) {
   return (
     <section className="bg-white" aria-label="Summer Camp hero">
       <div className="p-6 pt-10 md:p-12 md:px-20 md:pt-16">
@@ -19,7 +19,7 @@ export function SummerCampHero({ hero }: { hero: SummerCampHeroContent }) {
           <img
             // Sin imagen propia en base, se usa la del bundle.
             src={hero.image || heroImage}
-            alt="Artistic swimming coach training kids poolside"
+            alt={alt}
             className="absolute inset-0 w-full h-full object-cover"
             onError={(e) => {
               e.currentTarget.src = HERO_IMAGE_FALLBACK

@@ -3,12 +3,21 @@ import { EliteClinicOverview } from '#/features/programs/elite-clinic/components
 import { EliteClinicDetails } from '#/features/programs/elite-clinic/components/EliteClinicDetails'
 import { EliteClinicCoaches } from '#/features/programs/elite-clinic/components/EliteClinicCoaches'
 import type { EliteClinicData } from '#/features/programs/elite-clinic/types'
+import {
+  eliteClinicLayout,
+  type EliteClinicCoachesProps,
+  type EliteClinicDetailsProps,
+  type EliteClinicHeroProps,
+  type EliteClinicOverviewProps,
+} from '#/lib/page-blocks/programs/elite-clinic'
 
 interface Props {
   data: EliteClinicData
 }
 
 export function EliteClinicPreview({ data }: Props) {
+  // Mismas props que arma la página pública desde config['elite-clinic'].
+  const [hero, overview, details, coaches] = eliteClinicLayout(data).map((b) => b.props)
   // self-start: sin esto el panel es un flex item con align-items:stretch y
   // toma la altura de la fila (la del formulario), no la suya.
   return (
@@ -25,10 +34,10 @@ export function EliteClinicPreview({ data }: Props) {
       {/* Sin overflow-y propio: el preview se mueve con el scroll principal del admin. */}
       <div className="overflow-x-hidden">
         <div className="brand-surface" style={{ zoom: '0.42' }}>
-          <EliteClinicHero data={data} />
-          <EliteClinicOverview data={data} />
-          <EliteClinicDetails data={data} />
-          <EliteClinicCoaches data={data} />
+          <EliteClinicHero {...(hero as EliteClinicHeroProps)} />
+          <EliteClinicOverview {...(overview as EliteClinicOverviewProps)} />
+          <EliteClinicDetails {...(details as EliteClinicDetailsProps)} />
+          <EliteClinicCoaches {...(coaches as EliteClinicCoachesProps)} />
         </div>
       </div>
     </div>

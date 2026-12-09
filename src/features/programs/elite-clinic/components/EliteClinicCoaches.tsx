@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import type { EliteClinicData } from '../types'
+import type { EliteClinicCoachesProps } from '#/lib/page-blocks/programs/elite-clinic'
 
 const transition = { duration: 0.35, ease: [0.35, 0.85, 0.25, 1] as [number, number, number, number] }
 const viewport = { once: true, margin: '-60px' }
@@ -9,13 +9,9 @@ const itemVariants = {
   visible: { opacity: 1, y: 0, transition },
 }
 
-interface Props {
-  data: EliteClinicData
-}
-
-export function EliteClinicCoaches({ data }: Props) {
-  const headCoaches = data.coaches.filter((c) => c.role.toLowerCase().includes('head'))
-  const assistantCoaches = data.coaches.filter((c) => !c.role.toLowerCase().includes('head'))
+export function EliteClinicCoaches({ heading, kicker, assistantsLabel, coaches }: EliteClinicCoachesProps) {
+  const headCoaches = coaches.filter((c) => c.role.toLowerCase().includes('head'))
+  const assistantCoaches = coaches.filter((c) => !c.role.toLowerCase().includes('head'))
 
   return (
     <section
@@ -30,7 +26,7 @@ export function EliteClinicCoaches({ data }: Props) {
           transition={transition}
           className="font-bold text-secondary text-[30px] md:text-[48px] tracking-[-2.4px] uppercase mb-3"
         >
-          Coaching Staff
+          {heading}
         </motion.h2>
         <motion.p
           whileInView={{ opacity: [0, 1], x: [-40, 0] }}
@@ -38,7 +34,7 @@ export function EliteClinicCoaches({ data }: Props) {
           transition={{ ...transition, delay: 0.05 }}
           className="font-bold text-secondary text-[12px] md:text-[14px] tracking-[1.4px] uppercase mb-12"
         >
-          Top-level coaches from around the world
+          {kicker}
         </motion.p>
 
         <motion.div
@@ -62,7 +58,7 @@ export function EliteClinicCoaches({ data }: Props) {
             className="mt-10"
           >
             <p className="font-bold text-secondary text-[12px] md:text-[14px] tracking-[1.4px] uppercase mb-5">
-              Assistant Coaches
+              {assistantsLabel}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {assistantCoaches.map((coach) => (

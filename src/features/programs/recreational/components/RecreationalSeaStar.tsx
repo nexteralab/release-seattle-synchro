@@ -1,10 +1,30 @@
 import type { RecreationalProgram } from '../types'
 
-interface Props {
-  program: RecreationalProgram
+/** Títulos fijos de la tarjeta de detalles (editables desde el constructor). */
+export interface RecreationalProgramLabels {
+  details: string
+  ages: string
+  coach: string
+  schedule: string
+  duration: string
+  cost: string
 }
 
-export function RecreationalSharksMermaids({ program }: Props) {
+const LABELS: RecreationalProgramLabels = {
+  details: 'Program Details',
+  ages: 'Ages',
+  coach: 'Coach',
+  schedule: 'Workout Days / Times',
+  duration: 'Duration',
+  cost: 'Cost',
+}
+
+interface Props {
+  program: RecreationalProgram
+  labels?: RecreationalProgramLabels
+}
+
+export function RecreationalSharksMermaids({ program, labels = LABELS }: Props) {
   return (
     <section id="sharks-mermaids" className="p-6 md:px-12 lg:p-20 bg-[#F5F5F5] scroll-mt-24" aria-labelledby="sharks-mermaids-heading">
       <div className="max-w-screen-lg mx-auto space-y-12">
@@ -16,14 +36,15 @@ export function RecreationalSharksMermaids({ program }: Props) {
             >
               {program.name}
             </h2>
-            <a
-              href={program.register_url}
-              target="_blank"
-              rel="noopener"
-              className="bg-secondary text-primary rounded-full px-10 py-4 font-bold text-[14px] tracking-[1.4px] uppercase hover:bg-secondary hover:text-white transition-colors"
-            >
-              {program.register_label}
-            </a>
+            {program.register_label && (
+              <a
+                href={program.register_url}
+                {...(/^https?:/i.test(program.register_url) ? { target: '_blank', rel: 'noopener' } : {})}
+                className="bg-secondary text-primary rounded-full px-10 py-4 font-bold text-[14px] tracking-[1.4px] uppercase hover:bg-secondary hover:text-white transition-colors"
+              >
+                {program.register_label}
+              </a>
+            )}
           </div>
           <p className="text-[#737373] text-[16px] md:text-[18px] leading-[26px] max-w-3xl">
             {program.description}
@@ -33,14 +54,14 @@ export function RecreationalSharksMermaids({ program }: Props) {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <div className="bg-white rounded-3xl p-6 md:p-10 shadow-[0_1px_3px_rgba(0,0,0,0.1)]">
             <h3 className="font-bold text-secondary text-[14px] tracking-[1.4px] uppercase mb-8">
-              Program Details
+              {labels.details}
             </h3>
             <div className="space-y-6">
-              <DetailItem label="Ages" value={program.ages} />
-              <DetailItem label="Coach" value={program.coach} />
+              <DetailItem label={labels.ages} value={program.ages} />
+              <DetailItem label={labels.coach} value={program.coach} />
               <div>
                 <h4 className="font-bold text-secondary text-[12px] md:text-[14px] tracking-[1.4px] uppercase mb-2">
-                  Workout Days / Times
+                  {labels.schedule}
                 </h4>
                 <p className="text-[#737373] text-[16px] md:text-[18px] leading-[26px]">
                   {program.workout_days_times}
@@ -49,10 +70,10 @@ export function RecreationalSharksMermaids({ program }: Props) {
                   <p className="text-[#a1a1a1] text-[14px] mt-2">{program.schedule_note}</p>
                 )}
               </div>
-              {program.duration && <DetailItem label="Duration" value={program.duration} />}
+              {program.duration && <DetailItem label={labels.duration} value={program.duration} />}
               <div>
                 <h4 className="font-bold text-secondary text-[12px] md:text-[14px] tracking-[1.4px] uppercase mb-2">
-                  Cost
+                  {labels.cost}
                 </h4>
                 <p className="text-[#737373] text-[16px] md:text-[18px] leading-[26px]">
                   {program.cost}

@@ -1,5 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { getSummerCampContent, SummerCampPage } from '#/features/programs/summer-camp'
+import { PageBlocks } from '#/features/site-blocks/page-blocks'
+import { loadPageBlocks } from '#/features/site-blocks/designs'
+import { usePageDraft } from '#/features/site-blocks/preview'
 
 const SITE_URL = 'https://seattlesynchro.com'
 const PAGE_URL = `${SITE_URL}/programs/summer-camp`
@@ -86,19 +88,9 @@ const CAMP_JSONLD = JSON.stringify({
   ],
 })
 
-// Cuando conectes la DB, el loader también traerá el SEO:
-// import { getProgramSeo } from '#/features/programs/seo'
-//
-// loader: async () => {
-//   const [data, seo] = await Promise.all([
-//     getSummerCampData(),
-//     getProgramSeo('summer-camp'),
-//   ])
-//   return { data, seo }
-// },
-
 export const Route = createFileRoute('/_public/programs/summer-camp/')({
-  loader: () => getSummerCampContent(),
+  // Secciones de Admin › Pages (sin editar = lo publicado en config['summer-camp']).
+  loader: () => loadPageBlocks('/programs/summer-camp'),
   head: () => ({
     meta: [
       { title: TITLE },
@@ -124,6 +116,5 @@ export const Route = createFileRoute('/_public/programs/summer-camp/')({
 })
 
 function RouteComponent() {
-  const data = Route.useLoaderData()
-  return <SummerCampPage content={data} />
+  return <PageBlocks blocks={usePageDraft('/programs/summer-camp', Route.useLoaderData())} />
 }

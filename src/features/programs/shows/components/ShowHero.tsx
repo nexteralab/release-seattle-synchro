@@ -1,9 +1,7 @@
-import imgShowHero from '/images/shows_hero.jpg'
-
 const HERO_IMAGE =
     'https://images.unsplash.com/photo-1774009304081-ca87dd2f5d99?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzd2ltbWluZyUyMGNvYWNoJTIwcG9vbHNpZGUlMjB0cmFpbmluZ3xlbnwxfHx8fDE3NzUxNzY0NTR8MA&ixlib=rb-4.1.0&q=80&w=1080'
 
-export function ShowHero() {
+export function ShowHero({ image, alt }: { image: string; alt: string }) {
     return (
         <section
             className="relative md:h-[80vh] h-[40vh] flex items-center justify-center overflow-hidden"
@@ -11,8 +9,8 @@ export function ShowHero() {
         >
             <div className="absolute inset-0">
                 <img
-                    src={imgShowHero}
-                    alt="Seattle Synchro shows"
+                    src={image}
+                    alt={alt}
                     className="w-full h-full object-cover"
                     onError={(e) => {
                         e.currentTarget.src = HERO_IMAGE

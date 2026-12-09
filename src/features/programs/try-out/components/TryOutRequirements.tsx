@@ -1,21 +1,9 @@
 import { motion } from 'motion/react'
+import type { TryOutBlockProps } from '#/lib/page-blocks/programs/try-out'
 
 const vp = { once: true, margin: '-40px' }
 
-const SWIMMING_SKILLS = [
-  '4 laps of crawl',
-  '4 laps of breaststroke (with the appropriate kick)',
-  '4 laps of backstroke',
-  '1 lap of butterfly',
-]
-
-const WATER_SKILLS = [
-  'Must be able to independently float on back for 30 seconds',
-  'Must be able to tread water for 30 seconds',
-  'Must be able to follow instructions',
-]
-
-export function TryOutRequirements() {
+export function TryOutRequirements({ p }: { p: TryOutBlockProps<'tryOutRequirements'> }) {
   return (
     <section className="p-6 md:p-12 md:px-20 md:py-24 bg-[#f5f5f5]" aria-labelledby="tryout-requirements-heading">
       <div className="max-w-screen-lg mx-auto">
@@ -26,15 +14,15 @@ export function TryOutRequirements() {
           transition={{ duration: 0.35, ease: [0.35, 0.85, 0.25, 1] }}
           className="font-bold text-secondary text-[30px] md:text-[44px] tracking-[-2.4px] uppercase"
         >
-          Tryout Requirements
+          {p.title}
         </motion.h2>
         <p className="mt-5 text-[#737373] text-[15px] md:text-[17px] leading-[28px]">
-          To be evaluated, your athlete must be able to complete the following.
+          {p.intro}
         </p>
 
         <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16">
-          <SkillList title="Swimming Skills" items={SWIMMING_SKILLS} />
-          <SkillList title="Water Skills" items={WATER_SKILLS} />
+          <SkillList title={p.swimmingTitle} items={p.swimmingSkills} />
+          <SkillList title={p.waterTitle} items={p.waterSkills} />
         </div>
       </div>
     </section>
@@ -50,7 +38,7 @@ function SkillList({ title, items }: { title: string; items: string[] }) {
       <ul className="mt-6 space-y-5">
         {items.map((item, i) => (
           <motion.li
-            key={item}
+            key={i}
             whileInView={{ opacity: [0, 1], x: [-16, 0] }}
             viewport={vp}
             transition={{ duration: 0.3, ease: [0.35, 0.85, 0.25, 1], delay: i * 0.06 }}

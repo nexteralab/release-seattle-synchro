@@ -1,4 +1,6 @@
-import ShowPage from "#/features/programs/shows";
+import { PageBlocks } from "#/features/site-blocks/page-blocks";
+import { loadPageBlocks } from "#/features/site-blocks/designs";
+import { usePageDraft } from "#/features/site-blocks/preview";
 import { createFileRoute } from "@tanstack/react-router";
 
 const SITE_URL = "https://seattlesynchro.com";
@@ -50,5 +52,11 @@ export const Route = createFileRoute("/_public/programs/shows")({
     links: [{ rel: "canonical", href: PAGE_URL }],
     scripts: [{ type: "application/ld+json", children: SCHEMA_JSONLD }],
   }),
-  component: () => <ShowPage />,
+  // Secciones de Admin › Pages (sin editar = el diseño de siempre).
+  loader: () => loadPageBlocks("/programs/shows"),
+  component: RouteComponent,
 });
+
+function RouteComponent() {
+  return <PageBlocks blocks={usePageDraft("/programs/shows", Route.useLoaderData())} />;
+}

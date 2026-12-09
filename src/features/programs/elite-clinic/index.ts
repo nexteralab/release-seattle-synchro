@@ -1,4 +1,3 @@
-export { EliteClinicPage } from './EliteClinicPage'
 export { getEliteClinicData } from './services/elite-clinic.service'
 export { eliteClinicQueryOptions, useEliteClinic } from './hooks/use-elite-clinic'
 export type {

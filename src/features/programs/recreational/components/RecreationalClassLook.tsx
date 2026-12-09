@@ -2,7 +2,15 @@ import classImage from '/images/program_2.jpg'
 import type { RecreationalData } from '../types'
 import { LeadText } from './LeadText'
 
-export function RecreationalClassLook({ section }: { section: RecreationalData['classLook'] }) {
+const IMAGE = { src: classImage, alt: 'Recreational class practicing sculling in the pool' }
+
+export function RecreationalClassLook({
+  section,
+  image = IMAGE,
+}: {
+  section: RecreationalData['classLook']
+  image?: { src: string; alt: string }
+}) {
   return (
     <section className="p-6 md:px-12 lg:p-20 bg-white" aria-labelledby="class-look-heading">
       <div className="max-w-screen-lg mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 items-center">
@@ -45,17 +53,19 @@ export function RecreationalClassLook({ section }: { section: RecreationalData['
             ))}
           </ul>
 
-          <div className="mt-8 bg-[#f5f5f5] rounded-2xl px-6 py-5">
-            <p className="text-secondary text-[16px] md:text-[17px] leading-[28px]">
-              {section.callout}
-            </p>
-          </div>
+          {section.callout && (
+            <div className="mt-8 bg-[#f5f5f5] rounded-2xl px-6 py-5">
+              <p className="text-secondary text-[16px] md:text-[17px] leading-[28px]">
+                {section.callout}
+              </p>
+            </div>
+          )}
         </div>
 
         <div className="relative w-full h-[300px] md:h-[480px] rounded-3xl overflow-hidden">
           <img
-            src={classImage}
-            alt="Recreational class practicing sculling in the pool"
+            src={image.src}
+            alt={image.alt}
             className="w-full h-full object-cover"
           />
         </div>

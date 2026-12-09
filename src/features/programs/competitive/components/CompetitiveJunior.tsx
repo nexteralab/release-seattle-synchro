@@ -1,12 +1,16 @@
 import { Fragment } from 'react'
-import readyToJoin from '/images/image_back.png'
+import { COMPETITIVE_JUNIOR_IMAGE, COMPETITIVE_LABELS } from '../defaults'
 import type { CompetitiveData } from '../types'
 
 interface Props {
   group: CompetitiveData['junior']
+  /** Títulos de las tarjetas (editables en Admin › Pages). */
+  labels?: { coaches: string; workoutDays: string }
+  /** Nadadoras de la tarjeta de highlights; src vacío = sin foto. */
+  image?: { src: string; alt: string }
 }
 
-export function CompetitiveJunior({ group }: Props) {
+export function CompetitiveJunior({ group, labels = COMPETITIVE_LABELS, image = { src: COMPETITIVE_JUNIOR_IMAGE, alt: '' } }: Props) {
   const coachLines = group.coaches.split('\n').filter(Boolean)
 
   return (
@@ -31,7 +35,7 @@ export function CompetitiveJunior({ group }: Props) {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <div className="bg-white rounded-3xl p-6 md:p-8">
             <h3 className="font-bold text-secondary text-[14px] tracking-[1.4px] uppercase mb-4">
-              Coaches
+              {labels.coaches}
             </h3>
             <p className="text-[#737373] text-[16px] leading-[26px]">
               {coachLines.map((line, i) => (
@@ -44,7 +48,7 @@ export function CompetitiveJunior({ group }: Props) {
           </div>
           <div className="bg-white rounded-3xl p-6 md:p-8">
             <h3 className="font-bold text-secondary text-[14px] tracking-[1.4px] uppercase mb-4">
-              Workout Days
+              {labels.workoutDays}
             </h3>
             <p className="text-[#737373] text-[16px] leading-[26px]">
               {group.workoutDays}
@@ -53,12 +57,12 @@ export function CompetitiveJunior({ group }: Props) {
         </div>
 
         <div className="relative overflow-hidden rounded-3xl bg-[#0A0A67] text-white">
-          <img
-            src={readyToJoin}
-            alt=""
-            aria-hidden="true"
+          {image.src && <img
+            src={image.src}
+            alt={image.alt}
+            aria-hidden={image.alt ? undefined : true}
             className="pointer-events-none select-none absolute right-0 bottom-[-40px] md:bottom-[-60px] w-80 sm:w-80 md:w-96 lg:w-[28rem] h-auto opacity-60 md:opacity-70"
-          />
+          />}
           <div className="relative flex flex-col gap-4 p-6 md:p-8 pb-52 sm:pb-[12rem] md:pb-12 md:pr-[26rem] lg:pr-[30rem]">
             <h3 className="font-bold text-white text-[20px] tracking-[-1px] uppercase mb-4">
               {group.highlightsTitle}

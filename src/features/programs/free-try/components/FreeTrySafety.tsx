@@ -1,12 +1,8 @@
 import { Link } from '@tanstack/react-router'
 import { MessageCircleQuestion, ShieldAlert } from 'lucide-react'
-import type { FreeTrySafetyContent } from '../types'
+import type { FreeTryBlockProps } from '#/lib/page-blocks/programs/free-try'
 
-interface Props {
-  safety: FreeTrySafetyContent
-}
-
-export function FreeTrySafety({ safety }: Props) {
+export function FreeTrySafety({ p: safety }: { p: FreeTryBlockProps<'freeTrySafety'> }) {
   return (
     <section className="p-6 md:p-12 md:px-20 md:py-24 bg-white" aria-label="Safety requirement and contact">
       <div className="max-w-screen-lg mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
@@ -34,12 +30,15 @@ export function FreeTrySafety({ safety }: Props) {
           <p className="mt-3 text-[#737373] text-[15px] md:text-[16px] leading-[26px]">
             {safety.contactBody}
           </p>
-          <Link
-            to="/contact-us"
-            className="inline-block mt-6 bg-white border border-secondary text-secondary rounded-full px-8 py-3 font-bold text-[13px] tracking-[1.8px] uppercase hover:bg-secondary hover:text-white transition-colors"
-          >
-            {safety.contactLabel}
-          </Link>
+          {safety.contact.label && (
+            <Link
+              to={safety.contact.href}
+              {...(/^https?:/i.test(safety.contact.href) ? { target: '_blank', rel: 'noopener' } : {})}
+              className="inline-block mt-6 bg-white border border-secondary text-secondary rounded-full px-8 py-3 font-bold text-[13px] tracking-[1.8px] uppercase hover:bg-secondary hover:text-white transition-colors"
+            >
+              {safety.contact.label}
+            </Link>
+          )}
         </div>
 
       </div>

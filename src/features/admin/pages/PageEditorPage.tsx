@@ -4,6 +4,7 @@ import { ArrowLeft, ExternalLink, Loader2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Button } from '#/components/ui/button'
 import { getPageBlocks } from '#/features/site-blocks/page-blocks.service'
+import { loadDesign } from '#/features/site-blocks/designs'
 import { clearDraft } from '#/features/site-blocks/preview'
 import { isBuilderPage } from '#/lib/page-blocks'
 import { SectionsEditor } from './blocks-editor'
@@ -13,6 +14,7 @@ import { PreviewFrame } from './preview-frame'
 /** Admin › Pages › Edit page: las secciones de una página, con la vista previa en vivo al lado. */
 export function PageEditorPage({ path }: { path: string }) {
   const saved = useQuery({ queryKey: ['page-blocks', path], queryFn: () => getPageBlocks(path), staleTime: Infinity })
+  const design = useQuery({ queryKey: ['page-design', path], queryFn: () => (isBuilderPage(path) ? loadDesign(path) : []), staleTime: Infinity })
   const [focus, setFocus] = useState<string | null>(null)
   // Al salir del editor, el borrador de la vista previa ya no aplica.
   useEffect(() => clearDraft, [])
@@ -37,10 +39,10 @@ export function PageEditorPage({ path }: { path: string }) {
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <div className="min-w-0">
-          {saved.isPending ? (
+          {saved.isPending || design.isPending ? (
             <div className="flex justify-center py-24"><Loader2 className="animate-spin text-muted-foreground" /></div>
           ) : (
-            <SectionsEditor path={path} saved={saved.data ?? null} onFocus={setFocus} />
+            <SectionsEditor path={path} saved={saved.data ?? null} design={design.data ?? []} onFocus={setFocus} />
           )}
         </div>
         <div className="hidden xl:block">

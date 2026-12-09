@@ -2,7 +2,18 @@ import { Link } from '@tanstack/react-router'
 import campImage from '/images/image_summer_camp.jpg'
 import type { RecreationalData } from '../types'
 
-export function RecreationalSummerCampFit({ section }: { section: RecreationalData['summerCampFit'] }) {
+const IMAGE = { src: campImage, alt: 'Summer camp showcase for families' }
+
+export function RecreationalSummerCampFit({
+  section,
+  image = IMAGE,
+  ctaHref = '/programs/summer-camp',
+}: {
+  section: RecreationalData['summerCampFit']
+  image?: { src: string; alt: string }
+  /** Destino del botón. Sin texto de botón no se muestra. */
+  ctaHref?: string
+}) {
   return (
     <section className="p-6 md:px-12 lg:p-20 bg-white" aria-labelledby="summer-camp-fit-heading">
       <div className="max-w-screen-lg mx-auto">
@@ -36,18 +47,20 @@ export function RecreationalSummerCampFit({ section }: { section: RecreationalDa
             <p className="mt-6 text-[#737373] text-[16px] md:text-[18px] leading-[28px] md:leading-[30px]">
               {section.outro}
             </p>
-            <Link
-              to="/programs/summer-camp"
-              className="inline-block mt-7 bg-white border border-secondary text-secondary rounded-full px-8 py-3 font-bold text-[13px] tracking-[1.8px] uppercase hover:bg-secondary hover:text-white transition-colors"
-            >
-              {section.ctaLabel}
-            </Link>
+            {section.ctaLabel && (
+              <Link
+                to={ctaHref}
+                className="inline-block mt-7 bg-white border border-secondary text-secondary rounded-full px-8 py-3 font-bold text-[13px] tracking-[1.8px] uppercase hover:bg-secondary hover:text-white transition-colors"
+              >
+                {section.ctaLabel}
+              </Link>
+            )}
           </div>
 
           <div className="relative w-full min-h-[300px] rounded-3xl overflow-hidden">
             <img
-              src={campImage}
-              alt="Summer camp showcase for families"
+              src={image.src}
+              alt={image.alt}
               className="w-full h-full object-cover absolute inset-0"
             />
           </div>

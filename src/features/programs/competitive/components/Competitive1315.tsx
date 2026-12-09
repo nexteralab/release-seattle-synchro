@@ -1,11 +1,14 @@
 import { Fragment } from 'react'
+import { COMPETITIVE_LABELS } from '../defaults'
 import type { CompetitiveGroup } from '../types'
 
 interface Props {
   group: CompetitiveGroup
+  /** Títulos de las tarjetas (editables en Admin › Pages). */
+  labels?: { coaches: string; workoutDays: string }
 }
 
-export function Competitive1315({ group }: Props) {
+export function Competitive1315({ group, labels = COMPETITIVE_LABELS }: Props) {
   const coachLines = group.coaches.split('\n').filter(Boolean)
 
   return (
@@ -27,7 +30,7 @@ export function Competitive1315({ group }: Props) {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <div className="bg-[#f5f5f5] rounded-3xl p-6 md:p-8">
             <h3 className="font-bold text-secondary text-[14px] tracking-[1.4px] uppercase mb-4">
-              Coaches
+              {labels.coaches}
             </h3>
             <p className="text-[#737373] text-[16px] leading-[24px]">
               {coachLines.map((line, i) => (
@@ -40,7 +43,7 @@ export function Competitive1315({ group }: Props) {
           </div>
           <div className="bg-[#f5f5f5] rounded-3xl p-6 md:p-8">
             <h3 className="font-bold text-secondary text-[14px] tracking-[1.4px] uppercase mb-4">
-              Workout Days
+              {labels.workoutDays}
             </h3>
             <p className="text-[#737373] text-[16px] leading-[26px]">
               {group.workoutDays}

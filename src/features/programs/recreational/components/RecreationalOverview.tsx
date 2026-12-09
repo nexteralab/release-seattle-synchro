@@ -4,17 +4,21 @@ import { BoldText } from './LeadText'
 interface Props {
   overview: RecreationalData['overview']
   ages: string
+  /** Pastilla verde sobre el título (por defecto "Ages {ages}"). Vacía = oculta. */
+  badge?: string
 }
 
-export function RecreationalOverview({ overview, ages }: Props) {
+export function RecreationalOverview({ overview, ages, badge = `Ages ${ages}` }: Props) {
   return (
     <section className="p-6 md:px-12 lg:p-20 bg-white" aria-labelledby="recreational-heading">
       <div className="max-w-screen-md mx-auto text-center">
-        <div className="bg-primary/15 inline-block rounded-full px-5 py-2">
-          <span className="font-bold text-primary text-[12px] tracking-[2.2px] uppercase">
-            Ages {ages}
-          </span>
-        </div>
+        {badge && (
+          <div className="bg-primary/15 inline-block rounded-full px-5 py-2">
+            <span className="font-bold text-primary text-[12px] tracking-[2.2px] uppercase">
+              {badge}
+            </span>
+          </div>
+        )}
         <h1
           id="recreational-heading"
           className="mt-6 font-bold text-secondary text-[38px] md:text-[56px] tracking-[-1.8px] uppercase leading-[1.08]"

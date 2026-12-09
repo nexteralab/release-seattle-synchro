@@ -1,4 +1,6 @@
-import { BeginnerPage, getBeginnerData } from "#/features/programs/beginner";
+import { PageBlocks } from "#/features/site-blocks/page-blocks";
+import { loadPageBlocks } from "#/features/site-blocks/designs";
+import { usePageDraft } from "#/features/site-blocks/preview";
 import { createFileRoute } from "@tanstack/react-router";
 
 const SITE_URL = "https://seattlesynchro.com";
@@ -51,11 +53,11 @@ export const Route = createFileRoute("/_public/programs/beginner")({
     links: [{ rel: "canonical", href: PAGE_URL }],
     scripts: [{ type: "application/ld+json", children: SCHEMA_JSONLD }],
   }),
-  loader: () => getBeginnerData(),
+  // Secciones de Admin › Pages (sin editar = lo publicado en config['beginner']).
+  loader: () => loadPageBlocks("/programs/beginner"),
   component: RouteComponent,
 });
 
 function RouteComponent() {
-  const data = Route.useLoaderData();
-  return <BeginnerPage data={data} />;
+  return <PageBlocks blocks={usePageDraft("/programs/beginner", Route.useLoaderData())} />;
 }

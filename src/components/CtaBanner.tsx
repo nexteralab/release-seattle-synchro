@@ -68,8 +68,7 @@ export function CtaBanner({
             {linkToRegister && (
               <Link
                 to={linkToRegister}
-                target="_blank"
-                rel="noopener"
+                {...(/^https?:/i.test(linkToRegister) ? { target: '_blank', rel: 'noopener' } : {})}
                 className={btnClass[linkRegisterVariant]}
               >
                 {linkLabelRegister}

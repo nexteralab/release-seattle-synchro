@@ -7,7 +7,7 @@ Estado al 8 de diciembre de 2026. Qué se puede editar hoy desde el admin, qué 
 | Forma | Dónde | Qué guarda |
 |---|---|---|
 | **Constructor de páginas** (como bison / Cleaning Paradise) | Admin › Pages › Edit page | `config['page:<ruta>'] = { blocks }`. Cada sección es un bloque: editar, ocultar, reordenar, duplicar, agregar componentes; vista previa en vivo; "Reset to design". |
-| Editor propio de la página | Admin › Programs › …, Booster | `config['<programa>']`, `config['booster']` |
+| Editor propio de la página | Admin › Booster | `config['booster']` |
 | Tablas | Admin › Blogs / News / Coaches / Subscriptions | `posts`, `news`, `coaches`, `subscriptions` |
 
 Componentes que se pueden agregar a cualquier página del constructor: Image + text, Cards, Call to action banner, Text, Checklist, Steps, Numbers, Questions (FAQ), Photo gallery, Video, Quote, Reviews, Logos (sponsors).
@@ -21,20 +21,28 @@ Hero, Summer Camp (Image + text), Our Programs (Cards), Latest News, Meet Our Co
 - Las noticias, posts y coaches siguen viniendo de sus secciones del admin; en el constructor se editan los títulos y los links.
 - SEO (title, description, JSON-LD): fijo.
 
-### Programs
-| Página | Estado | Editable | Fijo |
-|---|---|---|---|
-| `/programs` | ❌ | — | Hero, 3 filas Recreational/Beginner/Competitive con chips, grilla de 5 programas de temporada, banner |
-| `/programs/recreational` | 🟡 editor propio | Hero, overview, detalles del programa, "class look", "who for", gymnastics fit, tabla comparativa, Summer Camp fit, FAQ, banner | Imágenes de 3 secciones, etiquetas, Reviews |
-| `/programs/beginner` | 🟡 editor propio | Hero, overview, Novice e Intermediate (edades, coaches, horarios, costos, registro), tryouts, first practice, nota, banner | Etiquetas de sección, alt del hero, botones a Contact / Tryouts |
-| `/programs/competitive` | 🟡 editor propio | Hero, overview, 12 & Under, Youth, Junior (con highlights), Senior, banner | Etiquetas, imagen de Junior |
-| `/programs/elite-clinic` | 🟡 editor propio | Título, fechas, hora, nivel, ubicación, manager, precios, coaches, objetivos, packing list, link de registro | Textos de las secciones, banner. **El botón "Register Now" del hero ignora el link editable.** El campo `schedule` no se muestra ni se edita. |
-| `/programs/summer-camp` | 🟡 editor propio | Hero, overview, detalles, sesiones, fechas, precio, requisitos, reviews, banner | Etiquetas, SEO |
-| `/programs/summer-camp/<ciudad>` (6) | ❌ | — | Todo: textos por ciudad, FAQ, semanas, precios, mapa |
-| `/programs/free-try` | 🟡 editor propio | Fecha, hora, edades, ubicación, hero, seguridad, FAQ, banner | Texto del overview, "Free, no card required", lista de requisitos, imagen de la piscina, comparación Free Try vs Try Out |
-| `/programs/try-out` | ❌ | Lee `config['try-out']` pero **no hay editor** | Hero, requisitos, equipo, alternativas, Reviews, FAQ (7), banner |
-| `/programs/private-lessons` | ❌ | — | Hero, overview, 3 pasos, 5 beneficios, banner |
-| `/programs/shows` | ❌ | — | Hero, overview, 5 bullets (**parecen copiados de Competitive**) |
+### Programs — ✅ todo en el constructor de páginas
+Las 10 páginas de programas y las 6 de Summer Camp por ciudad se editan en **Admin › Pages** (se quitó "Programs" del menú; los enlaces viejos `/app/programs/*` redirigen ahí). Cada sección es un bloque con todo su texto, fotos, links, listas, FAQ y precios; se pueden ocultar, reordenar, duplicar y agregar componentes.
+
+| Página | Secciones |
+|---|---|
+| `/programs` | Hero, 3 filas Recreational / Beginner / Competitive (mismo bloque, con chips), grilla de programas de temporada, banner |
+| `/programs/recreational` | Hero, overview, Sharks & Mermaids, class look, who for, gymnastics fit, tabla comparativa, Summer Camp fit, FAQ, Reviews, banner |
+| `/programs/beginner` | Foto, título, Novice (+ tryouts, first practice, nota), Intermediate, banner |
+| `/programs/competitive` | Hero, overview, 12 & Under, 13–15, Junior, Senior, banner |
+| `/programs/elite-clinic` | Hero, overview, detalles + precios, coaches, banner |
+| `/programs/summer-camp` | Hero, overview, sesiones, requisitos, Reviews, banner |
+| `/programs/summer-camp/<ciudad>` ×6 | Hero, why kids love it, about, what to bring, pick your week, pools + mapa, FAQ, banner (cada ciudad por separado) |
+| `/programs/free-try` | Hero, overview, comparación Free Try vs Try Out, seguridad, requisitos, FAQ, banner |
+| `/programs/try-out` | Hero, comparación, requisitos, equipo, alternativas, Reviews, FAQ, banner |
+| `/programs/private-lessons` | Hero, overview, pasos, beneficios, banner |
+| `/programs/shows` | Hero, overview, "What we offer" |
+
+- **Sin editar en el constructor**, cada página muestra lo que ya estaba publicado (`config['<programa>']` de los editores viejos). Al guardar en Pages, manda `config['page:<ruta>']`.
+- El FAQ de las páginas sale en el JSON-LD desde el bloque de FAQ. El resto del SEO sigue fijo.
+- Fijo a propósito: íconos decorativos, anclas (`#novice`, `#junior`…), pines del mapa de Summer Camp.
+- Datos repetidos: en Summer Camp las fechas aparecen en varias secciones (overview + sesiones; en cada ciudad: about, pick your week, mapa). Al cambiar fechas hay que tocar cada una.
+- Pendiente de contenido (no se tocó): bullets de Shows copiados de Competitive; meta/JSON-LD de Free Try dice 7–11 años y la página 6–12; FAQ de Try Out dice "check the dates above" sin fechas; el JSON-LD de Summer Camp tiene fechas 2026 fijas; el campo `schedule` de Elite Clinic nunca se mostró.
 
 ### Team
 | Página | Estado | Editable | Fijo |
@@ -73,8 +81,8 @@ Hero, email, teléfono, horario (**no coincide con el del footer**), asuntos del
 
 Cada página se convierte igual que el home: sus secciones pasan a ser bloques con el texto de hoy como valor por defecto, así que la página se ve idéntica hasta que alguien la edite.
 
-1. **Páginas 100% fijas, de mayor a menor uso:** About Us, Programs, Try Out, Private Lessons, Shows, Contact, Fundraising y las 5 de Athletes.
-2. **Páginas de programas con editor propio:** migrar sus campos a bloques para tener un solo editor por página. Hay que decidir si se mantienen los editores actuales.
+1. ~~Programas~~ ✅ hecho.
+2. **Páginas 100% fijas, de mayor a menor uso:** About Us, Contact, Fundraising y las 5 de Athletes.
 3. **Globales:** menú, footer, modal de anuncio.
 4. **SEO por página:** título, descripción e imagen, con vista previa de Google, como el "Edit SEO" de Cleaning Paradise.
-5. **Corregir de paso:** el link de registro del hero de Elite Clinic, los bullets de Shows, AmazonSmile y los horarios de Contact y Footer.
+5. **Corregir de paso:** los bullets de Shows, AmazonSmile y los horarios de Contact y Footer.

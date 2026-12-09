@@ -1,5 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { CompetitivePage, getCompetitiveData } from '#/features/programs/competitive'
+import { loadPageBlocks } from '#/features/site-blocks/designs'
+import { PageBlocks } from '#/features/site-blocks/page-blocks'
+import { usePageDraft } from '#/features/site-blocks/preview'
 
 const SITE_URL = 'https://seattlesynchro.com'
 const PAGE_URL = `${SITE_URL}/programs/competitive`
@@ -51,12 +53,11 @@ export const Route = createFileRoute('/_public/programs/competitive')({
     links: [{ rel: 'canonical', href: PAGE_URL }],
     scripts: [{ type: 'application/ld+json', children: SCHEMA_JSONLD }],
   }),
-  loader: () => getCompetitiveData(),
+  // Secciones de Admin › Pages (sin editar = lo publicado en config['competitive']).
+  loader: () => loadPageBlocks('/programs/competitive'),
   component: RouteComponent,
 })
 
-
 function RouteComponent() {
-  const data = Route.useLoaderData()
-  return <CompetitivePage data={data} />
+  return <PageBlocks blocks={usePageDraft('/programs/competitive', Route.useLoaderData())} />
 }

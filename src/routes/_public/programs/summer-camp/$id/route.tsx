@@ -1,5 +1,9 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { getLocation, LocationCampPage } from '#/features/programs/summer-camp'
+import { getLocation } from '#/features/programs/summer-camp'
+import { PageBlocks } from '#/features/site-blocks/page-blocks'
+import { loadPageBlocks } from '#/features/site-blocks/designs'
+import { usePageDraft } from '#/features/site-blocks/preview'
+import type { BuilderPath } from '#/lib/page-blocks'
 import { faqJsonLd } from '#/lib/seo'
 
 const SITE_URL = 'https://seattlesynchro.com'
@@ -12,14 +16,19 @@ const POOLS = [
 ]
 
 export const Route = createFileRoute('/_public/programs/summer-camp/$id')({
+  // Cada ciudad es su propia página en Admin › Pages (sin editar = los datos de locations/data.ts).
   loader: ({ params }) => {
     const location = getLocation(params.id)
     if (!location) throw notFound()
-    return location
+    return loadPageBlocks(`/programs/summer-camp/${location.slug}` as BuilderPath)
   },
-  head: ({ loaderData }) => {
-    const loc = loaderData
-    if (!loc) return {}
+  head: ({ loaderData, params }) => {
+    const loc = getLocation(params.id)
+    if (!loc || !loaderData) return {}
+    // FAQ del JSON-LD = las preguntas visibles (bloques campCityFaq no ocultos).
+    const faqs = loaderData.flatMap((b) =>
+      (b.type as string) === 'campCityFaq' && !b.hidden ? (b.props.items as { q: string; a: string }[]) : [],
+    )
     const url = `${SITE_URL}/programs/summer-camp/${loc.slug}`
     const title = `${loc.metaTitle} | Seattle Synchro`
     const description = loc.heroSubtitle
@@ -60,7 +69,7 @@ export const Route = createFileRoute('/_public/programs/summer-camp/$id')({
       links: [{ rel: 'canonical', href: url }],
       scripts: [
         { type: 'application/ld+json', children: JSON.stringify(jsonLd) },
-        faqJsonLd(loc.faqs.map((f) => ({ question: f.q, answer: f.a }))),
+        ...(faqs.length ? [faqJsonLd(faqs.map((f) => ({ question: f.q, answer: f.a })))] : []),
       ],
     }
   },
@@ -68,6 +77,7 @@ export const Route = createFileRoute('/_public/programs/summer-camp/$id')({
 })
 
 function RouteComponent() {
-  const location = Route.useLoaderData()
-  return <LocationCampPage content={location} />
+  const { id } = Route.useParams()
+  const path = `/programs/summer-camp/${getLocation(id)?.slug ?? id}`
+  return <PageBlocks blocks={usePageDraft(path, Route.useLoaderData())} />
 }

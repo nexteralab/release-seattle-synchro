@@ -1,16 +1,14 @@
 import { trackConversion } from '#/features/analytics/client'
 import { motion } from 'motion/react'
 import { Sparkles, TrendingUp, Tag } from 'lucide-react'
-import type { EliteClinicData } from '../types'
+import type { EliteClinicOverviewProps } from '#/lib/page-blocks/programs/elite-clinic'
 
 const transition = { duration: 0.35, ease: [0.35, 0.85, 0.25, 1] as [number, number, number, number] }
 const viewport = { once: true, margin: '-60px' }
 
-interface Props {
-  data: EliteClinicData
-}
+const OBJECTIVE_ICONS = [Sparkles, TrendingUp, Tag]
 
-export function EliteClinicOverview({ data }: Props) {
+export function EliteClinicOverview({ heading, kicker, description, objectives, pricing, button }: EliteClinicOverviewProps) {
   return (
     <section
       className="p-6 md:p-12 md:px-20 md:py-24 bg-white"
@@ -28,7 +26,7 @@ export function EliteClinicOverview({ data }: Props) {
               transition={transition}
               className="font-bold text-secondary text-[30px] md:text-[48px] tracking-[-2.4px] uppercase mb-4"
             >
-              About the Clinic
+              {heading}
             </motion.h2>
             <motion.p
               whileInView={{ opacity: [0, 1], x: [-40, 0] }}
@@ -36,7 +34,7 @@ export function EliteClinicOverview({ data }: Props) {
               transition={{ ...transition, delay: 0.1 }}
               className="font-bold text-secondary text-[12px] md:text-[14px] tracking-[1.4px] uppercase mb-6"
             >
-              Led by Top-Level Coaches
+              {kicker}
             </motion.p>
             <motion.p
               whileInView={{ opacity: [0, 1], x: [-40, 0] }}
@@ -44,7 +42,7 @@ export function EliteClinicOverview({ data }: Props) {
               transition={{ ...transition, delay: 0.15 }}
               className="text-[#171717] text-[16px] md:text-[18px] leading-[29px] mb-8"
             >
-              {data.description}
+              {description}
             </motion.p>
 
             <motion.div
@@ -53,9 +51,10 @@ export function EliteClinicOverview({ data }: Props) {
               transition={{ ...transition, delay: 0.2 }}
               className="grid grid-cols-1 gap-4"
             >
-              <Objective icon={<Sparkles size={16} />} text={data.objectives[0]} />
-              <Objective icon={<TrendingUp size={16} />} text={data.objectives[1]} />
-              <Objective icon={<Tag size={16} />} text={data.objectives[2]} />
+              {objectives.slice(0, 3).map((text, i) => {
+                const Icon = OBJECTIVE_ICONS[i]
+                return <Objective key={i} icon={<Icon size={16} />} text={text} />
+              })}
             </motion.div>
           </div>
 
@@ -68,47 +67,46 @@ export function EliteClinicOverview({ data }: Props) {
           >
             <div>
               <p className="font-bold text-[#a3e635] text-[12px] tracking-[1.6px] uppercase mb-3">
-                Pricing
+                {pricing.label}
               </p>
               <p className="font-bold text-white text-[40px] md:text-[56px] tracking-[-2px] leading-none">
-                {data.pricing.basePrice}
+                {pricing.basePrice}
               </p>
-              <p className="text-white/60 text-[14px] mt-1">per athlete</p>
+              <p className="text-white/60 text-[14px] mt-1">{pricing.perAthlete}</p>
             </div>
 
             <div className="h-px bg-white/15" />
 
             <div className="space-y-4">
               <p className="font-bold text-white text-[14px] tracking-[1.4px] uppercase">
-                Registration Options
+                {pricing.optionsTitle}
               </p>
               <DiscountRow
-                badge={data.pricing.earlyBirdPrice}
-                title="Early Bird"
-                description={data.pricing.earlyBird}
+                badge={pricing.earlyBirdPrice}
+                title={pricing.earlyBirdTitle}
+                description={pricing.earlyBird}
                 accent="#a3e635"
               />
-              {data.pricing.standardTitle && (
+              {pricing.standardTitle && (
                 <DiscountRow
-                  badge={data.pricing.standardPrice}
-                  title={data.pricing.standardTitle}
-                  description={data.pricing.standardDiscount}
+                  badge={pricing.standardPrice}
+                  title={pricing.standardTitle}
+                  description={pricing.standardDiscount}
                   accent="white"
                 />
               )}
             </div>
 
-            <div className="pt-2">
+            {button.label && <div className="pt-2">
               <a
-                href={data.registerUrl}
+                href={button.href}
                 onClick={() => trackConversion('register_click')}
-                target="_blank"
-                rel="noopener"
+                {...(/^https?:/i.test(button.href) ? { target: '_blank', rel: 'noopener' } : {})}
                 className="block w-full text-center bg-[#a3e635] text-[#0A0A67] rounded-full px-6 py-3.5 font-bold text-[13px] tracking-[2px] uppercase hover:bg-white transition-colors"
               >
-                Secure Your Spot
+                {button.label}
               </a>
-            </div>
+            </div>}
           </motion.div>
 
         </div>

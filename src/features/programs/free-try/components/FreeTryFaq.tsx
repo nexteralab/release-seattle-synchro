@@ -1,11 +1,7 @@
 import { useState } from 'react'
-import type { FreeTryFaqItem } from '../types'
+import type { FreeTryBlockProps } from '#/lib/page-blocks/programs/free-try'
 
-interface Props {
-  faqs: FreeTryFaqItem[]
-}
-
-export function FreeTryFaq({ faqs }: Props) {
+export function FreeTryFaq({ p }: { p: FreeTryBlockProps<'freeTryFaq'> }) {
   const [open, setOpen] = useState<number | null>(0)
 
   return (
@@ -15,11 +11,11 @@ export function FreeTryFaq({ faqs }: Props) {
           id="freetry-faq-heading"
           className="font-bold text-secondary text-[30px] md:text-[48px] tracking-[-2.4px] uppercase mb-8 md:mb-10"
         >
-          Frequently Asked Questions
+          {p.title}
         </h2>
 
         <div className="bg-white rounded-3xl shadow-[0_1px_3px_rgba(0,0,0,0.1)] px-6 md:px-10">
-          {faqs.map(({ question, answer }, i) => (
+          {p.faq.map(({ question, answer }, i) => (
             <div key={question} className={i > 0 ? 'border-t border-black/10' : ''}>
               <button
                 type="button"

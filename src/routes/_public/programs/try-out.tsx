@@ -1,6 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { getTryOutData, TryOutPage } from '#/features/programs/try-out'
-import { FAQS } from '#/features/programs/try-out/components/TryOutFaq'
+import { loadPageBlocks } from '#/features/site-blocks/designs'
+import { PageBlocks } from '#/features/site-blocks/page-blocks'
+import { usePageDraft } from '#/features/site-blocks/preview'
+import type { PageBlock } from '#/lib/page-blocks'
+import type { TryOutBlockProps } from '#/lib/page-blocks/programs/try-out'
 import { faqJsonLd } from '#/lib/seo'
 
 const SITE_URL = 'https://seattlesynchro.com'
@@ -10,9 +13,16 @@ const TITLE = 'Try Out for Synchronized Swimming | Seattle Synchro'
 const DESCRIPTION =
   "Try out for Seattle Synchro's Novice Team at Triangle Pool in Bellevue, WA. Free to attend, ages 6–11. Register in advance — results the same day."
 
+/** Preguntas del bloque FAQ visible (para el JSON-LD de Google). */
+function faqOf(blocks: PageBlock[] | undefined) {
+  const b = blocks?.find((x) => x.type === 'tryOutFaq' && !x.hidden)
+  return b ? (b.props as unknown as TryOutBlockProps<'tryOutFaq'>).faq : []
+}
+
 export const Route = createFileRoute('/_public/programs/try-out')({
-  loader: () => getTryOutData(),
-  head: () => ({
+  // Secciones de Admin › Pages (sin editar = lo guardado en config['try-out'] + el diseño).
+  loader: () => loadPageBlocks('/programs/try-out'),
+  head: ({ loaderData }) => ({
     meta: [
       { title: TITLE },
       { name: 'description', content: DESCRIPTION },
@@ -35,12 +45,11 @@ export const Route = createFileRoute('/_public/programs/try-out')({
       { name: 'twitter:image', content: OG_IMAGE },
     ],
     links: [{ rel: 'canonical', href: PAGE_URL }],
-    scripts: [faqJsonLd(FAQS.map(([question, answer]) => ({ question, answer })))],
+    scripts: faqOf(loaderData).length ? [faqJsonLd(faqOf(loaderData))] : [],
   }),
   component: RouteComponent,
 })
 
 function RouteComponent() {
-  const data = Route.useLoaderData()
-  return <TryOutPage data={data} />
+  return <PageBlocks blocks={usePageDraft('/programs/try-out', Route.useLoaderData())} />
 }

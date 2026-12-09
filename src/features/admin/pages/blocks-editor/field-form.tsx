@@ -32,7 +32,7 @@ export function FieldForm({ schema, value, onChange, path, ctx }: { schema: z.Zo
 function Field({ schema, value, onChange, path, ctx }: { schema: z.ZodType; value: Json; onChange: (v: Json) => void; path: string; ctx: Ctx }) {
   const m = fieldMeta(schema)
   if (!m) return null
-  const err = ctx.errors[path] ?? Object.entries(ctx.errors).find(([k]) => k.startsWith(`${path}.`) && m.kind !== 'list')?.[1]
+  const err = ctx.errors[path] ?? Object.entries(ctx.errors).find(([k]) => k.startsWith(`${path}.`) && m.kind !== 'list' && m.kind !== 'group')?.[1]
   const id = `f-${path}`
   const str = typeof value === 'string' ? value : ''
   const o = (value ?? {}) as Obj
@@ -84,8 +84,14 @@ function Field({ schema, value, onChange, path, ctx }: { schema: z.ZodType; valu
             <Input aria-label={`${m.label} link`} placeholder="/quote, #section, https://, tel:" value={String(o.href ?? '')} disabled={ctx.disabled} onChange={(e) => onChange({ ...o, href: e.target.value })} />
           </div>
         )
+      case 'group':
+        return (
+          <div className="space-y-4 rounded-md border bg-muted/20 p-3">
+            <FieldForm schema={schema as z.ZodObject} value={o} onChange={onChange} path={path} ctx={ctx} />
+          </div>
+        )
       case 'list':
-        return <ListField schema={schema as z.ZodArray<z.ZodObject>} value={Array.isArray(value) ? (value as Obj[]) : []} onChange={onChange} path={path} ctx={ctx} itemLabel={m.itemLabel ?? 'Item'} />
+        return <ListField schema={schema as z.ZodArray<z.ZodType>} value={Array.isArray(value) ? (value as Obj[]) : []} onChange={onChange} path={path} ctx={ctx} itemLabel={m.itemLabel ?? 'Item'} />
     }
   })()
 
@@ -101,7 +107,7 @@ function Field({ schema, value, onChange, path, ctx }: { schema: z.ZodType; valu
   )
 }
 
-function ListField({ schema, value, onChange, path, ctx, itemLabel }: { schema: z.ZodArray<z.ZodObject>; value: Obj[]; onChange: (v: Json) => void; path: string; ctx: Ctx; itemLabel: string }) {
+function ListField({ schema, value, onChange, path, ctx, itemLabel }: { schema: z.ZodArray<z.ZodType>; value: Obj[]; onChange: (v: Json) => void; path: string; ctx: Ctx; itemLabel: string }) {
   const item = schema.element
   const max = schema._zod.bag.maximum as number | undefined
   const min = (schema._zod.bag.minimum as number | undefined) ?? 0
@@ -139,7 +145,7 @@ function ListField({ schema, value, onChange, path, ctx, itemLabel }: { schema: 
             {fieldMeta(item) ? (
               <Field schema={item} value={v} onChange={(nv) => set(i, nv as Obj)} path={`${path}.${i}`} ctx={ctx} />
             ) : (
-              <FieldForm schema={item} value={v} onChange={(nv) => set(i, nv)} path={`${path}.${i}`} ctx={ctx} />
+              <FieldForm schema={item as z.ZodObject} value={v} onChange={(nv) => set(i, nv)} path={`${path}.${i}`} ctx={ctx} />
             )}
           </div>
         </details>
@@ -153,7 +159,8 @@ function ListField({ schema, value, onChange, path, ctx, itemLabel }: { schema: 
   )
 }
 
-const itemTitle = (v: Obj) => {
+const itemTitle = (v: Obj | string) => {
+  if (typeof v === 'string') return v
   for (const k of ['title', 'label', 'name', 'q']) if (typeof v[k] === 'string' && v[k]) return (v[k] as string).replace(/[*\n]/g, ' ')
   const img = (v.image ?? v) as Obj | undefined
   return typeof img?.alt === 'string' ? img.alt : ''

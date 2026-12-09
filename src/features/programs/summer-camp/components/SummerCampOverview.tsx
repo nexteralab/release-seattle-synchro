@@ -4,13 +4,17 @@ import { motion } from 'motion/react'
 const transition = { duration: 0.35, ease: [0.35, 0.85, 0.25, 1] as [number, number, number, number] }
 const viewport = { once: true, margin: '-60px' }
 
+// Etiquetas de la caja de detalles (editables desde el constructor de páginas).
+export const OVERVIEW_LABELS = { ages: 'Ages', skill: 'Skill Level', schedule: 'Daily Schedule', locations: 'Locations', datesPrefix: 'Dates:' }
+
 interface Props {
   overview: SummerCampOverviewContent
   details: CampDetails
-  sessions: CampSession[]
+  sessions: Pick<CampSession, 'name' | 'dates' | 'address'>[]
+  labels?: typeof OVERVIEW_LABELS
 }
 
-export function SummerCampOverview({ overview, details, sessions }: Props) {
+export function SummerCampOverview({ overview, details, sessions, labels = OVERVIEW_LABELS }: Props) {
   return (
     <section className="p-6 md:p-12 md:px-20 md:py-24 bg-white peer-[.header-fixed]/header:mt-16" aria-labelledby="overview-heading">
       <div className="max-w-screen-lg mx-auto">
@@ -48,9 +52,9 @@ export function SummerCampOverview({ overview, details, sessions }: Props) {
               {overview.detailsHeading}
             </motion.h3>
             <div className="space-y-6">
-              <DetailItem label="Ages" value={details.ages} />
-              <DetailItem label="Skill Level" value={details.skill_level} />
-              <DetailItem label="Daily Schedule" value={details.schedule} />
+              <DetailItem label={labels.ages} value={details.ages} />
+              <DetailItem label={labels.skill} value={details.skill_level} />
+              <DetailItem label={labels.schedule} value={details.schedule} />
 
               <motion.div
                 whileInView={{ opacity: [0, 1], x: [-40, 0] }}
@@ -58,7 +62,7 @@ export function SummerCampOverview({ overview, details, sessions }: Props) {
                 transition={{ ...transition, delay: 0.2 }}
               >
                 <h4 className="font-bold text-secondary text-[14px] tracking-[1.4px] uppercase mb-2">
-                  Locations
+                  {labels.locations}
                 </h4>
                 <div className="space-y-4">
                   {sessions.map((s, i) => (
@@ -67,7 +71,7 @@ export function SummerCampOverview({ overview, details, sessions }: Props) {
                         {s.name}
                       </p>
                       <p className="text-[#737373] text-[16px]">
-                        Dates: {s.dates}
+                        {labels.datesPrefix} {s.dates}
                       </p>
                       <p className="text-[#737373] text-[16px] whitespace-pre-line">
                         {s.address}

@@ -1,97 +1,52 @@
 import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
-
-import summerCampImg from "/images/hero_summer.webp";
-import showsImg from "/images/shows_hero.jpg";
-import eliteClinicImg from "/images/elite-clinc.webp";
-import freeTryImg from "/images/image_free_try.webp";
-import privateLessonsImg from "/images/program_2.jpg";
+import { Rich } from "#/features/site-blocks/rich";
 
 const t = { duration: 0.7, ease: [0.25, 0.1, 0.25, 1] as [number, number, number, number] };
 const vp = { once: true, margin: "-80px" };
 
-interface SeasonalProgram {
+export interface SeasonalProgram {
     title: string;
     description: string;
     image: string;
     imageAlt: string;
     to: string;
     badge?: string;
+    /** Texto del link al pie de la tarjeta. */
+    linkLabel?: string;
 }
 
-const programs: SeasonalProgram[] = [
-    {
-        title: "Summer Camp",
-        description:
-            "Intensive summer training for swimmers of all levels — world-class coaching in the Pacific Northwest.",
-        image: summerCampImg,
-        imageAlt: "Seattle Synchro Summer Camp",
-        to: "/programs/summer-camp",
-        badge: "Seasonal",
-    },
-    {
-        title: "Private Lessons",
-        description:
-            "One-on-one coaching to sharpen specific skills, drills, and new movements. A supplement to regular training.",
-        image: privateLessonsImg,
-        imageAlt: "Private artistic swimming lessons",
-        to: "/programs/private-lessons",
-        badge: "One-on-One",
-    },
-    {
-        title: "Elite Clinic",
-        description:
-            "Short-format clinics with elite coaches focused on specific technical and artistic skills.",
-        image: eliteClinicImg,
-        imageAlt: "Seattle Synchro Elite Clinic",
-        to: "/programs/elite-clinic",
-        badge: "Clinic",
-    },
-    {
-        title: "Shows",
-        description:
-            "Choreographed water performances combining technique, music, and artistic expression for events and celebrations.",
-        image: showsImg,
-        imageAlt: "Seattle Synchro Shows performance",
-        to: "/programs/shows",
-        badge: "Event",
-    },
-    {
-        title: "Free Try",
-        description:
-            "Curious about artistic swimming? Try a free introductory class and see if it's the right fit.",
-        image: freeTryImg,
-        imageAlt: "Free Try class",
-        to: "/programs/free-try",
-        badge: "Free",
-    },
-];
+interface Props {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    programs: SeasonalProgram[];
+}
 
-export function SeasonalPrograms() {
+export function SeasonalPrograms({ eyebrow, title, intro, programs }: Props) {
     return (
         <section className="bg-[#f5f5f5] p-6 md:px-12 md:py-24" aria-labelledby="seasonal-heading">
             <div className="max-w-screen-lg mx-auto space-y-12">
                 <div className="space-y-4 max-w-2xl">
-                    <span className="inline-block rounded-full px-3 py-1 bg-secondary text-white font-bold text-[12px] tracking-[1.4px] uppercase">
-                        Seasonal & Special
-                    </span>
+                    {eyebrow && <span className="inline-block rounded-full px-3 py-1 bg-secondary text-white font-bold text-[12px] tracking-[1.4px] uppercase">
+                        {eyebrow}
+                    </span>}
                     <h2
                         id="seasonal-heading"
                         className="font-bold text-secondary text-[36px] md:text-[56px] tracking-[-2.4px] uppercase leading-[1.05]"
                     >
-                        Camps, Clinics<br />& One-on-One
+                        <Rich text={title} />
                     </h2>
-                    <p className="text-[#737373] text-[16px] md:text-[17px] leading-[28px]">
-                        Short-format programs and events that complement year-round training — perfect
-                        as a starting point or as a supplement to regular practice.
-                    </p>
+                    {intro && <p className="text-[#737373] text-[16px] md:text-[17px] leading-[28px]">
+                        {intro}
+                    </p>}
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {programs.map((p, idx) => (
                         <motion.article
-                            key={p.title}
+                            key={idx}
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={vp}
@@ -120,7 +75,7 @@ export function SeasonalPrograms() {
                                         {p.description}
                                     </p>
                                     <span className="inline-flex items-center gap-2 font-bold text-secondary group-hover:text-primary text-[12px] tracking-[1.2px] uppercase pt-2 group-hover:gap-3 transition-all">
-                                        Learn More
+                                        {p.linkLabel ?? "Learn More"}
                                         <ArrowRight size={12} />
                                     </span>
                                 </div>

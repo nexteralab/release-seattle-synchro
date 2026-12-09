@@ -1,5 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { getFreeTryData, FreeTryPage } from '#/features/programs/free-try'
+import { loadPageBlocks } from '#/features/site-blocks/designs'
+import { PageBlocks } from '#/features/site-blocks/page-blocks'
+import { usePageDraft } from '#/features/site-blocks/preview'
+import type { PageBlock } from '#/lib/page-blocks'
+import type { FreeTryBlockProps } from '#/lib/page-blocks/programs/free-try'
 import { faqJsonLd } from '#/lib/seo'
 
 const SITE_URL = 'https://seattlesynchro.com'
@@ -53,8 +57,15 @@ const EVENT_JSONLD = JSON.stringify({
   },
 })
 
+/** Preguntas del bloque FAQ visible (para el JSON-LD de Google). */
+function faqOf(blocks: PageBlock[] | undefined) {
+  const b = blocks?.find((x) => x.type === 'freeTryFaq' && !x.hidden)
+  return b ? (b.props as unknown as FreeTryBlockProps<'freeTryFaq'>).faq : []
+}
+
 export const Route = createFileRoute('/_public/programs/free-try')({
-  loader: () => getFreeTryData(),
+  // Secciones de Admin › Pages (sin editar = lo publicado en config['free-try']).
+  loader: () => loadPageBlocks('/programs/free-try'),
   head: ({ loaderData }) => ({
     meta: [
       { title: TITLE },
@@ -83,13 +94,12 @@ export const Route = createFileRoute('/_public/programs/free-try')({
         type: 'application/ld+json',
         children: EVENT_JSONLD,
       },
-      ...(loaderData?.faq.length ? [faqJsonLd(loaderData.faq)] : []),
+      ...(faqOf(loaderData).length ? [faqJsonLd(faqOf(loaderData))] : []),
     ],
   }),
   component: RouteComponent,
 })
 
 function RouteComponent() {
-  const data = Route.useLoaderData()
-  return <FreeTryPage data={data} />
+  return <PageBlocks blocks={usePageDraft('/programs/free-try', Route.useLoaderData())} />
 }

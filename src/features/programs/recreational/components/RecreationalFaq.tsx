@@ -2,7 +2,14 @@ import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import type { RecreationalData } from '../types'
 
-export function RecreationalFaq({ section }: { section: RecreationalData['faq'] }) {
+export function RecreationalFaq({
+  section,
+  blogHref = '/team/blog',
+}: {
+  section: RecreationalData['faq']
+  /** Destino del link al blog. */
+  blogHref?: string
+}) {
   const [open, setOpen] = useState<number | null>(0)
 
   // Sin preguntas no hay sección.
@@ -46,7 +53,7 @@ export function RecreationalFaq({ section }: { section: RecreationalData['faq'] 
         {section.blogLabel && (
           <p className="mt-7 text-[#737373] text-[15px] md:text-[16px] leading-[26px]">
             {section.blogLead}{' '}
-            <Link to="/team/blog" className="text-secondary font-semibold hover:text-primary transition-colors">
+            <Link to={blogHref} className="text-secondary font-semibold hover:text-primary transition-colors">
               {section.blogLabel}
             </Link>
           </p>

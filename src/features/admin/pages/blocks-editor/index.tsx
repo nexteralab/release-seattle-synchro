@@ -6,7 +6,7 @@ import { toast } from 'sonner'
 import { Button } from '#/components/ui/button'
 import { publishDraft } from '#/features/site-blocks/preview'
 import { savePageBlocks } from '#/features/site-blocks/page-blocks.service'
-import { blockWithDefaults, defaultBlocks, newBlockId, pageBlocksInput, type BlockType, type BuilderPath, type PageBlock } from '#/lib/page-blocks'
+import { blockWithDefaults, newBlockId, pageBlocksInput, type BlockType, type BuilderPath, type PageBlock } from '#/lib/page-blocks'
 import { AddBlockDialog } from './add-block-dialog'
 import { BlockCard } from './block-card'
 import { issuesByPath } from './fields'
@@ -16,9 +16,9 @@ import { issuesByPath } from './fields'
  * ocultar y editar. Cada cambio va a la vista previa al instante; "Save and publish" lo lleva al sitio.
  * `onFocus`: sección abierta, para que la vista previa haga scroll hasta ella.
  */
-export function SectionsEditor({ path, saved, onFocus }: { path: BuilderPath; saved: PageBlock[] | null; onFocus: (id: string | null) => void }) {
+export function SectionsEditor({ path, saved, design, onFocus }: { path: BuilderPath; saved: PageBlock[] | null; /** Lo publicado antes del constructor. */ design: PageBlock[]; onFocus: (id: string | null) => void }) {
   const qc = useQueryClient()
-  const initial = saved ?? defaultBlocks(path)
+  const initial = saved ?? design
   const [blocks, setBlocks] = useState<PageBlock[]>(initial)
   const [base, setBase] = useState(() => JSON.stringify(initial))
   const [open, setOpen] = useState<string | null>(null)
@@ -103,7 +103,7 @@ export function SectionsEditor({ path, saved, onFocus }: { path: BuilderPath; sa
             disabled={disabled}
             onClick={() => {
               // No es destructivo: nada se publica hasta Save.
-              if (window.confirm('Replace every section with the original design? Nothing is published until you save.')) (setBlocks(defaultBlocks(path)), setOpen(null))
+              if (window.confirm('Replace every section with the original design? Nothing is published until you save.')) (setBlocks(structuredClone(design)), setOpen(null))
             }}
           >
             <RotateCcw /> Reset to design

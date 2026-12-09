@@ -16,14 +16,16 @@ import { getDashboard, type ContentItem } from './dashboard.service'
 // Un programa sin tocar en más de 60 días probablemente tiene fechas o precios viejos.
 const STALE_DAYS = 60
 
-const PROGRAMS: { key: string; name: string; to: LinkProps['to'] }[] = [
-  { key: 'summer-camp', name: 'Summer Camp', to: '/app/programs/summer-camp' },
-  { key: 'free-try', name: 'Free Try', to: '/app/programs/free-try' },
-  { key: 'elite-clinic', name: 'Elite Clinic', to: '/app/programs/elite-clinic' },
-  { key: 'competitive', name: 'Competitive', to: '/app/programs/competitive' },
-  { key: 'recreational', name: 'Recreational', to: '/app/programs/recreational' },
-  { key: 'beginner', name: 'Beginner', to: '/app/programs/beginner' },
-]
+// Se editan en Admin › Pages; la fecha es la del constructor, o la del editor viejo si nunca se tocó ahí.
+const PROGRAMS = [
+  { key: 'summer-camp', name: 'Summer Camp', path: '/programs/summer-camp' },
+  { key: 'free-try', name: 'Free Try', path: '/programs/free-try' },
+  { key: 'elite-clinic', name: 'Elite Clinic', path: '/programs/elite-clinic' },
+  { key: 'competitive', name: 'Competitive', path: '/programs/competitive' },
+  { key: 'recreational', name: 'Recreational', path: '/programs/recreational' },
+  { key: 'beginner', name: 'Beginner', path: '/programs/beginner' },
+].map((p) => ({ ...p, link: { to: '/app/pages/edit', search: { path: p.path } } as LinkProps }))
+const editedAt = (programs: Record<string, string>, p: (typeof PROGRAMS)[number]) => programs[`page:${p.path}`] ?? programs[p.key]
 
 const trafficConfig = {
   pageviews: { label: 'Pageviews', colors: { light: ['#0A0A67'], dark: ['#6666cc'] } },
@@ -70,7 +72,7 @@ export function DashboardPage() {
   const today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })
 
   const stalePrograms = data
-    ? PROGRAMS.filter((p) => !data.programs[p.key] || daysSince(data.programs[p.key]) > STALE_DAYS)
+    ? PROGRAMS.filter((p) => !editedAt(data.programs, p) || daysSince(editedAt(data.programs, p)) > STALE_DAYS)
     : []
 
   return (
@@ -144,13 +146,13 @@ export function DashboardPage() {
                   </Row>
                 ))}
                 {stalePrograms.map((p) => (
-                  <Row key={p.key} link={{ to: p.to }}>
+                  <Row key={p.key} link={p.link}>
                     <Badge variant="outline" className="text-[10px] border-amber-500/40 text-amber-600 dark:text-amber-400">
                       Review
                     </Badge>
                     <span className="flex-1 truncate">{p.name}</span>
                     <span className="shrink-0 text-[12px] text-muted-foreground">
-                      {data?.programs[p.key] ? `updated ${ago(data.programs[p.key])}` : 'never edited'}
+                      {data && editedAt(data.programs, p) ? `updated ${ago(editedAt(data.programs, p))}` : 'never edited'}
                     </span>
                   </Row>
                 ))}
@@ -204,12 +206,12 @@ export function DashboardPage() {
         </CardHeader>
         <CardContent className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2 px-3 pb-3">
           {PROGRAMS.map((p) => {
-            const at = data?.programs[p.key]
+            const at = data && editedAt(data.programs, p)
             const stale = !at || daysSince(at) > STALE_DAYS
             return (
               <Link
                 key={p.key}
-                to={p.to}
+                {...p.link}
                 className="group flex items-center justify-between gap-3 rounded-[8px] px-3 py-2.5 hover:bg-accent transition-colors"
               >
                 <div className="min-w-0">

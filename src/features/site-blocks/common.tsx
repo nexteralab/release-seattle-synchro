@@ -141,8 +141,10 @@ export function CtaBannerBlock({ p }: { p: BlockProps<'ctaBanner'> }) {
       description={p.text}
       linkToRegister={p.primary.label && p.primary.href ? p.primary.href : undefined}
       linkLabelRegister={p.primary.label}
-      linkToContact={p.secondary.href}
+      linkRegisterVariant="primary"
+      linkToContact={p.secondary.label ? p.secondary.href : undefined}
       linkLabelContact={p.secondary.label}
+      linkVariantContact="secondary"
       image={p.image}
       alt=""
     />

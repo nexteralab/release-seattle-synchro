@@ -1,8 +1,9 @@
 import { motion } from "motion/react";
+import { Rich } from "#/features/site-blocks/rich";
 
 const t = { duration: 0.6, ease: [0.25, 0.1, 0.25, 1] as [number, number, number, number] };
 
-export function ProgramsIndexHero() {
+export function ProgramsIndexHero({ eyebrow, title, text }: { eyebrow: string; title: string; text: string }) {
     return (
         <section
             className="relative bg-secondary text-white overflow-hidden"
@@ -13,14 +14,14 @@ export function ProgramsIndexHero() {
             <div className="absolute -bottom-20 -left-20 size-[420px] rounded-full bg-primary/10 blur-5xl" />
 
             <div className="relative max-w-screen-lg mx-auto px-6 md:px-12 py-20 md:py-28 flex flex-col items-start gap-6">
-                <motion.span
+                {eyebrow && <motion.span
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={t}
                     className="inline-block rounded-full px-3 py-1 bg-primary text-white font-bold text-[12px] tracking-[1.4px] uppercase"
                 >
-                    Pathways for every swimmer
-                </motion.span>
+                    {eyebrow}
+                </motion.span>}
 
                 <motion.h1
                     initial={{ opacity: 0, y: 20 }}
@@ -28,7 +29,7 @@ export function ProgramsIndexHero() {
                     transition={{ ...t, delay: 0.08 }}
                     className="font-bold text-white text-[56px] md:text-[96px] tracking-[-3.6px] uppercase leading-[1]"
                 >
-                    Programs
+                    <Rich text={title} />
                 </motion.h1>
 
                 <motion.p
@@ -37,8 +38,7 @@ export function ProgramsIndexHero() {
                     transition={{ ...t, delay: 0.16 }}
                     className="text-white/80 text-[16px] md:text-[20px] leading-[30px] max-w-2xl"
                 >
-                    From your first day in the water to elite competition. Year-round commitment
-                    programs, seasonal camps, and one-on-one coaching choose the path that fits.
+                    {text}
                 </motion.p>
             </div>
         </section>

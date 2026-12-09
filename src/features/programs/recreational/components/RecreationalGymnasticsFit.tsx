@@ -2,14 +2,22 @@ import gymImage from '/images/content.webp'
 import type { RecreationalData } from '../types'
 import { LeadText } from './LeadText'
 
-export function RecreationalGymnasticsFit({ section }: { section: RecreationalData['gymnasticsFit'] }) {
+const IMAGE = { src: gymImage, alt: 'Athlete in a vertical position during artistic swimming practice' }
+
+export function RecreationalGymnasticsFit({
+  section,
+  image = IMAGE,
+}: {
+  section: RecreationalData['gymnasticsFit']
+  image?: { src: string; alt: string }
+}) {
   return (
     <section className="p-6 md:px-12 lg:p-20 bg-white" aria-labelledby="gymnastics-fit-heading">
       <div className="max-w-screen-lg mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 items-center">
         <div className="relative w-full h-[300px] md:h-[480px] rounded-3xl overflow-hidden order-2 lg:order-1">
           <img
-            src={gymImage}
-            alt="Athlete in a vertical position during artistic swimming practice"
+            src={image.src}
+            alt={image.alt}
             className="w-full h-full object-cover"
           />
         </div>

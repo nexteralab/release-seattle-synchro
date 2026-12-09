@@ -3,7 +3,7 @@ import { z } from 'zod'
 // Campos del constructor de páginas (Admin › Pages › Edit page). Mismo patrón que bison / Cleaning Paradise.
 // Page builder fields. Each block's props are a zod object whose fields carry
 // `.meta({ kind, label })`: the server validates with it and the editor draws its form from it (admin/pages/blocks-editor/field-form.tsx).
-export type FieldKind = 'text' | 'textarea' | 'title' | 'image' | 'link' | 'list' | 'select' | 'toggle' | 'number'
+export type FieldKind = 'text' | 'textarea' | 'title' | 'image' | 'link' | 'list' | 'select' | 'toggle' | 'number' | 'group'
 export interface FieldMeta {
   kind: FieldKind
   label: string
@@ -43,7 +43,7 @@ export const F = {
       .object({ label: z.string().trim().max(80), href: z.string().trim().max(500) })
       .refine((v) => !v.label || /^(\/(?!\/)|#|https?:\/\/|mailto:|tel:)/i.test(v.href), { message: 'Use a site path (/contact-us), #section, https://, tel: or mailto:', path: ['href'] })
       .meta(meta({ kind: 'link', label, help })),
-  list: <T extends z.ZodObject>(label: string, item: T, o: { itemLabel: string; min?: number; max: number; help?: string }) =>
+  list: <T extends z.ZodType>(label: string, item: T, o: { itemLabel: string; min?: number; max: number; help?: string }) =>
     z
       .array(item)
       .min(o.min ?? 0)
@@ -51,6 +51,8 @@ export const F = {
       .meta(meta({ kind: 'list', label, itemLabel: o.itemLabel, help: o.help })),
   select: <const O extends readonly [string, ...string[]]>(label: string, options: O, optionLabels: Record<O[number], string>, help?: string) =>
     z.enum(options).meta(meta({ kind: 'select', label, optionLabels, help })),
+  /** Grupo de campos (ej. los datos de un equipo): se edita como una caja con sus campos. */
+  group: <S extends z.ZodRawShape>(label: string, shape: S, help?: string) => z.object(shape).meta(meta({ kind: 'group', label, help })),
   toggle: (label: string, help?: string) => z.boolean().meta(meta({ kind: 'toggle', label, help })),
   number: (label: string, min: number, max: number, help?: string) => z.number().int().min(min).max(max).meta(meta({ kind: 'number', label, help })),
 }

@@ -1,5 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { EliteClinicPage, getEliteClinicData } from '#/features/programs/elite-clinic'
+import { loadPageBlocks } from '#/features/site-blocks/designs'
+import { PageBlocks } from '#/features/site-blocks/page-blocks'
+import { usePageDraft } from '#/features/site-blocks/preview'
 
 const SITE_URL = 'https://seattlesynchro.com'
 const PAGE_URL = `${SITE_URL}/programs/elite-clinic`
@@ -56,7 +58,8 @@ const SCHEMA_JSONLD = JSON.stringify({
 })
 
 export const Route = createFileRoute('/_public/programs/elite-clinic')({
-  loader: () => getEliteClinicData(),
+  // Secciones de Admin › Pages (sin editar = lo publicado en config['elite-clinic']).
+  loader: () => loadPageBlocks('/programs/elite-clinic'),
   head: () => ({
     meta: [
       { title: TITLE },
@@ -82,6 +85,5 @@ export const Route = createFileRoute('/_public/programs/elite-clinic')({
 })
 
 function RouteComponent() {
-  const data = Route.useLoaderData()
-  return <EliteClinicPage data={data} />
+  return <PageBlocks blocks={usePageDraft('/programs/elite-clinic', Route.useLoaderData())} />
 }

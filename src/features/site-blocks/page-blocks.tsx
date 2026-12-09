@@ -2,6 +2,16 @@ import { Fragment, type ReactNode } from 'react'
 import type { BlockProps, BlockType, PageBlock } from '#/lib/page-blocks'
 import { CardGrid, Checklist, CtaBannerBlock, Faq, Gallery, LogoGrid, ReviewsBlock, StatsBand, Steps, Testimonial, TextBlock, TextImage, Video } from './common'
 import { CoachesSection, HomeHero, LatestNews, LatestPosts } from './home'
+import { BEGINNER_RENDER } from './programs/beginner'
+import { RECREATIONAL_RENDER } from './programs/recreational'
+import { PROGRAMS_INDEX_RENDER } from './programs/programs-index'
+import { PRIVATE_LESSONS_RENDER } from './programs/private-lessons'
+import { SHOWS_RENDER } from './programs/shows'
+import { SUMMER_CAMP_RENDER } from './programs/summer-camp'
+import { COMPETITIVE_RENDER } from './programs/competitive'
+import { ELITE_CLINIC_RENDER } from './programs/elite-clinic'
+import { COMPARE_RENDER, FREE_TRY_RENDER } from './programs/free-try'
+import { TRY_OUT_RENDER } from './programs/try-out'
 
 const RENDER: { [T in BlockType]: (p: BlockProps<T>) => ReactNode } = {
   textImage: (p) => <TextImage p={p} />,
@@ -21,6 +31,17 @@ const RENDER: { [T in BlockType]: (p: BlockProps<T>) => ReactNode } = {
   latestNews: (p) => <LatestNews p={p} />,
   latestPosts: (p) => <LatestPosts p={p} />,
   coachesSpotlight: (p) => <CoachesSection p={p} />,
+  ...BEGINNER_RENDER,
+  ...RECREATIONAL_RENDER,
+  ...PROGRAMS_INDEX_RENDER,
+  ...PRIVATE_LESSONS_RENDER,
+  ...SHOWS_RENDER,
+  ...SUMMER_CAMP_RENDER,
+  ...COMPETITIVE_RENDER,
+  ...ELITE_CLINIC_RENDER,
+  ...COMPARE_RENDER,
+  ...FREE_TRY_RENDER,
+  ...TRY_OUT_RENDER,
 }
 
 /** Las secciones de una página del constructor, en orden (las ocultas no se pintan). */

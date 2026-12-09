@@ -1,10 +1,11 @@
 import { Plus } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '#/components/ui/dialog'
-import { BLOCKS, COMMON_BLOCKS, HOME_BLOCKS, type BlockType } from '#/lib/page-blocks'
+import { BLOCKS, COMMON_BLOCKS, HOME_BLOCKS, PROGRAM_BLOCKS, type BlockType } from '#/lib/page-blocks'
 
 const GROUPS: { title: string; types: BlockType[] }[] = [
   { title: 'Ready-made components', types: Object.keys(COMMON_BLOCKS) as BlockType[] },
   { title: 'Sections from the home page', types: Object.keys(HOME_BLOCKS) as BlockType[] },
+  { title: 'Sections from the program pages', types: Object.keys(PROGRAM_BLOCKS) as BlockType[] },
 ]
 
 /** Catálogo: elegir uno lo inserta con texto de ejemplo (después se edita como cualquier sección). */

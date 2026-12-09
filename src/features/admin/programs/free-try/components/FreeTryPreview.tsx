@@ -1,10 +1,11 @@
+import type { ReactNode } from 'react'
 import { CtaBanner } from '#/components/CtaBanner'
-import { FreeTryFaq } from '#/features/programs/free-try/components/FreeTryFaq'
-import { FreeTryHero } from '#/features/programs/free-try/components/FreeTryHero'
-import { FreeTrySafety } from '#/features/programs/free-try/components/FreeTrySafety'
-import { FreeTryOverview } from '#/features/programs/free-try/components/FreeTryOverview'
-import { FreeTryRequirements } from '#/features/programs/free-try/components/FreeTryRequirements'
 import type { FreeTryData } from '#/features/programs/free-try/types'
+import { FREE_TRY_RENDER } from '#/features/site-blocks/programs/free-try'
+import { FREE_TRY_BLOCKS, freeTryLayout } from '#/lib/page-blocks/programs/free-try'
+
+type FreeTryType = keyof typeof FREE_TRY_BLOCKS
+const isFreeTryBlock = (t: string): t is FreeTryType => t in FREE_TRY_BLOCKS
 
 interface Props {
   data: FreeTryData
@@ -29,11 +30,14 @@ export function FreeTryPreview({ data }: Props) {
           quedan feas. overflow-x sí, porque el zoom 0.42 desborda a lo ancho. */}
       <div className="overflow-x-hidden">
         <div className="brand-surface" style={{ zoom: '0.42' }}>
-          <FreeTryHero hero={data.hero} />
-          <FreeTryOverview data={data} />
-          <FreeTrySafety safety={data.safety} />
-          <FreeTryRequirements />
-          <FreeTryFaq faqs={data.faq} />
+          {/* Las mismas secciones que la página (bloques de Admin › Pages) con los datos del formulario. */}
+          {freeTryLayout(data).map((e, i) =>
+            isFreeTryBlock(e.type) ? (
+              <div key={i}>
+                {(FREE_TRY_RENDER[e.type] as (p: unknown) => ReactNode)({ ...FREE_TRY_BLOCKS[e.type].defaults, ...e.props })}
+              </div>
+            ) : null,
+          )}
           <CtaBanner
             heading={data.banner.heading}
             description={data.banner.description}

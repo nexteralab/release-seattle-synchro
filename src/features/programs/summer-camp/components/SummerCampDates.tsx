@@ -11,9 +11,11 @@ interface Props {
   sessions: CampSession[]
   schedule: string
   pricePerWeek: string
+  /** "Session" → "Session 1", "Session 2"… */
+  sessionLabel?: string
 }
 
-export function SummerCampDates({ dates, sessions, schedule, pricePerWeek }: Props) {
+export function SummerCampDates({ dates, sessions, schedule, pricePerWeek, sessionLabel = 'Session' }: Props) {
   return (
     <section
       className="bg-[#0A0A67] px-6 py-16 md:px-20 md:py-24"
@@ -63,7 +65,7 @@ export function SummerCampDates({ dates, sessions, schedule, pricePerWeek }: Pro
               >
                 {/* Session número */}
                 <span className="font-bold text-[#63AC23] text-[11px] tracking-[2.2px] uppercase">
-                  Session {i + 1}
+                  {sessionLabel} {i + 1}
                 </span>
 
                 {/* Fecha grande */}

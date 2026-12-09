@@ -1,9 +1,7 @@
-import imgPrivateLessonsHero from '/images/content.webp'
-
 const HERO_IMAGE =
     'https://images.unsplash.com/photo-1530549387789-4c1017266635?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1600'
 
-export function PrivateLessonsHero() {
+export function PrivateLessonsHero({ image, alt }: { image: string; alt: string }) {
     return (
         <section
             className="relative md:h-[80vh] h-[40vh] flex items-center justify-center overflow-hidden"
@@ -11,8 +9,8 @@ export function PrivateLessonsHero() {
         >
             <div className="absolute inset-0">
                 <img
-                    src={imgPrivateLessonsHero}
-                    alt="Seattle Synchro private lessons"
+                    src={image}
+                    alt={alt}
                     className="w-full h-full object-cover"
                     onError={(e) => {
                         e.currentTarget.src = HERO_IMAGE

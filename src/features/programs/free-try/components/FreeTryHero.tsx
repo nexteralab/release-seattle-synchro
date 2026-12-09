@@ -1,6 +1,5 @@
-import heroImage from '/images/programs/download.webp'
 import { motion } from 'motion/react'
-import type { FreeTryHeroContent } from '../types'
+import type { FreeTryBlockProps } from '#/lib/page-blocks/programs/free-try'
 
 const HERO_FALLBACK =
   'https://images.unsplash.com/photo-1774009304081-ca87dd2f5d99?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzd2ltbWluZyUyMGNvYWNoJTIwcG9vbHNpZGUlMjB0cmFpbmluZ3xlbnwxfHx8fDE3NzUxNzY0NTR8MA&ixlib=rb-4.1.0&q=80&w=1080'
@@ -8,20 +7,14 @@ const HERO_FALLBACK =
 const t = { duration: 0.35, ease: [0.35, 0.85, 0.25, 1] as [number, number, number, number] }
 const vp = { once: true }
 
-interface Props {
-  hero: FreeTryHeroContent
-}
-
-export function FreeTryHero({ hero }: Props) {
-  // Sin imagen propia en base, se usa la del bundle.
-  const src = hero.image || heroImage
+export function FreeTryHero({ p: hero }: { p: FreeTryBlockProps<'freeTryHero'> }) {
   return (
     <section className="bg-white" aria-label="Free Try hero">
       <div className="p-6 pt-10 md:p-12 md:px-20 md:pt-16">
         <div className="relative w-full h-[30vh] md:h-[40vh] lg:h-[50vh] rounded-3xl overflow-hidden max-w-screen-xl mx-auto">
           <img
-            src={src}
-            alt="Artistic swimming coach training kids poolside"
+            src={hero.image.src}
+            alt={hero.image.alt}
             className="w-full h-full object-cover"
             onError={(e) => {
               e.currentTarget.src = HERO_FALLBACK
@@ -49,12 +42,12 @@ export function FreeTryHero({ hero }: Props) {
         </p>
         <div className="pt-4 flex flex-col items-center gap-4">
           <a
-            href={hero.ctaUrl}
+            href={hero.cta.href}
             target="_blank"
             rel="noopener"
             className="inline-block bg-secondary text-white rounded-full px-12 py-4 font-bold text-[14px] tracking-[2.8px] uppercase hover:bg-secondary/90 transition-colors"
           >
-            {hero.ctaLabel}
+            {hero.cta.label}
           </a>
         </div>
       </motion.div>
