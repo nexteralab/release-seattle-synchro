@@ -1,7 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { KnoxingPage } from "#/features/athletes/knoxing/KnoxingPage";
+import { PageBlocks } from "#/features/site-blocks/page-blocks";
+import { loadPageBlocks } from "#/features/site-blocks/designs";
+import { usePageDraft } from "#/features/site-blocks/preview";
 import { SEO_SEED, withSeo } from "#/lib/page-seo";
 
+const PATH = "/athletes/knoxing";
 const SITE_URL = "https://seattlesynchro.com";
 const PAGE_URL = `${SITE_URL}/athletes/knoxing`;
 const OG_IMAGE = `${SITE_URL}${SEO_SEED["/athletes/knoxing"].image}`;
@@ -71,5 +74,11 @@ export const Route = createFileRoute("/_public/athletes/knoxing")({
     links: [{ rel: "canonical", href: PAGE_URL }],
     scripts: [{ type: "application/ld+json", children: HOWTO_JSONLD }],
   }),
-  component: () => <KnoxingPage />,
+  // Secciones de Admin › Pages (sin editar = el diseño de siempre).
+  loader: () => loadPageBlocks(PATH),
+  component: RouteComponent,
 });
+
+function RouteComponent() {
+  return <PageBlocks blocks={usePageDraft(PATH, Route.useLoaderData())} />;
+}

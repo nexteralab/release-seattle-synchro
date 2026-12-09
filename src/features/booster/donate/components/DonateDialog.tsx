@@ -1,18 +1,27 @@
 import { useEffect, useState } from 'react'
 import { X } from 'lucide-react'
 
-const BASE_PAYPAL_URL =
-  'https://www.paypal.com/donate/?cmd=_donations&business=synchrotreasurer%40yahoo.com&item_name=Seattle+Synchro+Booster+Club&currency_code=USD&source=url&Z3JncnB0='
+/** Textos y cuenta de PayPal: se editan en Admin › Pages (bloque "Donate: ways to give"). */
+export interface PaypalSettings {
+  title: string
+  text: string
+  account: string
+  itemName: string
+  amounts: number[]
+  preselected: number
+}
 
-const PRESET_AMOUNTS = [25, 50, 100, 250, 500]
+const paypalUrl = (p: PaypalSettings, amount: number) =>
+  `https://www.paypal.com/donate/?${new URLSearchParams({ cmd: '_donations', business: p.account, item_name: p.itemName, currency_code: 'USD', source: 'url', amount: String(amount), no_recurring: '0' })}`
 
 interface Props {
   open: boolean
   onClose: () => void
+  paypal: PaypalSettings
 }
 
-export function DonateDialog({ open, onClose }: Props) {
-  const [selected, setSelected] = useState<number | null>(50)
+export function DonateDialog({ open, onClose, paypal }: Props) {
+  const [selected, setSelected] = useState<number | null>(paypal.preselected)
   const [custom, setCustom] = useState('')
 
   useEffect(() => {
@@ -36,8 +45,7 @@ export function DonateDialog({ open, onClose }: Props) {
 
   const handleContinue = () => {
     if (!isValid) return
-    const url = `${BASE_PAYPAL_URL}&amount=${finalAmount}&no_recurring=0`
-    window.open(url, '_blank', 'noopener,noreferrer')
+    window.open(paypalUrl(paypal, finalAmount), '_blank', 'noopener,noreferrer')
     onClose()
   }
 
@@ -68,14 +76,14 @@ export function DonateDialog({ open, onClose }: Props) {
           id="donate-dialog-title"
           className="font-bold text-primary text-[24px] md:text-[28px] tracking-[-1px] uppercase mb-2"
         >
-          Choose an amount
+          {paypal.title}
         </h3>
         <p className="text-[#737373] text-[14px] leading-[22px] mb-6">
-          You'll be redirected to PayPal to complete your secure donation.
+          {paypal.text}
         </p>
 
         <div className="grid grid-cols-3 gap-2 mb-4">
-          {PRESET_AMOUNTS.map((amount) => {
+          {paypal.amounts.map((amount) => {
             const active = selected === amount && !custom
             return (
               <button

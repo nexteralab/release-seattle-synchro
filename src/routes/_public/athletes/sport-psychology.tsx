@@ -1,7 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SportPsychologyPage } from "#/features/athletes/sport-psychology/SportPsychologyPage";
+import { PageBlocks } from "#/features/site-blocks/page-blocks";
+import { loadPageBlocks } from "#/features/site-blocks/designs";
+import { usePageDraft } from "#/features/site-blocks/preview";
 import { SEO_SEED, withSeo } from "#/lib/page-seo";
 
+const PATH = "/athletes/sport-psychology";
 const SITE_URL = "https://seattlesynchro.com";
 const PAGE_URL = `${SITE_URL}/athletes/sport-psychology`;
 const OG_IMAGE = `${SITE_URL}${SEO_SEED["/athletes/sport-psychology"].image}`;
@@ -33,6 +36,8 @@ const SCHEMA_JSONLD = JSON.stringify({
 });
 
 export const Route = createFileRoute("/_public/athletes/sport-psychology")({
+  // Secciones de Admin › Pages (sin editar = el diseño de siempre).
+  loader: () => loadPageBlocks(PATH),
   head: ({ match }) => withSeo(match, "/athletes/sport-psychology", {
     meta: [
       { title: TITLE },
@@ -54,5 +59,9 @@ export const Route = createFileRoute("/_public/athletes/sport-psychology")({
     links: [{ rel: "canonical", href: PAGE_URL }],
     scripts: [{ type: "application/ld+json", children: SCHEMA_JSONLD }],
   }),
-  component: () => <SportPsychologyPage />,
+  component: RouteComponent,
 });
+
+function RouteComponent() {
+  return <PageBlocks blocks={usePageDraft(PATH, Route.useLoaderData())} />;
+}

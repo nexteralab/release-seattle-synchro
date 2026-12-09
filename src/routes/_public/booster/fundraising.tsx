@@ -1,7 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { FundraisingPage } from "#/features/booster/fundraising/FundraisingPage";
+import { PageBlocks } from "#/features/site-blocks/page-blocks";
+import { loadPageBlocks } from "#/features/site-blocks/designs";
+import { usePageDraft } from "#/features/site-blocks/preview";
 import { SEO_SEED, withSeo } from "#/lib/page-seo";
 
+const PATH = "/booster/fundraising";
 const SITE_URL = "https://seattlesynchro.com";
 const PAGE_URL = `${SITE_URL}/booster/fundraising`;
 const OG_IMAGE = `${SITE_URL}${SEO_SEED["/booster/fundraising"].image}`;
@@ -71,5 +74,11 @@ export const Route = createFileRoute("/_public/booster/fundraising")({
     links: [{ rel: "canonical", href: PAGE_URL }],
     scripts: [{ type: "application/ld+json", children: SCHEMA_JSONLD }],
   }),
-  component: () => <FundraisingPage />,
+  // Secciones de Admin › Pages (sin editar = el diseño de siempre).
+  loader: () => loadPageBlocks(PATH),
+  component: RouteComponent,
 });
+
+function RouteComponent() {
+  return <PageBlocks blocks={usePageDraft(PATH, Route.useLoaderData())} />;
+}

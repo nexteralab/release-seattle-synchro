@@ -1,3 +1,4 @@
+import { queryOptions } from '@tanstack/react-query'
 import { getConfig, setConfig } from '#/features/programs/config.service'
 
 // Documentos públicos del Booster Club (501c3). Se editan en /app/booster.
@@ -26,3 +27,6 @@ export async function getBoosterDocs(): Promise<BoosterDocs> {
 }
 
 export const saveBoosterDocs = (documents: BoosterDocs) => setConfig('booster', { documents })
+
+/** Página pública: el route los precarga y el bloque de documentos los lee (también en la vista previa del editor). */
+export const boosterDocsQueryOptions = queryOptions({ queryKey: ['booster-docs'], queryFn: getBoosterDocs, staleTime: 60_000 })

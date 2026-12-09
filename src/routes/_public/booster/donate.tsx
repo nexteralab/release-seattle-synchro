@@ -1,8 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { DonatePage } from "#/features/booster/donate/DonatePage";
-import { getBoosterDocs } from "#/features/booster/booster.service";
+import { PageBlocks } from "#/features/site-blocks/page-blocks";
+import { loadPageBlocks } from "#/features/site-blocks/designs";
+import { usePageDraft } from "#/features/site-blocks/preview";
+import { boosterDocsQueryOptions } from "#/features/booster/booster.service";
 import { SEO_SEED, withSeo } from "#/lib/page-seo";
 
+const PATH = "/booster/donate";
 const SITE_URL = "https://seattlesynchro.com";
 const PAGE_URL = `${SITE_URL}/booster/donate`;
 const OG_IMAGE = `${SITE_URL}${SEO_SEED["/booster/donate"].image}`;
@@ -61,8 +64,14 @@ export const Route = createFileRoute("/_public/booster/donate")({
     links: [{ rel: "canonical", href: PAGE_URL }],
     scripts: [{ type: "application/ld+json", children: SCHEMA_JSONLD }],
   }),
-  loader: () => getBoosterDocs(),
-  component: function DonateRoute() {
-    return <DonatePage documents={Route.useLoaderData()} />;
+  // Secciones de Admin › Pages; los documentos (Admin › Booster) se precargan para su bloque.
+  loader: async ({ context: { queryClient } }) => {
+    await queryClient.ensureQueryData(boosterDocsQueryOptions);
+    return loadPageBlocks(PATH);
   },
+  component: RouteComponent,
 });
+
+function RouteComponent() {
+  return <PageBlocks blocks={usePageDraft(PATH, Route.useLoaderData())} />;
+}

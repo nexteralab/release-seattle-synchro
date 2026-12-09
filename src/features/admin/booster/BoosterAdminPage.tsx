@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
+import { useQueryClient } from '@tanstack/react-query'
 import { ExternalLink, FileUp, Plus, Trash2 } from 'lucide-react'
 import { Button } from '#/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '#/components/ui/card'
@@ -15,6 +16,7 @@ import {
 } from '#/features/booster/booster.service'
 
 export function BoosterAdminPage() {
+  const queryClient = useQueryClient()
   const [docs, setDocs] = useState<BoosterDocs>({})
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -52,6 +54,7 @@ export function BoosterAdminPage() {
     try {
       await saveBoosterDocs(clean)
       setDocs(clean)
+      queryClient.invalidateQueries({ queryKey: ['booster-docs'] }) // la página pública de Donate
       toast.success('Booster documents saved')
     } catch {
       toast.error('Failed to save')

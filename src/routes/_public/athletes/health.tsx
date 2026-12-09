@@ -1,7 +1,10 @@
-import { HealthWellnessPage } from "#/features/athletes/health-wellness/HealthWellnessPage";
+import { PageBlocks } from "#/features/site-blocks/page-blocks";
+import { loadPageBlocks } from "#/features/site-blocks/designs";
+import { usePageDraft } from "#/features/site-blocks/preview";
 import { createFileRoute } from "@tanstack/react-router";
 import { SEO_SEED, withSeo } from "#/lib/page-seo";
 
+const PATH = "/athletes/health";
 const SITE_URL = "https://seattlesynchro.com";
 const PAGE_URL = `${SITE_URL}/athletes/health`;
 const OG_IMAGE = `${SITE_URL}${SEO_SEED["/athletes/health"].image}`;
@@ -33,6 +36,8 @@ const SCHEMA_JSONLD = JSON.stringify({
 });
 
 export const Route = createFileRoute("/_public/athletes/health")({
+  // Secciones de Admin › Pages (sin editar = el diseño de siempre).
+  loader: () => loadPageBlocks(PATH),
   head: ({ match }) => withSeo(match, "/athletes/health", {
     meta: [
       { title: TITLE },
@@ -54,5 +59,9 @@ export const Route = createFileRoute("/_public/athletes/health")({
     links: [{ rel: "canonical", href: PAGE_URL }],
     scripts: [{ type: "application/ld+json", children: SCHEMA_JSONLD }],
   }),
-  component: () => <HealthWellnessPage />,
+  component: RouteComponent,
 });
+
+function RouteComponent() {
+  return <PageBlocks blocks={usePageDraft(PATH, Route.useLoaderData())} />;
+}

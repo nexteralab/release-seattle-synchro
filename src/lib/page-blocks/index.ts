@@ -21,6 +21,9 @@ import { TRY_OUT_BLOCKS, tryOutLayout } from './programs/try-out'
 import { FREE_TRY_DEFAULTS } from '#/features/programs/free-try/defaults'
 import { TRY_OUT_DEFAULTS } from '#/features/programs/try-out/defaults'
 import { TEAM_BLOCKS, TEAM_LAYOUTS } from './team'
+import { HALL_OF_FAME_BLOCKS, HALL_OF_FAME_LAYOUTS } from './hall-of-fame'
+import { ATHLETES_BLOCKS, ATHLETES_LAYOUTS } from './athletes'
+import { KNOX_BOOSTER_BLOCKS, KNOX_BOOSTER_LAYOUTS } from './knoxing-booster'
 
 // Constructor de páginas (Admin › Pages › Edit page): una página = bloques en orden
 // { id, type, hidden, props }, guardados en config['page:<path>']. Sin fila = la composición
@@ -31,7 +34,10 @@ import { TEAM_BLOCKS, TEAM_LAYOUTS } from './team'
 export const PROGRAM_BLOCKS = { ...BEGINNER_BLOCKS, ...RECREATIONAL_BLOCKS, ...PROGRAMS_INDEX_BLOCKS, ...PRIVATE_LESSONS_BLOCKS, ...SHOWS_BLOCKS, ...SUMMER_CAMP_BLOCKS,
   ...COMPETITIVE_BLOCKS, ...ELITE_CLINIC_BLOCKS, ...COMPARE_BLOCKS, ...FREE_TRY_BLOCKS, ...TRY_OUT_BLOCKS }
 
-export const BLOCKS = { ...COMMON_BLOCKS, ...HOME_BLOCKS, ...PROGRAM_BLOCKS, ...TEAM_BLOCKS } satisfies Record<string, BlockDef>
+/** Secciones de Athletes y Boosters. */
+export const ATHLETES_BOOSTER_BLOCKS = { ...HALL_OF_FAME_BLOCKS, ...ATHLETES_BLOCKS, ...KNOX_BOOSTER_BLOCKS }
+
+export const BLOCKS = { ...COMMON_BLOCKS, ...HOME_BLOCKS, ...PROGRAM_BLOCKS, ...TEAM_BLOCKS, ...ATHLETES_BOOSTER_BLOCKS } satisfies Record<string, BlockDef>
 export type BlockType = keyof typeof BLOCKS
 export const BLOCK_TYPES = Object.keys(BLOCKS) as [BlockType, ...BlockType[]]
 export type BlockProps<T extends BlockType> = z.output<(typeof BLOCKS)[T]['schema']>
@@ -80,6 +86,9 @@ export const DEFAULT_LAYOUTS = {
   '/programs/beginner': beginnerLayout(BEGINNER_DEFAULTS) as LayoutEntry[],
   '/programs/recreational': recreationalLayout(RECREATIONAL_DEFAULTS) as LayoutEntry[],
   ...(TEAM_LAYOUTS as Record<keyof typeof TEAM_LAYOUTS, LayoutEntry[]>),
+  ...(HALL_OF_FAME_LAYOUTS as Record<keyof typeof HALL_OF_FAME_LAYOUTS, LayoutEntry[]>),
+  ...(ATHLETES_LAYOUTS as Record<keyof typeof ATHLETES_LAYOUTS, LayoutEntry[]>),
+  ...(KNOX_BOOSTER_LAYOUTS as Record<keyof typeof KNOX_BOOSTER_LAYOUTS, LayoutEntry[]>),
 } satisfies Record<string, readonly LayoutEntry[]>
 
 export type BuilderPath = keyof typeof DEFAULT_LAYOUTS

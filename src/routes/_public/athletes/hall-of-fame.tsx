@@ -1,7 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { HallOfFamePage } from "#/features/athletes/hall-of-fame/HallOfFamePage";
+import { PageBlocks } from "#/features/site-blocks/page-blocks";
+import { loadPageBlocks } from "#/features/site-blocks/designs";
+import { usePageDraft } from "#/features/site-blocks/preview";
 import { SEO_SEED, withSeo } from "#/lib/page-seo";
 
+const PATH = "/athletes/hall-of-fame";
 const SITE_URL = "https://seattlesynchro.com";
 const PAGE_URL = `${SITE_URL}/athletes/hall-of-fame`;
 const OG_IMAGE = `${SITE_URL}${SEO_SEED["/athletes/hall-of-fame"].image}`;
@@ -27,6 +30,8 @@ const SCHEMA_JSONLD = JSON.stringify({
 });
 
 export const Route = createFileRoute("/_public/athletes/hall-of-fame")({
+  // Secciones de Admin › Pages (sin editar = el diseño de siempre).
+  loader: () => loadPageBlocks(PATH),
   head: ({ match }) => withSeo(match, "/athletes/hall-of-fame", {
     meta: [
       { title: TITLE },
@@ -48,5 +53,9 @@ export const Route = createFileRoute("/_public/athletes/hall-of-fame")({
     links: [{ rel: "canonical", href: PAGE_URL }],
     scripts: [{ type: "application/ld+json", children: SCHEMA_JSONLD }],
   }),
-  component: HallOfFamePage,
+  component: RouteComponent,
 });
+
+function RouteComponent() {
+  return <PageBlocks blocks={usePageDraft(PATH, Route.useLoaderData())} />;
+}

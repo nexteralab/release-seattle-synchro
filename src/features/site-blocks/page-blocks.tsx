@@ -13,6 +13,9 @@ import { ELITE_CLINIC_RENDER } from './programs/elite-clinic'
 import { COMPARE_RENDER, FREE_TRY_RENDER } from './programs/free-try'
 import { TRY_OUT_RENDER } from './programs/try-out'
 import { TEAM_RENDER } from './team'
+import { HALL_OF_FAME_RENDER } from './hall-of-fame'
+import { ATHLETES_RENDER } from './athletes'
+import { KNOX_BOOSTER_RENDER } from './knoxing-booster'
 
 const RENDER: { [T in BlockType]: (p: BlockProps<T>) => ReactNode } = {
   textImage: (p) => <TextImage p={p} />,
@@ -44,6 +47,9 @@ const RENDER: { [T in BlockType]: (p: BlockProps<T>) => ReactNode } = {
   ...FREE_TRY_RENDER,
   ...TRY_OUT_RENDER,
   ...TEAM_RENDER,
+  ...HALL_OF_FAME_RENDER,
+  ...ATHLETES_RENDER,
+  ...KNOX_BOOSTER_RENDER,
 }
 
 /** Las secciones de una página del constructor, en orden (las ocultas no se pintan). */

@@ -13,8 +13,6 @@ export interface SitePage {
   editor: PageEditor
 }
 
-const soon = { kind: 'soon' } as const
-const own = (to: string, what: string) => ({ kind: 'own', to, what }) as const
 
 export const SITE_PAGES: SitePage[] = [
   { group: 'Home', name: 'Home', path: '/', editor: { kind: 'sections' } },
@@ -41,14 +39,14 @@ export const SITE_PAGES: SitePage[] = [
   { group: 'Team', name: 'Blog', path: '/team/blog', editor: { kind: 'sections' } },
   { group: 'Team', name: 'News', path: '/team/news', editor: { kind: 'sections' } },
 
-  { group: 'Athletes', name: 'Hall of Fame', path: '/athletes/hall-of-fame', editor: soon },
-  { group: 'Athletes', name: 'Safety', path: '/athletes/safety', editor: soon },
-  { group: 'Athletes', name: 'Health & Wellness', path: '/athletes/health', editor: soon },
-  { group: 'Athletes', name: 'Knoxing', path: '/athletes/knoxing', editor: soon },
-  { group: 'Athletes', name: 'Sport Psychology', path: '/athletes/sport-psychology', editor: soon },
+  { group: 'Athletes', name: 'Hall of Fame', path: '/athletes/hall-of-fame', editor: { kind: 'sections' } },
+  { group: 'Athletes', name: 'Safety', path: '/athletes/safety', editor: { kind: 'sections' } },
+  { group: 'Athletes', name: 'Health & Wellness', path: '/athletes/health', editor: { kind: 'sections' } },
+  { group: 'Athletes', name: 'Knoxing', path: '/athletes/knoxing', editor: { kind: 'sections' } },
+  { group: 'Athletes', name: 'Sport Psychology', path: '/athletes/sport-psychology', editor: { kind: 'sections' } },
 
-  { group: 'Boosters', name: 'Donate', path: '/booster/donate', editor: own('/app/booster', 'The documents (bylaws, minutes…). Page texts: coming soon') },
-  { group: 'Boosters', name: 'Fundraising', path: '/booster/fundraising', editor: soon },
+  { group: 'Boosters', name: 'Donate', path: '/booster/donate', editor: { kind: 'sections' } },
+  { group: 'Boosters', name: 'Fundraising', path: '/booster/fundraising', editor: { kind: 'sections' } },
 
   { group: 'Contact', name: 'Contact Us', path: '/contact-us', editor: { kind: 'sections' } },
 ]

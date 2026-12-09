@@ -56,20 +56,22 @@ Las 10 páginas de programas y las 6 de Summer Camp por ciudad se editan en **Ad
 
 El detalle de cada post/noticia sigue con su editor (Admin › Blogs / News).
 
-### Athletes — todo ❌
-| Página | Contenido fijo |
+### Athletes — ✅ en el constructor
+| Página | Secciones (Admin › Pages) |
 |---|---|
-| `/athletes/hall-of-fame` | Perfiles (Coach Yuki, Keana Hunter, Audrey Kwon, Jillian Penner), equipos nacionales USA y Brasil, números del equipo, oro olímpico 1984, banner |
-| `/athletes/safety` | SafeSport, conmociones, paro cardíaco (con links), banner |
-| `/athletes/health` | Nutrición, sueño, hidratación (con links), banner |
-| `/athletes/knoxing` | Materiales (8), 3 pasos, 5 videos |
-| `/athletes/sport-psychology` | Intro y 7 habilidades mentales con 4 puntos cada una |
+| `/athletes/hall-of-fame` | Foto, intro, 4 perfiles (foto, medallas, carrera), equipos nacionales USA y Brasil, números, oro olímpico 1984, banner |
+| `/athletes/safety` | Hero con cita, temas (SafeSport, conmociones, paro cardíaco) con links, banner |
+| `/athletes/health` | Hero, temas (nutrición, sueño, hidratación) con links, banner |
+| `/athletes/knoxing` | Hero, intro, materiales, pasos, recursos (videos) |
+| `/athletes/sport-psychology` | Hero con cita, intro, habilidades (ícono a elegir, viñetas) |
 
-### Boosters
-| Página | Estado | Editable | Fijo |
-|---|---|---|---|
-| `/booster/donate` | 🟡 | Documentos por categoría (Admin › Booster) | Descripción del club, EIN/UBI, dirección postal, montos de PayPal, banner |
-| `/booster/fundraising` | ❌ | — | 3 socios (**AmazonSmile ya no existe**), banner |
+### Boosters — ✅ en el constructor
+| Página | Secciones (Admin › Pages) | Datos de otra sección del admin |
+|---|---|---|
+| `/booster/donate` | Foto, about (EIN/UBI), ways to give (dirección, PayPal: cuenta y montos), documentos (textos), banner | Los documentos (Admin › Booster) |
+| `/booster/fundraising` | Hero, socios (lista editable; **AmazonSmile ya no existe**, el cliente decide), banner | — |
+
+Fijo en el código: los JSON-LD de estas rutas (taxID de Donate, socios de Fundraising, pasos HowTo de Knoxing) y los nombres de las categorías de documentos.
 
 ### Contact — `/contact-us` ✅ en el constructor
 Hero, email, teléfono, horario y título del formulario. Fijo: los asuntos del formulario y el destinatario del correo. El horario **no coincide con el del footer** (el footer sigue fijo).
@@ -86,7 +88,7 @@ Hero, email, teléfono, horario y título del formulario. Fijo: los asuntos del 
 Cada página se convierte igual que el home: sus secciones pasan a ser bloques con el texto de hoy como valor por defecto, así que la página se ve idéntica hasta que alguien la edite.
 
 1. ~~Programas~~ ✅ hecho.
-2. ~~Team y Contact~~ ✅ hecho. **Faltan:** Fundraising, los textos de Donate y las 5 de Athletes.
+2. ~~Team, Contact, Athletes y Boosters~~ ✅ hecho: todas las páginas públicas están en el constructor.
 3. **Globales:** menú, footer, modal de anuncio.
 4. ~~SEO por página~~ ✅ hecho.
 5. **Corregir de paso:** los bullets de Shows, AmazonSmile y los horarios de Contact y Footer.
