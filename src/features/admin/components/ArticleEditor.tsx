@@ -17,6 +17,7 @@ import { cn } from '#/lib/utils'
 import { authorIsClub, parseJsonLd, postJsonLd } from '#/features/team/blog/post-schema'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '#/components/ui/select'
 import type { MediaFolder } from '#/lib/media'
+import { useAdminAuth } from '#/features/admin/auth/use-admin-auth'
 import { ImagePickerDialog } from './ImagePickerDialog'
 import { PublishCard, type PublishAction } from './PublishCard'
 
@@ -125,6 +126,8 @@ interface Props<T extends ArticleRow> {
 /** Editor de blog y news (mismo layout que bison / Cleaning Paradise): todo el contenido a la izquierda, publicar + detalles fijos a la derecha. */
 export function ArticleEditor<T extends ArticleRow>({ kind, item, pending, save, onCreated, upload, categories, backLink, preview, deleteDialog, onDeleted }: Props<T>) {
   const k = KIND[kind]
+  // SEO y schema solo para admins; los editores no los ven pero sus valores se conservan al guardar.
+  const isAdmin = useAdminAuth().user?.role === 'admin'
   const saved = item
   const [slugTouched, setSlugTouched] = useState(!!saved)
   const [deleteOpen, setDeleteOpen] = useState(false)
@@ -261,9 +264,9 @@ export function ArticleEditor<T extends ArticleRow>({ kind, item, pending, save,
                       <FormItem>
                         <FormLabel>Summary</FormLabel>
                         <FormControl>
-                          <Textarea rows={3} placeholder="One or two sentences for the list page and for Google." disabled={pending} {...field} />
+                          <Textarea rows={3} placeholder="One or two sentences for the list page." disabled={pending} {...field} />
                         </FormControl>
-                        <FormDescription>Shown on the list cards, and in Google when the meta description is empty.</FormDescription>
+                        <FormDescription>Shown on the list cards{isAdmin ? ', and in Google when the meta description is empty' : ''}.</FormDescription>
                       </FormItem>
                     )}
                   />
@@ -289,7 +292,7 @@ export function ArticleEditor<T extends ArticleRow>({ kind, item, pending, save,
                         <FormControl>
                           <Input placeholder="Swimmers performing a lift during a team routine" disabled={pending} {...field} />
                         </FormControl>
-                        <FormDescription>For Google Images and screen readers. Empty = the title.</FormDescription>
+                        <FormDescription>Describe the photo for people who can't see it. Empty = the title.</FormDescription>
                       </FormItem>
                     )}
                   />
@@ -299,7 +302,7 @@ export function ArticleEditor<T extends ArticleRow>({ kind, item, pending, save,
               <Card>
                 <CardHeader>
                   <CardTitle>Article</CardTitle>
-                  <CardDescription>Use headings (H2, H3) to split it into sections: Google reads them as the outline of the article.</CardDescription>
+                  {isAdmin && <CardDescription>Use headings (H2, H3) to split it into sections: Google reads them as the outline of the article.</CardDescription>}
                 </CardHeader>
                 <CardContent>
                   <FormField
@@ -321,6 +324,7 @@ export function ArticleEditor<T extends ArticleRow>({ kind, item, pending, save,
                 </CardContent>
               </Card>
 
+              {isAdmin && (
               <Card>
                 <CardHeader>
                   <CardTitle>Google & sharing</CardTitle>
@@ -334,6 +338,7 @@ export function ArticleEditor<T extends ArticleRow>({ kind, item, pending, save,
                   </div>
                 </CardContent>
               </Card>
+              )}
             </div>
 
             {/* Lateral fijo: publicar + detalles */}
@@ -358,7 +363,7 @@ export function ArticleEditor<T extends ArticleRow>({ kind, item, pending, save,
                               {categories.map((c) => <SelectItem key={c.value} value={c.value}>{c.label}</SelectItem>)}
                             </SelectContent>
                           </Select>
-                          <FormDescription>Sent to Google as the article section.</FormDescription>
+                          {isAdmin && <FormDescription>Sent to Google as the article section.</FormDescription>}
                         </FormItem>
                       )}
                     />
@@ -372,7 +377,7 @@ export function ArticleEditor<T extends ArticleRow>({ kind, item, pending, save,
                         <FormControl>
                           <Input placeholder="Coach Paty" disabled={pending} {...field} />
                         </FormControl>
-                        <FormDescription>A real name helps Google trust the article. Empty = Seattle Synchro.</FormDescription>
+                        <FormDescription>{isAdmin ? 'A real name helps Google trust the article. ' : ''}Empty = Seattle Synchro.</FormDescription>
                       </FormItem>
                     )}
                   />
