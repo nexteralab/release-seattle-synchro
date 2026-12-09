@@ -3,10 +3,8 @@ import { Link } from '@tanstack/react-router'
 import { Clock, User, ArrowRight } from 'lucide-react'
 import { usePublishedNews } from './hooks/use-news-posts'
 import type { NewsItem } from '#/features/admin/news/services/news.service'
-import { SubscribeForm } from '#/features/subscriptions/components/SubscribeForm'
 import {
   blurUp,
-  blurUpWithDelay,
   kenBurns,
   scaleIn,
   slideRight,
@@ -60,7 +58,7 @@ function SkeletonCard() {
 }
 
 // ── Featured news ──────────────────────────────────────────
-function FeaturedNews({ news }: { news: NewsItem }) {
+function FeaturedNews({ news, label: featuredLabel }: { label: string; news: NewsItem }) {
   const label = news.category ?? news.tags?.[0]
 
   return (
@@ -68,7 +66,7 @@ function FeaturedNews({ news }: { news: NewsItem }) {
       <div className="max-w-screen-2xl mx-auto">
         <div className="inline-block rounded-full px-3 py-1 mb-8 bg-[#0A0A67]">
           <span className="font-bold text-white text-[11px] tracking-[1.4px] uppercase">
-            Latest News
+            {featuredLabel}
           </span>
         </div>
 
@@ -212,7 +210,10 @@ function NewsCard({ news }: { news: NewsItem }) {
 }
 
 // ── Page ──────────────────────────────────────────────────
-export function NewsListPage() {
+type Texts = { featured: string; recentTitle: string; emptyTitle: string; emptyText: string }
+
+/** Bloque del constructor: lo destacado + la grilla (el hero y el newsletter son otros bloques). */
+export function NewsPosts({ featured: featuredLabel, recentTitle, emptyTitle, emptyText }: Texts) {
   const { data: newsList, isLoading, isError } = usePublishedNews()
 
   const featured = newsList?.[0] ?? null
@@ -220,29 +221,6 @@ export function NewsListPage() {
 
   return (
     <div className="w-full">
-
-      {/* Hero */}
-      <section className="py-24 px-12 md:px-48 bg-gradient-to-br from-[#0A0A67] to-[#021521]">
-        <div className="max-w-screen-2xl mx-auto text-center">
-          <motion.h1
-            initial="hidden"
-            animate="visible"
-            variants={blurUpWithDelay(0)}
-            className="font-bold text-white text-[64px] md:text-[72px] tracking-[-3.6px] uppercase leading-[1] mb-6"
-          >
-            Seattle Synchro<br />News
-          </motion.h1>
-          <motion.p
-            initial="hidden"
-            animate="visible"
-            variants={blurUpWithDelay(0.18)}
-            className="font-medium text-white/80 text-[20px] md:text-[24px] tracking-[-0.6px] leading-[32px] max-w-3xl mx-auto"
-          >
-            Competition results, events and the latest announcements from our team
-          </motion.p>
-        </div>
-      </section>
-
       {/* Error */}
       {isError && (
         <div className="py-12 px-12 md:px-48 bg-white text-center">
@@ -275,17 +253,17 @@ export function NewsListPage() {
       {!isLoading && !isError && newsList?.length === 0 && (
         <section className="py-12 px-12 md:px-48 bg-white text-center">
           <p className="font-bold text-[#0A0A67] text-[28px] tracking-[-0.8px] uppercase mb-3">
-            Coming Soon
+            {emptyTitle}
           </p>
           <p className="text-[#737373] text-[16px]">
-            We're working on our first announcements. Check back soon!
+            {emptyText}
           </p>
         </section>
       )}
 
       {/* Featured */}
       {!isLoading && !isError && featured && (
-        <FeaturedNews news={featured} />
+        <FeaturedNews news={featured} label={featuredLabel} />
       )}
 
       {/* Grid */}
@@ -299,7 +277,7 @@ export function NewsListPage() {
               variants={blurUp}
               className="font-bold text-[#0A0A67] text-[40px] md:text-[48px] tracking-[-2.4px] uppercase mb-16"
             >
-              Recent News
+              {recentTitle}
             </motion.h2>
             <motion.div
               initial="hidden"
@@ -315,32 +293,6 @@ export function NewsListPage() {
           </div>
         </section>
       )}
-
-      {/* CTA */}
-      <section className="py-12 px-12 md:px-48 bg-[#202124]">
-        <div className="max-w-screen-2xl mx-auto text-center">
-          <motion.h2
-            initial="hidden"
-            whileInView="visible"
-            viewport={DEFAULT_VIEWPORT}
-            variants={blurUpWithDelay(0)}
-            className="font-bold text-white text-[40px] md:text-[48px] tracking-[-2.4px] uppercase mb-6"
-          >
-            Stay Updated
-          </motion.h2>
-          <motion.p
-            initial="hidden"
-            whileInView="visible"
-            viewport={DEFAULT_VIEWPORT}
-            variants={blurUpWithDelay(0.12)}
-            className="text-white/70 text-[18px] md:text-[20px] leading-[32px] mb-8 max-w-2xl mx-auto"
-          >
-            Never miss a competition result or team announcement. Subscribe to stay in the loop.
-          </motion.p>
-          <SubscribeForm source="news" />
-        </div>
-      </section>
-
     </div>
   )
 }

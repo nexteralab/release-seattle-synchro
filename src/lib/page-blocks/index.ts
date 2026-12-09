@@ -20,6 +20,7 @@ import { FREE_TRY_BLOCKS, freeTryLayout } from './programs/free-try'
 import { TRY_OUT_BLOCKS, tryOutLayout } from './programs/try-out'
 import { FREE_TRY_DEFAULTS } from '#/features/programs/free-try/defaults'
 import { TRY_OUT_DEFAULTS } from '#/features/programs/try-out/defaults'
+import { TEAM_BLOCKS, TEAM_LAYOUTS } from './team'
 
 // Constructor de páginas (Admin › Pages › Edit page): una página = bloques en orden
 // { id, type, hidden, props }, guardados en config['page:<path>']. Sin fila = la composición
@@ -30,11 +31,11 @@ import { TRY_OUT_DEFAULTS } from '#/features/programs/try-out/defaults'
 export const PROGRAM_BLOCKS = { ...BEGINNER_BLOCKS, ...RECREATIONAL_BLOCKS, ...PROGRAMS_INDEX_BLOCKS, ...PRIVATE_LESSONS_BLOCKS, ...SHOWS_BLOCKS, ...SUMMER_CAMP_BLOCKS,
   ...COMPETITIVE_BLOCKS, ...ELITE_CLINIC_BLOCKS, ...COMPARE_BLOCKS, ...FREE_TRY_BLOCKS, ...TRY_OUT_BLOCKS }
 
-export const BLOCKS = { ...COMMON_BLOCKS, ...HOME_BLOCKS, ...PROGRAM_BLOCKS } satisfies Record<string, BlockDef>
+export const BLOCKS = { ...COMMON_BLOCKS, ...HOME_BLOCKS, ...PROGRAM_BLOCKS, ...TEAM_BLOCKS } satisfies Record<string, BlockDef>
 export type BlockType = keyof typeof BLOCKS
 export const BLOCK_TYPES = Object.keys(BLOCKS) as [BlockType, ...BlockType[]]
 export type BlockProps<T extends BlockType> = z.output<(typeof BLOCKS)[T]['schema']>
-export { COMMON_BLOCKS, HOME_BLOCKS }
+export { COMMON_BLOCKS, HOME_BLOCKS, TEAM_BLOCKS }
 
 export type Json = string | number | boolean | null | Json[] | { [k: string]: Json }
 export interface PageBlock {
@@ -78,6 +79,7 @@ export const DEFAULT_LAYOUTS = {
   '/programs/try-out': tryOutLayout(TRY_OUT_DEFAULTS) as LayoutEntry[],
   '/programs/beginner': beginnerLayout(BEGINNER_DEFAULTS) as LayoutEntry[],
   '/programs/recreational': recreationalLayout(RECREATIONAL_DEFAULTS) as LayoutEntry[],
+  ...(TEAM_LAYOUTS as Record<keyof typeof TEAM_LAYOUTS, LayoutEntry[]>),
 } satisfies Record<string, readonly LayoutEntry[]>
 
 export type BuilderPath = keyof typeof DEFAULT_LAYOUTS

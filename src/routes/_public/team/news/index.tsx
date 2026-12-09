@@ -1,8 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { NewsListPage } from '#/features/team/news/NewsListPage'
+import { PageBlocks } from '#/features/site-blocks/page-blocks'
+import { loadPageBlocks } from '#/features/site-blocks/designs'
+import { usePageDraft } from '#/features/site-blocks/preview'
 import { publishedNewsQueryOptions } from '#/features/team/news/hooks/use-news-posts'
 import { SEO_SEED, withSeo } from '#/lib/page-seo'
 
+const PATH = '/team/news'
 const SITE_URL = 'https://seattlesynchro.com'
 const PAGE_URL = `${SITE_URL}/team/news`
 const OG_IMAGE = `${SITE_URL}${SEO_SEED['/team/news'].image}`
@@ -29,8 +32,11 @@ const SCHEMA_JSONLD = JSON.stringify({
 })
 
 export const Route = createFileRoute('/_public/team/news/')({
-  loader: ({ context: { queryClient } }) =>
-    queryClient.ensureQueryData(publishedNewsQueryOptions),
+  // Secciones de Admin › Pages; las noticias se precargan para el bloque de la lista.
+  loader: async ({ context: { queryClient } }) => {
+    await queryClient.ensureQueryData(publishedNewsQueryOptions)
+    return loadPageBlocks(PATH)
+  },
   head: ({ match }) => withSeo(match, '/team/news', {
     meta: [
       { title: TITLE },
@@ -52,5 +58,9 @@ export const Route = createFileRoute('/_public/team/news/')({
     links: [{ rel: 'canonical', href: PAGE_URL }],
     scripts: [{ type: 'application/ld+json', children: SCHEMA_JSONLD }],
   }),
-  component: NewsListPage,
+  component: RouteComponent,
 })
+
+function RouteComponent() {
+  return <PageBlocks blocks={usePageDraft(PATH, Route.useLoaderData())} />
+}

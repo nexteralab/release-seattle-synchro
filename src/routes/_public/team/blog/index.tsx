@@ -1,8 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { BlogListPage } from '#/features/team/blog/BlogListPage'
+import { PageBlocks } from '#/features/site-blocks/page-blocks'
+import { loadPageBlocks } from '#/features/site-blocks/designs'
+import { usePageDraft } from '#/features/site-blocks/preview'
 import { publishedPostsQueryOptions } from '#/features/team/blog/hooks/use-blog-posts'
 import { SEO_SEED, withSeo } from '#/lib/page-seo'
 
+const PATH = '/team/blog'
 const SITE_URL = 'https://seattlesynchro.com'
 const PAGE_URL = `${SITE_URL}/team/blog`
 const OG_IMAGE = `${SITE_URL}${SEO_SEED['/team/blog'].image}`
@@ -28,8 +31,11 @@ const SCHEMA_JSONLD = JSON.stringify({
 })
 
 export const Route = createFileRoute('/_public/team/blog/')({
-  loader: ({ context: { queryClient } }) =>
-    queryClient.ensureQueryData(publishedPostsQueryOptions),
+  // Secciones de Admin › Pages; los posts se precargan para el bloque de la lista.
+  loader: async ({ context: { queryClient } }) => {
+    await queryClient.ensureQueryData(publishedPostsQueryOptions)
+    return loadPageBlocks(PATH)
+  },
   head: ({ match }) => withSeo(match, '/team/blog', {
     meta: [
       { title: TITLE },
@@ -51,5 +57,9 @@ export const Route = createFileRoute('/_public/team/blog/')({
     links: [{ rel: 'canonical', href: PAGE_URL }],
     scripts: [{ type: 'application/ld+json', children: SCHEMA_JSONLD }],
   }),
-  component: BlogListPage,
+  component: RouteComponent,
 })
+
+function RouteComponent() {
+  return <PageBlocks blocks={usePageDraft(PATH, Route.useLoaderData())} />
+}

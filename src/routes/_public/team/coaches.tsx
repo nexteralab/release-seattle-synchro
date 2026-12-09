@@ -1,8 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CoachesPage } from "#/features/team/coaches/CoachesPage";
+import { PageBlocks } from "#/features/site-blocks/page-blocks"
+import { loadPageBlocks } from "#/features/site-blocks/designs"
+import { usePageDraft } from "#/features/site-blocks/preview"
 import { publicCoachesQueryOptions } from "#/features/team/coaches/hooks/use-coaches";
 import { SEO_SEED, withSeo } from "#/lib/page-seo";
 
+const PATH = "/team/coaches"
 const SITE_URL = "https://seattlesynchro.com";
 const PAGE_URL = `${SITE_URL}/team/coaches`;
 const OG_IMAGE = `${SITE_URL}${SEO_SEED["/team/coaches"].image}`;
@@ -34,8 +37,11 @@ const SCHEMA_JSONLD = JSON.stringify({
 });
 
 export const Route = createFileRoute("/_public/team/coaches")({
-  loader: ({ context: { queryClient } }) =>
-    queryClient.ensureQueryData(publicCoachesQueryOptions),
+  // Secciones de Admin › Pages + los coaches (también para el JSON-LD de cada coach).
+  loader: async ({ context: { queryClient } }) => {
+    const [coaches, blocks] = await Promise.all([queryClient.ensureQueryData(publicCoachesQueryOptions), loadPageBlocks(PATH)]);
+    return { coaches, blocks };
+  },
   head: ({ loaderData, match }) => withSeo(match, "/team/coaches", {
     meta: [
       { title: TITLE },
@@ -57,12 +63,12 @@ export const Route = createFileRoute("/_public/team/coaches")({
     links: [{ rel: "canonical", href: PAGE_URL }],
     scripts: [
       { type: "application/ld+json", children: SCHEMA_JSONLD },
-      ...(loaderData?.length
+      ...(loaderData?.coaches.length
         ? [{
             type: "application/ld+json",
             children: JSON.stringify({
               "@context": "https://schema.org",
-              "@graph": loaderData.map((c) => ({
+              "@graph": loaderData.coaches.map((c) => ({
                 "@type": "Person",
                 name: c.name,
                 jobTitle: c.title || undefined,
@@ -79,5 +85,9 @@ export const Route = createFileRoute("/_public/team/coaches")({
         : []),
     ],
   }),
-  component: CoachesPage,
+  component: RouteComponent,
 });
+
+function RouteComponent() {
+  return <PageBlocks blocks={usePageDraft(PATH, Route.useLoaderData().blocks)} />
+}

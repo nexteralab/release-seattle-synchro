@@ -46,13 +46,15 @@ Las 10 páginas de programas y las 6 de Summer Camp por ciudad se editan en **Ad
 - Datos repetidos: en Summer Camp las fechas aparecen en varias secciones (overview + sesiones; en cada ciudad: about, pick your week, mapa). Al cambiar fechas hay que tocar cada una.
 - Pendiente de contenido (no se tocó): bullets de Shows copiados de Competitive; meta/JSON-LD de Free Try dice 7–11 años y la página 6–12; FAQ de Try Out dice "check the dates above" sin fechas; el JSON-LD de Summer Camp tiene fechas 2026 fijas; el campo `schedule` de Elite Clinic nunca se mostró.
 
-### Team
-| Página | Estado | Editable | Fijo |
-|---|---|---|---|
-| `/team/about-us` | ❌ | — | Hero, intro, misión, visión (4), valores (11), What We Do, banner |
-| `/team/coaches` | 🟡 | Los coaches (Admin › Coaches) | Hero, etiquetas, banner |
-| `/team/blog` y posts | 🟡 | Los posts, con SEO por post (Admin › Blogs) | Títulos de la lista, bloque "Stay Updated", banner del post |
-| `/team/news` y noticias | 🟡 | Las noticias, con SEO (Admin › News) | Igual que el blog |
+### Team — ✅ en el constructor
+| Página | Secciones (Admin › Pages) | Datos de otra sección del admin |
+|---|---|---|
+| `/team/about-us` | Hero, intro, misión, visión (íconos a elegir), valores (íconos a elegir), What We Do, banner | — |
+| `/team/coaches` | Foto, título, lista de coaches, banner | Los coaches (Admin › Coaches) |
+| `/team/blog` | Banner de título, lista (textos de destacado, "Recent", vacío), newsletter | Los posts (Admin › Blogs) |
+| `/team/news` | Igual que el blog | Las noticias (Admin › News) |
+
+El detalle de cada post/noticia sigue con su editor (Admin › Blogs / News).
 
 ### Athletes — todo ❌
 | Página | Contenido fijo |
@@ -69,8 +71,8 @@ Las 10 páginas de programas y las 6 de Summer Camp por ciudad se editan en **Ad
 | `/booster/donate` | 🟡 | Documentos por categoría (Admin › Booster) | Descripción del club, EIN/UBI, dirección postal, montos de PayPal, banner |
 | `/booster/fundraising` | ❌ | — | 3 socios (**AmazonSmile ya no existe**), banner |
 
-### Contact — `/contact-us` ❌
-Hero, email, teléfono, horario (**no coincide con el del footer**), asuntos del formulario, destinatario del correo.
+### Contact — `/contact-us` ✅ en el constructor
+Hero, email, teléfono, horario y título del formulario. Fijo: los asuntos del formulario y el destinatario del correo. El horario **no coincide con el del footer** (el footer sigue fijo).
 
 ### Piezas globales — todo ❌
 - **Menú:** 4 menús desplegables con textos e imágenes.
@@ -84,7 +86,7 @@ Hero, email, teléfono, horario (**no coincide con el del footer**), asuntos del
 Cada página se convierte igual que el home: sus secciones pasan a ser bloques con el texto de hoy como valor por defecto, así que la página se ve idéntica hasta que alguien la edite.
 
 1. ~~Programas~~ ✅ hecho.
-2. **Páginas 100% fijas, de mayor a menor uso:** About Us, Contact, Fundraising y las 5 de Athletes.
+2. ~~Team y Contact~~ ✅ hecho. **Faltan:** Fundraising, los textos de Donate y las 5 de Athletes.
 3. **Globales:** menú, footer, modal de anuncio.
 4. ~~SEO por página~~ ✅ hecho.
 5. **Corregir de paso:** los bullets de Shows, AmazonSmile y los horarios de Contact y Footer.

@@ -36,10 +36,10 @@ export const SITE_PAGES: SitePage[] = [
   { group: 'Programs', name: 'Private Lessons', path: '/programs/private-lessons', editor: { kind: 'sections' } },
   { group: 'Programs', name: 'Shows', path: '/programs/shows', editor: { kind: 'sections' } },
 
-  { group: 'Team', name: 'About Us', path: '/team/about-us', editor: soon },
-  { group: 'Team', name: 'Coaches', path: '/team/coaches', editor: own('/app/coaches', 'The coaches (photo, bio, specialties). Page texts: coming soon') },
-  { group: 'Team', name: 'Blog', path: '/team/blog', editor: own('/app/blogs', 'The posts. Page texts: coming soon') },
-  { group: 'Team', name: 'News', path: '/team/news', editor: own('/app/news', 'The news. Page texts: coming soon') },
+  { group: 'Team', name: 'About Us', path: '/team/about-us', editor: { kind: 'sections' } },
+  { group: 'Team', name: 'Coaches', path: '/team/coaches', editor: { kind: 'sections' } },
+  { group: 'Team', name: 'Blog', path: '/team/blog', editor: { kind: 'sections' } },
+  { group: 'Team', name: 'News', path: '/team/news', editor: { kind: 'sections' } },
 
   { group: 'Athletes', name: 'Hall of Fame', path: '/athletes/hall-of-fame', editor: soon },
   { group: 'Athletes', name: 'Safety', path: '/athletes/safety', editor: soon },
@@ -50,5 +50,5 @@ export const SITE_PAGES: SitePage[] = [
   { group: 'Boosters', name: 'Donate', path: '/booster/donate', editor: own('/app/booster', 'The documents (bylaws, minutes…). Page texts: coming soon') },
   { group: 'Boosters', name: 'Fundraising', path: '/booster/fundraising', editor: soon },
 
-  { group: 'Contact', name: 'Contact Us', path: '/contact-us', editor: soon },
+  { group: 'Contact', name: 'Contact Us', path: '/contact-us', editor: { kind: 'sections' } },
 ]

@@ -12,6 +12,7 @@ import { COMPETITIVE_RENDER } from './programs/competitive'
 import { ELITE_CLINIC_RENDER } from './programs/elite-clinic'
 import { COMPARE_RENDER, FREE_TRY_RENDER } from './programs/free-try'
 import { TRY_OUT_RENDER } from './programs/try-out'
+import { TEAM_RENDER } from './team'
 
 const RENDER: { [T in BlockType]: (p: BlockProps<T>) => ReactNode } = {
   textImage: (p) => <TextImage p={p} />,
@@ -42,6 +43,7 @@ const RENDER: { [T in BlockType]: (p: BlockProps<T>) => ReactNode } = {
   ...COMPARE_RENDER,
   ...FREE_TRY_RENDER,
   ...TRY_OUT_RENDER,
+  ...TEAM_RENDER,
 }
 
 /** Las secciones de una página del constructor, en orden (las ocultas no se pintan). */

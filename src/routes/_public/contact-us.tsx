@@ -1,7 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { ContactPage } from '#/features/contact-us'
+import { PageBlocks } from '#/features/site-blocks/page-blocks'
+import { loadPageBlocks } from '#/features/site-blocks/designs'
+import { usePageDraft } from '#/features/site-blocks/preview'
 import { SEO_SEED, withSeo } from '#/lib/page-seo'
 
+const PATH = '/contact-us'
 const SITE_URL = 'https://seattlesynchro.com'
 const PAGE_URL = `${SITE_URL}/contact-us`
 const OG_IMAGE = `${SITE_URL}${SEO_SEED['/contact-us'].image}`
@@ -36,6 +39,8 @@ const SCHEMA_JSONLD = JSON.stringify({
 })
 
 export const Route = createFileRoute('/_public/contact-us')({
+  // Secciones de Admin › Pages (sin editar = el diseño de siempre).
+  loader: () => loadPageBlocks(PATH),
   head: ({ match }) => withSeo(match, '/contact-us', {
     meta: [
       { title: TITLE },
@@ -57,5 +62,9 @@ export const Route = createFileRoute('/_public/contact-us')({
     links: [{ rel: 'canonical', href: PAGE_URL }],
     scripts: [{ type: 'application/ld+json', children: SCHEMA_JSONLD }],
   }),
-  component: () => <ContactPage />,
+  component: RouteComponent,
 })
+
+function RouteComponent() {
+  return <PageBlocks blocks={usePageDraft(PATH, Route.useLoaderData())} />
+}
