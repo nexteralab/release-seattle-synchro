@@ -126,7 +126,7 @@ interface Props<T extends ArticleRow> {
 /** Editor de blog y news (mismo layout que bison / Cleaning Paradise): todo el contenido a la izquierda, publicar + detalles fijos a la derecha. */
 export function ArticleEditor<T extends ArticleRow>({ kind, item, pending, save, onCreated, upload, categories, backLink, preview, deleteDialog, onDeleted }: Props<T>) {
   const k = KIND[kind]
-  // El schema (resumen + JSON-LD extra) solo lo ve el admin; sus valores se conservan al guardar.
+  // Schema, imagen para redes y noindex solo los ve el admin; sus valores se conservan al guardar.
   const isAdmin = useAdminAuth().user?.role === 'admin'
   const saved = item
   const [slugTouched, setSlugTouched] = useState(!!saved)
@@ -294,28 +294,25 @@ export function ArticleEditor<T extends ArticleRow>({ kind, item, pending, save,
                 )}
               />
 
-              <Card className="mt-10">
-                <CardHeader>
-                  <CardTitle>Google & sharing</CardTitle>
-                  <CardDescription>How it shows up in Google and when someone shares the link.</CardDescription>
-                </CardHeader>
-                <CardContent className={cn('grid items-start gap-6', isAdmin && 'xl:grid-cols-2')}>
-                  <div className="min-w-0 space-y-4">
-                    <SeoFields control={form.control} disabled={pending} publicBase={k.publicBase} />
-                    <SharingFields control={form.control} disabled={pending} upload={upload} bucket={k.bucket} />
-                  </div>
-                  {isAdmin && (
+              {isAdmin && (
+                <Card className="mt-10">
+                  <CardHeader>
+                    <CardTitle>Schema</CardTitle>
+                    <CardDescription>Admins only.</CardDescription>
+                  </CardHeader>
+                  <CardContent className="grid items-start gap-6 xl:grid-cols-2">
                     <div className="min-w-0 space-y-4">
                       <ArticleSchema control={form.control} saved={saved} kind={kind} />
                       <ExtraSchemaField disabled={pending} />
                     </div>
-                  )}
-                </CardContent>
-              </Card>
+                    <SharingFields control={form.control} disabled={pending} upload={upload} bucket={k.bucket} />
+                  </CardContent>
+                </Card>
+              )}
             </div>
 
-            {/* Lateral fijo: publicar + detalles */}
-            <div className="space-y-6 lg:sticky lg:top-36">
+            {/* Lateral: publicar, detalles y SEO */}
+            <div className="space-y-6">
               <PublishCard post={saved} publicBase={k.publicBase} preview={preview} noun={k.noun} dirty={dirty || !saved} pending={pending} onSave={onSave} onDelete={() => setDeleteOpen(true)} />
 
               <Card>
@@ -389,6 +386,13 @@ export function ArticleEditor<T extends ArticleRow>({ kind, item, pending, save,
                     )}
                   />
                   <p className="text-sm text-muted-foreground">≈ {calcReadTime(content ?? '')} min read</p>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader><CardTitle>SEO</CardTitle></CardHeader>
+                <CardContent>
+                  <SeoFields control={form.control} disabled={pending} publicBase={k.publicBase} />
                 </CardContent>
               </Card>
 
@@ -552,7 +556,7 @@ function SeoFields({ control, disabled, publicBase }: { control: Control<FormVal
   )
 }
 
-/** Imagen para redes y noindex. */
+/** Imagen para redes y noindex (solo admin). */
 function SharingFields({ control, disabled, upload, bucket }: { control: Control<FormValues>; disabled: boolean; upload: (file: File) => Promise<string>; bucket: MediaFolder }) {
   return (
     <div className="space-y-4">
