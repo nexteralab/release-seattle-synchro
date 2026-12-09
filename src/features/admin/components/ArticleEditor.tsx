@@ -3,7 +3,7 @@ import { useForm, useFormContext, useWatch, type Control } from 'react-hook-form
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'sonner'
-import { ImageIcon, Trash2, X } from 'lucide-react'
+import { ImageIcon, Trash2, Upload, X } from 'lucide-react'
 import { useBlocker } from '@tanstack/react-router'
 import { Badge } from '#/components/ui/badge'
 import { Button } from '#/components/ui/button'
@@ -126,7 +126,7 @@ interface Props<T extends ArticleRow> {
 /** Editor de blog y news (mismo layout que bison / Cleaning Paradise): todo el contenido a la izquierda, publicar + detalles fijos a la derecha. */
 export function ArticleEditor<T extends ArticleRow>({ kind, item, pending, save, onCreated, upload, categories, backLink, preview, deleteDialog, onDeleted }: Props<T>) {
   const k = KIND[kind]
-  // SEO y schema solo para admins; los editores no los ven pero sus valores se conservan al guardar.
+  // Schema, imagen para redes y noindex solo los ve el admin; sus valores se conservan al guardar.
   const isAdmin = useAdminAuth().user?.role === 'admin'
   const saved = item
   const [slugTouched, setSlugTouched] = useState(!!saved)
@@ -144,7 +144,7 @@ export function ArticleEditor<T extends ArticleRow>({ kind, item, pending, save,
   }, [saved]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // El slug sigue al título hasta que alguien lo edita a mano.
-  const [title, content] = useWatch({ control: form.control, name: ['title', 'content'] })
+  const [title, content, coverUrl] = useWatch({ control: form.control, name: ['title', 'content', 'cover_url'] })
   useEffect(() => {
     if (!slugTouched) form.setValue('slug', slugify(title ?? ''), { shouldDirty: true })
   }, [title, slugTouched]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -213,26 +213,95 @@ export function ArticleEditor<T extends ArticleRow>({ kind, item, pending, save,
         <div>
           <form
             onSubmit={(e) => e.preventDefault()}
-            className="grid items-start gap-6 px-6 py-6 pb-16 lg:grid-cols-[minmax(0,1fr)_340px]"
+            className="grid items-start gap-8 px-6 py-6 pb-16 lg:grid-cols-[minmax(0,1fr)_340px]"
           >
-            {/* Contenido: ocupa todo el ancho disponible */}
-            <div className="min-w-0 space-y-6">
-              <Card>
-                <CardHeader><CardTitle>{k.section}</CardTitle></CardHeader>
-                <CardContent className="space-y-4">
-                  <FormField
-                    control={form.control}
-                    name="title"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Title</FormLabel>
-                        <FormControl>
-                          <Input className="h-12 text-lg font-semibold" placeholder={k.titlePlaceholder} disabled={pending} {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
+            {/* Contenido estilo documento: portada, título, resumen y artículo */}
+            <div className="min-w-0">
+              <FormField
+                control={form.control}
+                name="cover_url"
+                render={({ field }) => (
+                  <CoverInput value={field.value} onChange={field.onChange} disabled={pending} upload={upload} bucket={k.bucket} />
+                )}
+              />
+              {coverUrl && (
+                <FormField
+                  control={form.control}
+                  name="cover_alt"
+                  render={({ field }) => (
+                    <FormItem className="-mt-5 mb-8">
+                      <FormControl>
+                        <Input placeholder="Image description (alt) — empty = the title" disabled={pending} {...field} />
+                      </FormControl>
+                    </FormItem>
+                  )}
+                />
+              )}
+
+              {/* ponytail: field-sizing-content hace crecer el textarea solo; en Firefox queda en una línea con scroll */}
+              <FormField
+                control={form.control}
+                name="title"
+                render={({ field }) => (
+                  <FormItem className="mb-3">
+                    <FormControl>
+                      <textarea
+                        rows={1}
+                        placeholder="Post title..."
+                        disabled={pending}
+                        {...field}
+                        className="w-full resize-none field-sizing-content bg-transparent text-foreground text-4xl md:text-5xl font-bold tracking-tight leading-tight placeholder:text-muted-foreground/30 outline-none border-none"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="excerpt"
+                render={({ field }) => (
+                  <FormItem className="mb-8">
+                    <FormControl>
+                      <textarea
+                        rows={1}
+                        placeholder="Add a short description..."
+                        disabled={pending}
+                        {...field}
+                        className="w-full resize-none field-sizing-content bg-transparent text-muted-foreground text-lg md:text-xl leading-relaxed placeholder:text-muted-foreground/30 outline-none border-none"
+                      />
+                    </FormControl>
+                  </FormItem>
+                )}
+              />
+
+              <div className="border-t border-border mb-8" />
+
+              <FormField
+                control={form.control}
+                name="content"
+                render={({ field }) => (
+                  <Editor
+                    key={saved?.id ?? 'new'}
+                    value={field.value}
+                    onChange={field.onChange}
+                    format="html"
+                    enableImagePasteDrop
+                    onUploadImage={async (file) => ({ src: await upload(file), alt: file.name })}
+                    onRequestImage={requestInlineImage}
+                    className="cn-editor cn-editor-document"
                   />
+                )}
+              />
+            </div>
+
+            {/* Lateral: publicar, detalles, SEO y (solo admin) schema */}
+            <div className="space-y-6">
+              <PublishCard post={saved} publicBase={k.publicBase} preview={preview} noun={k.noun} dirty={dirty || !saved} pending={pending} onSave={onSave} onDelete={() => setDeleteOpen(true)} />
+
+              <Card>
+                <CardHeader><CardTitle>Details</CardTitle></CardHeader>
+                <CardContent className="space-y-4">
                   <FormField
                     control={form.control}
                     name="slug"
@@ -240,7 +309,7 @@ export function ArticleEditor<T extends ArticleRow>({ kind, item, pending, save,
                       <FormItem>
                         <FormLabel>URL</FormLabel>
                         <div className="flex items-center rounded-md border border-input focus-within:ring-2 focus-within:ring-ring/40">
-                          <span className="pl-3 text-sm text-muted-foreground whitespace-nowrap">seattlesynchro.com{k.publicBase}/</span>
+                          <span className="pl-3 text-sm text-muted-foreground whitespace-nowrap">{k.publicBase}/</span>
                           <FormControl>
                             <Input
                               className="border-0 pl-0 shadow-none focus-visible:ring-0"
@@ -257,97 +326,6 @@ export function ArticleEditor<T extends ArticleRow>({ kind, item, pending, save,
                       </FormItem>
                     )}
                   />
-                  <FormField
-                    control={form.control}
-                    name="excerpt"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Summary</FormLabel>
-                        <FormControl>
-                          <Textarea rows={3} placeholder="One or two sentences for the list page." disabled={pending} {...field} />
-                        </FormControl>
-                        <FormDescription>Shown on the list cards{isAdmin ? ', and in Google when the meta description is empty' : ''}.</FormDescription>
-                      </FormItem>
-                    )}
-                  />
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader><CardTitle>Cover image</CardTitle></CardHeader>
-                <CardContent className="grid items-start gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-                  <FormField
-                    control={form.control}
-                    name="cover_url"
-                    render={({ field }) => (
-                      <ImageInput value={field.value} onChange={field.onChange} disabled={pending} aspect="aspect-[2/1]" title="Cover image" upload={upload} bucket={k.bucket} />
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="cover_alt"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Image description (alt)</FormLabel>
-                        <FormControl>
-                          <Input placeholder="Swimmers performing a lift during a team routine" disabled={pending} {...field} />
-                        </FormControl>
-                        <FormDescription>Describe the photo for people who can't see it. Empty = the title.</FormDescription>
-                      </FormItem>
-                    )}
-                  />
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <CardTitle>Article</CardTitle>
-                  {isAdmin && <CardDescription>Use headings (H2, H3) to split it into sections: Google reads them as the outline of the article.</CardDescription>}
-                </CardHeader>
-                <CardContent>
-                  <FormField
-                    control={form.control}
-                    name="content"
-                    render={({ field }) => (
-                      <Editor
-                        key={saved?.id ?? 'new'}
-                        value={field.value}
-                        onChange={field.onChange}
-                        format="html"
-                        enableImagePasteDrop
-                        onUploadImage={async (file) => ({ src: await upload(file), alt: file.name })}
-                        onRequestImage={requestInlineImage}
-                        className="cn-editor cn-editor-document"
-                      />
-                    )}
-                  />
-                </CardContent>
-              </Card>
-
-              {isAdmin && (
-              <Card>
-                <CardHeader>
-                  <CardTitle>Google & sharing</CardTitle>
-                  <CardDescription>How it shows up in Google and when someone shares the link.</CardDescription>
-                </CardHeader>
-                <CardContent className="grid items-start gap-6 xl:grid-cols-2">
-                  <SeoFields control={form.control} disabled={pending} publicBase={k.publicBase} upload={upload} bucket={k.bucket} />
-                  <div className="min-w-0 space-y-4">
-                    <ArticleSchema control={form.control} saved={saved} kind={kind} />
-                    <ExtraSchemaField disabled={pending} />
-                  </div>
-                </CardContent>
-              </Card>
-              )}
-            </div>
-
-            {/* Lateral fijo: publicar + detalles */}
-            <div className="space-y-6 lg:sticky lg:top-36">
-              <PublishCard post={saved} publicBase={k.publicBase} preview={preview} noun={k.noun} dirty={dirty || !saved} pending={pending} onSave={onSave} onDelete={() => setDeleteOpen(true)} />
-
-              <Card>
-                <CardHeader><CardTitle>Details</CardTitle></CardHeader>
-                <CardContent className="space-y-4">
                   {categories && (
                     <FormField
                       control={form.control}
@@ -363,7 +341,7 @@ export function ArticleEditor<T extends ArticleRow>({ kind, item, pending, save,
                               {categories.map((c) => <SelectItem key={c.value} value={c.value}>{c.label}</SelectItem>)}
                             </SelectContent>
                           </Select>
-                          {isAdmin && <FormDescription>Sent to Google as the article section.</FormDescription>}
+                          <FormDescription>Sent to Google as the article section.</FormDescription>
                         </FormItem>
                       )}
                     />
@@ -377,7 +355,7 @@ export function ArticleEditor<T extends ArticleRow>({ kind, item, pending, save,
                         <FormControl>
                           <Input placeholder="Coach Paty" disabled={pending} {...field} />
                         </FormControl>
-                        <FormDescription>{isAdmin ? 'A real name helps Google trust the article. ' : ''}Empty = Seattle Synchro.</FormDescription>
+                        <FormDescription>A real name helps Google trust the article. Empty = Seattle Synchro.</FormDescription>
                       </FormItem>
                     )}
                   />
@@ -394,6 +372,27 @@ export function ArticleEditor<T extends ArticleRow>({ kind, item, pending, save,
                   <p className="text-sm text-muted-foreground">≈ {calcReadTime(content ?? '')} min read</p>
                 </CardContent>
               </Card>
+
+              <Card>
+                <CardHeader><CardTitle>SEO</CardTitle></CardHeader>
+                <CardContent>
+                  <SeoFields control={form.control} disabled={pending} publicBase={k.publicBase} />
+                </CardContent>
+              </Card>
+
+              {isAdmin && (
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Schema</CardTitle>
+                    <CardDescription>Admins only.</CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <ArticleSchema control={form.control} saved={saved} kind={kind} />
+                    <ExtraSchemaField disabled={pending} />
+                    <SharingFields control={form.control} disabled={pending} upload={upload} bucket={k.bucket} />
+                  </CardContent>
+                </Card>
+              )}
             </div>
           </form>
         </div>
@@ -416,6 +415,49 @@ export function ArticleEditor<T extends ArticleRow>({ kind, item, pending, save,
         },
       })}
     </Form>
+  )
+}
+
+/** Portada estilo documento: imagen a todo el ancho o el enlace "Add cover image". */
+function CoverInput({ value, onChange, disabled, upload, bucket }: {
+  value: string
+  onChange: (url: string) => void
+  disabled: boolean
+  upload: (file: File) => Promise<string>
+  bucket: MediaFolder
+}) {
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      {value ? (
+        <div className="group relative mb-8 aspect-[2/1] w-full overflow-hidden rounded-lg border border-border">
+          <img src={value} alt="cover" className="h-full w-full object-cover" />
+          <div className="absolute top-3 right-3 flex gap-2 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
+            <Button type="button" size="sm" variant="secondary" disabled={disabled} onClick={() => setOpen(true)}>Replace</Button>
+            <Button type="button" size="icon-sm" variant="secondary" disabled={disabled} onClick={() => onChange('')} aria-label="Remove cover">
+              <X />
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <button
+          type="button"
+          disabled={disabled}
+          onClick={() => setOpen(true)}
+          className="group mb-8 flex items-center gap-2 text-[13px] text-muted-foreground/60 transition-colors hover:text-muted-foreground"
+        >
+          <Upload size={14} className="transition-transform group-hover:scale-110" /> Add cover image
+        </button>
+      )}
+      <ImagePickerDialog
+        open={open}
+        onClose={() => setOpen(false)}
+        onSelect={(url) => { onChange(url); setOpen(false) }}
+        onUpload={upload}
+        bucket={bucket}
+        title="Cover image"
+      />
+    </>
   )
 }
 
@@ -472,8 +514,8 @@ function Counter({ n, max }: { n: number; max: number }) {
   )
 }
 
-/** Vista previa de Google + título, descripción, imagen para redes y noindex. */
-function SeoFields({ control, disabled, publicBase, upload, bucket }: { control: Control<FormValues>; disabled: boolean; publicBase: string; upload: (file: File) => Promise<string>; bucket: MediaFolder }) {
+/** Vista previa de Google + SEO title y meta description. */
+function SeoFields({ control, disabled, publicBase }: { control: Control<FormValues>; disabled: boolean; publicBase: string }) {
   const [title, slug, excerpt, metaTitle, metaDescription] = useWatch({ control, name: ['title', 'slug', 'excerpt', 'meta_title', 'meta_description'] })
   const defaultTitle = `${title || 'Title'} | Seattle Synchro`
   const defaultDescription = excerpt || 'The summary is used when this is empty.'
@@ -507,6 +549,14 @@ function SeoFields({ control, disabled, publicBase, upload, bucket }: { control:
           </FormItem>
         )}
       />
+    </div>
+  )
+}
+
+/** Imagen para redes y noindex (solo admin). */
+function SharingFields({ control, disabled, upload, bucket }: { control: Control<FormValues>; disabled: boolean; upload: (file: File) => Promise<string>; bucket: MediaFolder }) {
+  return (
+    <div className="space-y-4">
       <FormField
         control={control}
         name="og_image"
