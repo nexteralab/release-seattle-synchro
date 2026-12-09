@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useRouterState } from '@tanstack/react-router'
 import { CONSENT_CHANGE_EVENT } from '#/hooks/use-cookie-consent'
+import { isPreview } from '#/features/site-blocks/preview'
 import { getConsent, isPostPath, isTrackablePath, trackPageview } from './client'
 
 /**
@@ -21,7 +22,8 @@ export function usePageAnalytics(): void {
   }, [])
 
   useEffect(() => {
-    if (getConsent() === 'pending') return
+    // La vista previa del admin no cuenta como visita.
+    if (isPreview() || getConsent() === 'pending') return
     if (!isTrackablePath(pathname)) return
     // Los posts emiten su pageview desde usePostAnalytics, con post_id.
     if (isPostPath(pathname)) return

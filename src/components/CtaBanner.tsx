@@ -21,8 +21,8 @@ const btnClass: Record<Variant, string> = {
 interface Props {
   heading: string
   description: string
-  linkToContact: string
-  linkLabelContact: string
+  linkToContact?: string
+  linkLabelContact?: string
   linkVariantContact?: Variant
   linkToRegister?: string
   linkLabelRegister?: string
@@ -75,12 +75,14 @@ export function CtaBanner({
                 {linkLabelRegister}
               </Link>
             )}
-            <Link
-              to={linkToContact}
-              className={btnClass[linkVariantContact]}
-            >
-              {linkLabelContact}
-            </Link>
+            {linkToContact && linkLabelContact && (
+              <Link
+                to={linkToContact}
+                className={btnClass[linkVariantContact]}
+              >
+                {linkLabelContact}
+              </Link>
+            )}
           </div>
         </motion.div>
       </div>

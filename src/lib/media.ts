@@ -12,9 +12,9 @@ const HERO_FOLDERS = [
   'programs/summer-camp',
 ] as const
 
-export type MediaFolder = 'blog' | 'news' | 'coaches' | 'programs/free-try' | 'booster' | (typeof HERO_FOLDERS)[number]
+export type MediaFolder = 'blog' | 'news' | 'coaches' | 'programs/free-try' | 'booster' | 'pages' | (typeof HERO_FOLDERS)[number]
 
-const FOLDERS: MediaFolder[] = ['blog', 'news', 'coaches', 'programs/free-try', 'booster', ...HERO_FOLDERS]
+const FOLDERS: MediaFolder[] = ['blog', 'news', 'coaches', 'programs/free-try', 'booster', 'pages', ...HERO_FOLDERS]
 
 // Documentos públicos del Booster Club (bylaws, actas…): solo PDF, hasta 10 MB.
 const DOC_FOLDER: MediaFolder = 'booster'

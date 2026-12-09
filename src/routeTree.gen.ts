@@ -34,6 +34,7 @@ import { Route as AppProgramsRouteRouteImport } from './routes/app/programs/rout
 import { Route as AppUsersIndexRouteImport } from './routes/app/users/index'
 import { Route as AppSubscriptionsIndexRouteImport } from './routes/app/subscriptions/index'
 import { Route as AppProgramsIndexRouteImport } from './routes/app/programs/index'
+import { Route as AppPagesIndexRouteImport } from './routes/app/pages/index'
 import { Route as AppNewsIndexRouteImport } from './routes/app/news/index'
 import { Route as AppCoachesIndexRouteImport } from './routes/app/coaches.index'
 import { Route as AppBoosterIndexRouteImport } from './routes/app/booster/index'
@@ -47,6 +48,7 @@ import { Route as AppProgramsFreeTryRouteImport } from './routes/app/programs/fr
 import { Route as AppProgramsEliteClinicRouteImport } from './routes/app/programs/elite-clinic'
 import { Route as AppProgramsCompetitiveRouteImport } from './routes/app/programs/competitive'
 import { Route as AppProgramsBeginnerRouteImport } from './routes/app/programs/beginner'
+import { Route as AppPagesEditRouteImport } from './routes/app/pages/edit'
 import { Route as AppNewsCreateRouteImport } from './routes/app/news/create'
 import { Route as AppNewsNewsIdRouteImport } from './routes/app/news/$newsId'
 import { Route as AppCoachesNewRouteImport } from './routes/app/coaches.new'
@@ -203,6 +205,11 @@ const AppProgramsIndexRoute = AppProgramsIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppProgramsRouteRoute,
 } as any)
+const AppPagesIndexRoute = AppPagesIndexRouteImport.update({
+  id: '/pages/',
+  path: '/pages/',
+  getParentRoute: () => AppRouteRoute,
+} as any)
 const AppNewsIndexRoute = AppNewsIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -267,6 +274,11 @@ const AppProgramsBeginnerRoute = AppProgramsBeginnerRouteImport.update({
   id: '/beginner',
   path: '/beginner',
   getParentRoute: () => AppProgramsRouteRoute,
+} as any)
+const AppPagesEditRoute = AppPagesEditRouteImport.update({
+  id: '/pages/edit',
+  path: '/pages/edit',
+  getParentRoute: () => AppRouteRoute,
 } as any)
 const AppNewsCreateRoute = AppNewsCreateRouteImport.update({
   id: '/create',
@@ -479,6 +491,7 @@ export interface FileRoutesByFullPath {
   '/app/coaches/new': typeof AppCoachesNewRoute
   '/app/news/$newsId': typeof AppNewsNewsIdRoute
   '/app/news/create': typeof AppNewsCreateRoute
+  '/app/pages/edit': typeof AppPagesEditRoute
   '/app/programs/beginner': typeof AppProgramsBeginnerRoute
   '/app/programs/competitive': typeof AppProgramsCompetitiveRoute
   '/app/programs/elite-clinic': typeof AppProgramsEliteClinicRoute
@@ -492,6 +505,7 @@ export interface FileRoutesByFullPath {
   '/app/booster/': typeof AppBoosterIndexRoute
   '/app/coaches/': typeof AppCoachesIndexRoute
   '/app/news/': typeof AppNewsIndexRoute
+  '/app/pages/': typeof AppPagesIndexRoute
   '/app/programs/': typeof AppProgramsIndexRoute
   '/app/subscriptions/': typeof AppSubscriptionsIndexRoute
   '/app/users/': typeof AppUsersIndexRoute
@@ -543,6 +557,7 @@ export interface FileRoutesByTo {
   '/app/coaches/new': typeof AppCoachesNewRoute
   '/app/news/$newsId': typeof AppNewsNewsIdRoute
   '/app/news/create': typeof AppNewsCreateRoute
+  '/app/pages/edit': typeof AppPagesEditRoute
   '/app/programs/beginner': typeof AppProgramsBeginnerRoute
   '/app/programs/competitive': typeof AppProgramsCompetitiveRoute
   '/app/programs/elite-clinic': typeof AppProgramsEliteClinicRoute
@@ -556,6 +571,7 @@ export interface FileRoutesByTo {
   '/app/booster': typeof AppBoosterIndexRoute
   '/app/coaches': typeof AppCoachesIndexRoute
   '/app/news': typeof AppNewsIndexRoute
+  '/app/pages': typeof AppPagesIndexRoute
   '/app/programs': typeof AppProgramsIndexRoute
   '/app/subscriptions': typeof AppSubscriptionsIndexRoute
   '/app/users': typeof AppUsersIndexRoute
@@ -615,6 +631,7 @@ export interface FileRoutesById {
   '/app/coaches/new': typeof AppCoachesNewRoute
   '/app/news/$newsId': typeof AppNewsNewsIdRoute
   '/app/news/create': typeof AppNewsCreateRoute
+  '/app/pages/edit': typeof AppPagesEditRoute
   '/app/programs/beginner': typeof AppProgramsBeginnerRoute
   '/app/programs/competitive': typeof AppProgramsCompetitiveRoute
   '/app/programs/elite-clinic': typeof AppProgramsEliteClinicRoute
@@ -628,6 +645,7 @@ export interface FileRoutesById {
   '/app/booster/': typeof AppBoosterIndexRoute
   '/app/coaches/': typeof AppCoachesIndexRoute
   '/app/news/': typeof AppNewsIndexRoute
+  '/app/pages/': typeof AppPagesIndexRoute
   '/app/programs/': typeof AppProgramsIndexRoute
   '/app/subscriptions/': typeof AppSubscriptionsIndexRoute
   '/app/users/': typeof AppUsersIndexRoute
@@ -687,6 +705,7 @@ export interface FileRouteTypes {
     | '/app/coaches/new'
     | '/app/news/$newsId'
     | '/app/news/create'
+    | '/app/pages/edit'
     | '/app/programs/beginner'
     | '/app/programs/competitive'
     | '/app/programs/elite-clinic'
@@ -700,6 +719,7 @@ export interface FileRouteTypes {
     | '/app/booster/'
     | '/app/coaches/'
     | '/app/news/'
+    | '/app/pages/'
     | '/app/programs/'
     | '/app/subscriptions/'
     | '/app/users/'
@@ -751,6 +771,7 @@ export interface FileRouteTypes {
     | '/app/coaches/new'
     | '/app/news/$newsId'
     | '/app/news/create'
+    | '/app/pages/edit'
     | '/app/programs/beginner'
     | '/app/programs/competitive'
     | '/app/programs/elite-clinic'
@@ -764,6 +785,7 @@ export interface FileRouteTypes {
     | '/app/booster'
     | '/app/coaches'
     | '/app/news'
+    | '/app/pages'
     | '/app/programs'
     | '/app/subscriptions'
     | '/app/users'
@@ -822,6 +844,7 @@ export interface FileRouteTypes {
     | '/app/coaches/new'
     | '/app/news/$newsId'
     | '/app/news/create'
+    | '/app/pages/edit'
     | '/app/programs/beginner'
     | '/app/programs/competitive'
     | '/app/programs/elite-clinic'
@@ -835,6 +858,7 @@ export interface FileRouteTypes {
     | '/app/booster/'
     | '/app/coaches/'
     | '/app/news/'
+    | '/app/pages/'
     | '/app/programs/'
     | '/app/subscriptions/'
     | '/app/users/'
@@ -1042,6 +1066,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppProgramsIndexRouteImport
       parentRoute: typeof AppProgramsRouteRoute
     }
+    '/app/pages/': {
+      id: '/app/pages/'
+      path: '/pages'
+      fullPath: '/app/pages/'
+      preLoaderRoute: typeof AppPagesIndexRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
     '/app/news/': {
       id: '/app/news/'
       path: '/'
@@ -1132,6 +1163,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/app/programs/beginner'
       preLoaderRoute: typeof AppProgramsBeginnerRouteImport
       parentRoute: typeof AppProgramsRouteRoute
+    }
+    '/app/pages/edit': {
+      id: '/app/pages/edit'
+      path: '/pages/edit'
+      fullPath: '/app/pages/edit'
+      preLoaderRoute: typeof AppPagesEditRouteImport
+      parentRoute: typeof AppRouteRoute
     }
     '/app/news/create': {
       id: '/app/news/create'
@@ -1443,8 +1481,10 @@ interface AppRouteRouteChildren {
   AppNewsRoute: typeof AppNewsRouteWithChildren
   AppSubscriptionsRoute: typeof AppSubscriptionsRouteWithChildren
   AppIndexRoute: typeof AppIndexRoute
+  AppPagesEditRoute: typeof AppPagesEditRoute
   AppAnalyticsIndexRoute: typeof AppAnalyticsIndexRoute
   AppBoosterIndexRoute: typeof AppBoosterIndexRoute
+  AppPagesIndexRoute: typeof AppPagesIndexRoute
   AppUsersIndexRoute: typeof AppUsersIndexRoute
 }
 
@@ -1455,8 +1495,10 @@ const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppNewsRoute: AppNewsRouteWithChildren,
   AppSubscriptionsRoute: AppSubscriptionsRouteWithChildren,
   AppIndexRoute: AppIndexRoute,
+  AppPagesEditRoute: AppPagesEditRoute,
   AppAnalyticsIndexRoute: AppAnalyticsIndexRoute,
   AppBoosterIndexRoute: AppBoosterIndexRoute,
+  AppPagesIndexRoute: AppPagesIndexRoute,
   AppUsersIndexRoute: AppUsersIndexRoute,
 }
 

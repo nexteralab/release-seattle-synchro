@@ -1,13 +1,14 @@
 import { motion, AnimatePresence } from 'motion/react'
 import { Cookie } from 'lucide-react'
 import { useCookieConsent } from '#/hooks/use-cookie-consent'
+import { isPreview } from '#/features/site-blocks/preview'
 
 export function CookieBanner() {
   const { consent, accept, decline } = useCookieConsent()
 
   return (
     <AnimatePresence>
-      {consent === 'pending' && (
+      {consent === 'pending' && !isPreview() && (
         <motion.div
           initial={{ y: 100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}

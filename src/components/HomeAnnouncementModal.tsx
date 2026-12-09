@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { isPreview } from "#/features/site-blocks/preview";
 
 import announcementImage from "/images/recreational_hero.webp";
 
@@ -25,7 +26,7 @@ export function HomeAnnouncementModal() {
 
     useEffect(() => {
         if (typeof window === "undefined") return;
-        if (window.localStorage.getItem(STORAGE_KEY) === "1") return;
+        if (window.localStorage.getItem(STORAGE_KEY) === "1" || isPreview()) return;
 
         const timer = window.setTimeout(() => setOpen(true), SHOW_DELAY_MS);
         return () => window.clearTimeout(timer);

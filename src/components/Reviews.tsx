@@ -78,9 +78,12 @@ interface ReviewsProps {
   bg?: 'light' | 'white'
   /** Reviews propias de la página; si no llega o está vacía, las de siempre. */
   reviews?: Review[]
+  /** Textos de la cabecera (editables desde Admin › Pages). */
+  eyebrow?: string
+  title?: string
 }
 
-export function Reviews({ bg = 'light', reviews }: ReviewsProps) {
+export function Reviews({ bg = 'light', reviews, eyebrow = 'Reviews', title = 'What Parents Say' }: ReviewsProps) {
   const list = reviews?.length ? reviews : REVIEWS
   const [index, setIndex] = useState(0)
   const review = list[index] ?? list[0]
@@ -98,7 +101,7 @@ export function Reviews({ bg = 'light', reviews }: ReviewsProps) {
       <div className="max-w-screen-lg mx-auto">
         <div className="flex items-end justify-between gap-8 flex-wrap">
           <div>
-            <p className="font-bold text-[13px] tracking-[2.2px] uppercase text-primary/60">Reviews</p>
+            <p className="font-bold text-[13px] tracking-[2.2px] uppercase text-primary/60">{eyebrow}</p>
             <motion.h2
               id="reviews-heading"
               whileInView={{ opacity: [0, 1], x: [-40, 0] }}
@@ -106,7 +109,7 @@ export function Reviews({ bg = 'light', reviews }: ReviewsProps) {
               transition={{ duration: 0.35, ease: [0.35, 0.85, 0.25, 1] }}
               className="mt-2 font-bold text-secondary text-[30px] md:text-[44px] tracking-[-2.4px] uppercase"
             >
-              What Parents Say
+              {title}
             </motion.h2>
           </div>
           <div className="flex items-center gap-4">

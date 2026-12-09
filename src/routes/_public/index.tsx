@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Home } from "#/components/Home";
+import { PageBlocks } from "#/features/site-blocks/page-blocks";
+import { getPageBlocks } from "#/features/site-blocks/page-blocks.service";
+import { usePageDraft } from "#/features/site-blocks/preview";
+import { defaultBlocks } from "#/lib/page-blocks";
 
 const SITE_URL = "https://seattlesynchro.com";
 const HOME_URL = `${SITE_URL}`;
@@ -60,5 +63,12 @@ export const Route = createFileRoute("/_public/")({
       },
     ],
   }),
+  // Secciones editadas en Admin › Pages (null = el diseño original).
+  loader: () => getPageBlocks("/"),
   component: Home,
 });
+
+function Home() {
+  const saved = Route.useLoaderData() ?? defaultBlocks("/");
+  return <PageBlocks blocks={usePageDraft("/", saved)} />;
+}

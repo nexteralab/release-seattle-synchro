@@ -882,6 +882,19 @@ Referencia: `src/features/admin/components/ArticleEditor.tsx` (editor compartido
 
 ---
 
+## Constructor de páginas (Admin › Pages)
+
+Mismo patrón que bison / Cleaning Paradise. Una página = bloques en orden `{ id, type, hidden, props }` guardados en `config['page:<ruta>']`; sin fila = la composición del diseño (`DEFAULT_LAYOUTS`).
+
+- Esquemas: `src/lib/page-blocks/` (`common.ts` = componentes para cualquier página, `home.ts` = secciones del home). Campos con los builders `F` (`fields.ts`): el formulario del admin se genera solo y el servidor valida con el mismo esquema.
+- Renderers públicos: `src/features/site-blocks/` (`page-blocks.tsx` = mapa tipo → componente). Títulos: `*estrellas*` = verde, Enter = salto de línea. Textos largos: línea en blanco = párrafo, `[texto](/ruta)`, `**negrita**`. Nunca HTML.
+- Admin: `src/features/admin/pages/` (lista con todas las páginas en `inventory.ts`, editor con vista previa en iframe `?cms-preview`).
+- **Nueva página en el constructor:** sus secciones pasan a bloques con el texto actual como `defaults` (la página no cambia hasta que alguien la edite), se agrega a `DEFAULT_LAYOUTS`, su ruta usa `getPageBlocks` + `usePageDraft` + `<PageBlocks>`, y en `inventory.ts` pasa a `{ kind: 'sections' }`. Nunca texto fijo en una página del constructor.
+- `page-blocks.test.ts` comprueba que todos los defaults validan: correrlo (`npm test`) tras tocar un esquema.
+- Mapeo de qué es editable: `docs/mapeo-contenido.md`.
+
+---
+
 ## Notas Finales
 
 Este documento debe ser la fuente única de verdad para todas las decisiones de diseño en el sitio Seattle Synchro. Cualquier desviación debe documentarse y actualizarse en este archivo.
