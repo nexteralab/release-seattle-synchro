@@ -10,6 +10,8 @@ Estado al 8 de diciembre de 2026. Qué se puede editar hoy desde el admin, qué 
 | Editor propio de la página | Admin › Booster | `config['booster']` |
 | Tablas | Admin › Blogs / News / Coaches / Subscriptions | `posts`, `news`, `coaches`, `subscriptions` |
 
+**SEO de cada página** (Admin › Pages › botón *SEO* en la lista, o *Edit SEO* dentro del editor): meta title, meta description e imagen para compartir, con vista previa de Google; *noindex* solo para admins. Arranca con lo que tenía cada ruta (`SEO_SEED` en `src/lib/page-seo.ts`, sacado de los `head()` de las 29 páginas); lo guardado va en `config['seo:<ruta>']` y `withSeo()` lo aplica en el head (canonical, keywords y JSON-LD siguen en la ruta). *Reset to original* borra la fila.
+
 Componentes que se pueden agregar a cualquier página del constructor: Image + text, Cards, Call to action banner, Text, Checklist, Steps, Numbers, Questions (FAQ), Photo gallery, Video, Quote, Reviews, Logos (sponsors).
 
 ## Página por página
@@ -84,5 +86,5 @@ Cada página se convierte igual que el home: sus secciones pasan a ser bloques c
 1. ~~Programas~~ ✅ hecho.
 2. **Páginas 100% fijas, de mayor a menor uso:** About Us, Contact, Fundraising y las 5 de Athletes.
 3. **Globales:** menú, footer, modal de anuncio.
-4. **SEO por página:** título, descripción e imagen, con vista previa de Google, como el "Edit SEO" de Cleaning Paradise.
+4. ~~SEO por página~~ ✅ hecho.
 5. **Corregir de paso:** los bullets de Shows, AmazonSmile y los horarios de Contact y Footer.

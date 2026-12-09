@@ -2,13 +2,13 @@ import { createFileRoute } from '@tanstack/react-router'
 import { PageBlocks } from '#/features/site-blocks/page-blocks'
 import { loadPageBlocks } from '#/features/site-blocks/designs'
 import { usePageDraft } from '#/features/site-blocks/preview'
+import { SEO_SEED, withSeo } from '#/lib/page-seo'
 
 const SITE_URL = 'https://seattlesynchro.com'
 const PAGE_URL = `${SITE_URL}/programs/summer-camp`
-const OG_IMAGE = `${SITE_URL}/images/hero_summer.webp`
-const TITLE = 'Summer Camp 2026 | Seattle Synchro'
-const DESCRIPTION =
-  'Artistic swimming summer camp for kids 6–11 in Bellevue, WA. Fun, creative and skill-building sessions with experienced coaches. Limited spots — register now.'
+const OG_IMAGE = `${SITE_URL}${SEO_SEED['/programs/summer-camp'].image}`
+const TITLE = SEO_SEED['/programs/summer-camp'].title
+const DESCRIPTION = SEO_SEED['/programs/summer-camp'].description
 const KEYWORDS =
   'summer camp, artistic swimming camp, kids summer camp 2026, Bellevue WA camp, synchronized swimming camp, ages 6-11, Seattle summer activities'
 
@@ -91,7 +91,7 @@ const CAMP_JSONLD = JSON.stringify({
 export const Route = createFileRoute('/_public/programs/summer-camp/')({
   // Secciones de Admin › Pages (sin editar = lo publicado en config['summer-camp']).
   loader: () => loadPageBlocks('/programs/summer-camp'),
-  head: () => ({
+  head: ({ match }) => withSeo(match, '/programs/summer-camp', {
     meta: [
       { title: TITLE },
       { name: 'description', content: DESCRIPTION },

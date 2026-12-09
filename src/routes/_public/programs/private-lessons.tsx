@@ -2,13 +2,13 @@ import { PageBlocks } from "#/features/site-blocks/page-blocks";
 import { loadPageBlocks } from "#/features/site-blocks/designs";
 import { usePageDraft } from "#/features/site-blocks/preview";
 import { createFileRoute } from "@tanstack/react-router";
+import { SEO_SEED, withSeo } from "#/lib/page-seo";
 
 const SITE_URL = "https://seattlesynchro.com";
 const PAGE_URL = `${SITE_URL}/programs/private-lessons`;
-const OG_IMAGE = `${SITE_URL}/images/private_lessons_hero.jpg`;
-const TITLE = "Private Lessons | Seattle Synchro";
-const DESCRIPTION =
-  "One-on-one artistic swimming coaching. Private lessons focus on specific skills, drills and new movements as a supplement to scheduled team practice.";
+const OG_IMAGE = `${SITE_URL}${SEO_SEED["/programs/private-lessons"].image}`;
+const TITLE = SEO_SEED["/programs/private-lessons"].title;
+const DESCRIPTION = SEO_SEED["/programs/private-lessons"].description;
 const KEYWORDS =
   "private artistic swimming lessons, synchronized swimming private coaching, one on one swim lessons, Seattle synchro coach, personalized swim training, Bellevue WA";
 
@@ -32,7 +32,7 @@ const SCHEMA_JSONLD = JSON.stringify({
 });
 
 export const Route = createFileRoute("/_public/programs/private-lessons")({
-  head: () => ({
+  head: ({ match }) => withSeo(match, "/programs/private-lessons", {
     meta: [
       { title: TITLE },
       { name: "description", content: DESCRIPTION },

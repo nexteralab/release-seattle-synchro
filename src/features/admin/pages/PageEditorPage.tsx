@@ -1,9 +1,11 @@
 import { Link } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
-import { ArrowLeft, ExternalLink, Loader2 } from 'lucide-react'
+import { ArrowLeft, ExternalLink, Loader2, Search } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Button } from '#/components/ui/button'
 import { getPageBlocks } from '#/features/site-blocks/page-blocks.service'
+import { getSavedSeo } from '#/features/site-blocks/page-seo.service'
+import { PageSeoDialog } from './page-seo-dialog'
 import { loadDesign } from '#/features/site-blocks/designs'
 import { clearDraft } from '#/features/site-blocks/preview'
 import { isBuilderPage } from '#/lib/page-blocks'
@@ -16,6 +18,8 @@ export function PageEditorPage({ path }: { path: string }) {
   const saved = useQuery({ queryKey: ['page-blocks', path], queryFn: () => getPageBlocks(path), staleTime: Infinity })
   const design = useQuery({ queryKey: ['page-design', path], queryFn: () => (isBuilderPage(path) ? loadDesign(path) : []), staleTime: Infinity })
   const [focus, setFocus] = useState<string | null>(null)
+  const [seoOpen, setSeoOpen] = useState(false)
+  const seo = useQuery({ queryKey: ['page-seo'], queryFn: getSavedSeo })
   // Al salir del editor, el borrador de la vista previa ya no aplica.
   useEffect(() => clearDraft, [])
   const page = SITE_PAGES.find((p) => p.path === path)
@@ -32,10 +36,16 @@ export function PageEditorPage({ path }: { path: string }) {
           <h2 className="text-2xl font-bold tracking-tight">{page.name}</h2>
           <p className="text-sm text-muted-foreground">seattlesynchro.com{path === '/' ? '' : path}</p>
         </div>
-        <Button asChild variant="outline">
-          <a href={path} target="_blank" rel="noreferrer"><ExternalLink /> View page</a>
-        </Button>
+        <div className="flex gap-2">
+          <Button variant="outline" onClick={() => setSeoOpen(true)}><Search /> Edit SEO</Button>
+          <Button asChild variant="outline">
+            <a href={path} target="_blank" rel="noreferrer"><ExternalLink /> View page</a>
+          </Button>
+        </div>
       </div>
+      {seoOpen && !seo.isPending && (
+        <PageSeoDialog path={path} name={page.name} saved={seo.data?.[path]} open onOpenChange={setSeoOpen} />
+      )}
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <div className="min-w-0">

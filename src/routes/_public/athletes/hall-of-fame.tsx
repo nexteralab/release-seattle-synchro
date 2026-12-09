@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { HallOfFamePage } from "#/features/athletes/hall-of-fame/HallOfFamePage";
+import { SEO_SEED, withSeo } from "#/lib/page-seo";
 
 const SITE_URL = "https://seattlesynchro.com";
 const PAGE_URL = `${SITE_URL}/athletes/hall-of-fame`;
-const OG_IMAGE = `${SITE_URL}/images/hall_of_fame.webp`;
-const TITLE = "Hall of Fame | Seattle Synchro";
-const DESCRIPTION =
-  "Celebrating the legendary athletes, coaches and contributors who have shaped Seattle Synchro and the artistic swimming community in the Pacific Northwest.";
+const OG_IMAGE = `${SITE_URL}${SEO_SEED["/athletes/hall-of-fame"].image}`;
+const TITLE = SEO_SEED["/athletes/hall-of-fame"].title;
+const DESCRIPTION = SEO_SEED["/athletes/hall-of-fame"].description;
 const KEYWORDS =
   "Seattle Synchro hall of fame, artistic swimming legends, synchronized swimming history, swim team alumni, coach legacy, swim achievements, Pacific Northwest";
 
@@ -27,7 +27,7 @@ const SCHEMA_JSONLD = JSON.stringify({
 });
 
 export const Route = createFileRoute("/_public/athletes/hall-of-fame")({
-  head: () => ({
+  head: ({ match }) => withSeo(match, "/athletes/hall-of-fame", {
     meta: [
       { title: TITLE },
       { name: "description", content: DESCRIPTION },

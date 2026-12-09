@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SportPsychologyPage } from "#/features/athletes/sport-psychology/SportPsychologyPage";
+import { SEO_SEED, withSeo } from "#/lib/page-seo";
 
 const SITE_URL = "https://seattlesynchro.com";
 const PAGE_URL = `${SITE_URL}/athletes/sport-psychology`;
-const OG_IMAGE = `${SITE_URL}/images/header.png`;
-const TITLE = "Sport Psychology | Seattle Synchro";
-const DESCRIPTION =
-  "Mental performance for artistic swimmers. Resources, mindset training and sport psychology practices that help Seattle Synchro athletes thrive in training and competition.";
+const OG_IMAGE = `${SITE_URL}${SEO_SEED["/athletes/sport-psychology"].image}`;
+const TITLE = SEO_SEED["/athletes/sport-psychology"].title;
+const DESCRIPTION = SEO_SEED["/athletes/sport-psychology"].description;
 const KEYWORDS =
   "sport psychology, mental performance, athlete mindset, mental training, competition focus, sport psychology resources, artistic swimming mental, Seattle Synchro";
 
@@ -33,7 +33,7 @@ const SCHEMA_JSONLD = JSON.stringify({
 });
 
 export const Route = createFileRoute("/_public/athletes/sport-psychology")({
-  head: () => ({
+  head: ({ match }) => withSeo(match, "/athletes/sport-psychology", {
     meta: [
       { title: TITLE },
       { name: "description", content: DESCRIPTION },

@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { FundraisingPage } from "#/features/booster/fundraising/FundraisingPage";
+import { SEO_SEED, withSeo } from "#/lib/page-seo";
 
 const SITE_URL = "https://seattlesynchro.com";
 const PAGE_URL = `${SITE_URL}/booster/fundraising`;
-const OG_IMAGE = `${SITE_URL}/images/header.png`;
-const TITLE = "Fundraising | Seattle Synchro Booster Club";
-const DESCRIPTION =
-  "Help raise funds for Seattle Synchro programs and athletes. Support us through AmazonSmile, Give with Bing and SwimOutlet — every purchase makes a difference.";
+const OG_IMAGE = `${SITE_URL}${SEO_SEED["/booster/fundraising"].image}`;
+const TITLE = SEO_SEED["/booster/fundraising"].title;
+const DESCRIPTION = SEO_SEED["/booster/fundraising"].description;
 const KEYWORDS =
   "fundraising, Seattle Synchro booster, AmazonSmile, Give with Bing, SwimOutlet, support swim team, charity shopping, donation programs";
 
@@ -50,7 +50,7 @@ const SCHEMA_JSONLD = JSON.stringify({
 });
 
 export const Route = createFileRoute("/_public/booster/fundraising")({
-  head: () => ({
+  head: ({ match }) => withSeo(match, "/booster/fundraising", {
     meta: [
       { title: TITLE },
       { name: "description", content: DESCRIPTION },

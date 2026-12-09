@@ -1,13 +1,13 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { BlogListPage } from '#/features/team/blog/BlogListPage'
 import { publishedPostsQueryOptions } from '#/features/team/blog/hooks/use-blog-posts'
+import { SEO_SEED, withSeo } from '#/lib/page-seo'
 
 const SITE_URL = 'https://seattlesynchro.com'
 const PAGE_URL = `${SITE_URL}/team/blog`
-const OG_IMAGE = `${SITE_URL}/images/header.png`
-const TITLE = 'Blog | Seattle Synchro'
-const DESCRIPTION =
-  'Insights, training tips and stories from Seattle Synchro — articles for artistic swimming athletes, coaches and parents in the Pacific Northwest.'
+const OG_IMAGE = `${SITE_URL}${SEO_SEED['/team/blog'].image}`
+const TITLE = SEO_SEED['/team/blog'].title
+const DESCRIPTION = SEO_SEED['/team/blog'].description
 const KEYWORDS =
   'Seattle Synchro blog, artistic swimming articles, synchronized swimming tips, swim training advice, swim community stories, Pacific Northwest swimming'
 
@@ -30,7 +30,7 @@ const SCHEMA_JSONLD = JSON.stringify({
 export const Route = createFileRoute('/_public/team/blog/')({
   loader: ({ context: { queryClient } }) =>
     queryClient.ensureQueryData(publishedPostsQueryOptions),
-  head: () => ({
+  head: ({ match }) => withSeo(match, '/team/blog', {
     meta: [
       { title: TITLE },
       { name: 'description', content: DESCRIPTION },

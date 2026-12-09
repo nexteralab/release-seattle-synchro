@@ -5,14 +5,13 @@ import { usePageDraft } from '#/features/site-blocks/preview'
 import type { PageBlock } from '#/lib/page-blocks'
 import type { TryOutBlockProps } from '#/lib/page-blocks/programs/try-out'
 import { faqJsonLd } from '#/lib/seo'
+import { SEO_SEED, withSeo } from '#/lib/page-seo'
 
 const SITE_URL = 'https://seattlesynchro.com'
 const PAGE_URL = `${SITE_URL}/programs/try-out`
-const OG_IMAGE = `${SITE_URL}/images/programs/try-out/hero.webp`
-const TITLE = 'Try Out for Synchronized Swimming | Seattle Synchro'
-const DESCRIPTION =
-  "Try out for Seattle Synchro's Novice Team at Triangle Pool in Bellevue, WA. Free to attend, ages 6–11. Register in advance — results the same day."
-
+const OG_IMAGE = `${SITE_URL}${SEO_SEED['/programs/try-out'].image}`
+const TITLE = SEO_SEED['/programs/try-out'].title
+const DESCRIPTION = SEO_SEED['/programs/try-out'].description
 /** Preguntas del bloque FAQ visible (para el JSON-LD de Google). */
 function faqOf(blocks: PageBlock[] | undefined) {
   const b = blocks?.find((x) => x.type === 'tryOutFaq' && !x.hidden)
@@ -22,7 +21,7 @@ function faqOf(blocks: PageBlock[] | undefined) {
 export const Route = createFileRoute('/_public/programs/try-out')({
   // Secciones de Admin › Pages (sin editar = lo guardado en config['try-out'] + el diseño).
   loader: () => loadPageBlocks('/programs/try-out'),
-  head: ({ loaderData }) => ({
+  head: ({ loaderData, match }) => withSeo(match, '/programs/try-out', {
     meta: [
       { title: TITLE },
       { name: 'description', content: DESCRIPTION },

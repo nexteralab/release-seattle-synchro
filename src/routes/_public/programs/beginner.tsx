@@ -2,13 +2,13 @@ import { PageBlocks } from "#/features/site-blocks/page-blocks";
 import { loadPageBlocks } from "#/features/site-blocks/designs";
 import { usePageDraft } from "#/features/site-blocks/preview";
 import { createFileRoute } from "@tanstack/react-router";
+import { SEO_SEED, withSeo } from "#/lib/page-seo";
 
 const SITE_URL = "https://seattlesynchro.com";
 const PAGE_URL = `${SITE_URL}/programs/beginner`;
-const OG_IMAGE = `${SITE_URL}/images/beginner_hero.jpg`;
-const TITLE = "Beginner Artistic Swimming | Seattle Synchro";
-const DESCRIPTION =
-  "Start your artistic swimming journey. Our beginner program introduces fundamentals — strokes, sculls, breath control and basic figures — in a fun, supportive environment.";
+const OG_IMAGE = `${SITE_URL}${SEO_SEED["/programs/beginner"].image}`;
+const TITLE = SEO_SEED["/programs/beginner"].title;
+const DESCRIPTION = SEO_SEED["/programs/beginner"].description;
 const KEYWORDS =
   "beginner artistic swimming, learn synchronized swimming, intro swim class, Seattle beginner swim, kids swim lessons, basic swim figures, Bellevue WA";
 
@@ -32,7 +32,7 @@ const SCHEMA_JSONLD = JSON.stringify({
 });
 
 export const Route = createFileRoute("/_public/programs/beginner")({
-  head: () => ({
+  head: ({ match }) => withSeo(match, "/programs/beginner", {
     meta: [
       { title: TITLE },
       { name: "description", content: DESCRIPTION },

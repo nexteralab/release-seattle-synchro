@@ -891,6 +891,7 @@ Mismo patrón que bison / Cleaning Paradise. Una página = bloques en orden `{ i
 - Admin: `src/features/admin/pages/` (lista con todas las páginas en `inventory.ts`, editor con vista previa en iframe `?cms-preview`).
 - **Nueva página en el constructor:** sus secciones pasan a bloques con el texto actual como `defaults` (la página no cambia hasta que alguien la edite), se agrega a `DEFAULT_LAYOUTS`, su ruta usa `getPageBlocks` + `usePageDraft` + `<PageBlocks>`, y en `inventory.ts` pasa a `{ kind: 'sections' }`. Nunca texto fijo en una página del constructor.
 - `page-blocks.test.ts` comprueba que todos los defaults validan: correrlo (`npm test`) tras tocar un esquema.
+- **SEO por página:** `src/lib/page-seo.ts` (`SEO_SEED` = valores de cada ruta, `withSeo(match, path, head)` aplica lo guardado en `config['seo:<ruta>']`). Página pública nueva: agregar su seed, tomar TITLE/DESCRIPTION/OG_IMAGE de `SEO_SEED` y envolver su `head` con `withSeo`.
 - Mapeo de qué es editable: `docs/mapeo-contenido.md`.
 
 ---

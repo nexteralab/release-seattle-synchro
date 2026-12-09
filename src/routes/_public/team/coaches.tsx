@@ -1,13 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CoachesPage } from "#/features/team/coaches/CoachesPage";
 import { publicCoachesQueryOptions } from "#/features/team/coaches/hooks/use-coaches";
+import { SEO_SEED, withSeo } from "#/lib/page-seo";
 
 const SITE_URL = "https://seattlesynchro.com";
 const PAGE_URL = `${SITE_URL}/team/coaches`;
-const OG_IMAGE = `${SITE_URL}/images/team.jpg`;
-const TITLE = "Our Coaching Team | Seattle Synchro";
-const DESCRIPTION =
-  "Meet the dedicated coaches behind Seattle Synchro — nationally and internationally experienced artistic swimming professionals guiding athletes to excellence in the Pacific Northwest.";
+const OG_IMAGE = `${SITE_URL}${SEO_SEED["/team/coaches"].image}`;
+const TITLE = SEO_SEED["/team/coaches"].title;
+const DESCRIPTION = SEO_SEED["/team/coaches"].description;
 const KEYWORDS =
   "Seattle Synchro coaches, artistic swimming coaches, synchronized swimming instructors, swim coaches Seattle, swim team coaching staff, professional swim coaches";
 
@@ -36,7 +36,7 @@ const SCHEMA_JSONLD = JSON.stringify({
 export const Route = createFileRoute("/_public/team/coaches")({
   loader: ({ context: { queryClient } }) =>
     queryClient.ensureQueryData(publicCoachesQueryOptions),
-  head: ({ loaderData }) => ({
+  head: ({ loaderData, match }) => withSeo(match, "/team/coaches", {
     meta: [
       { title: TITLE },
       { name: "description", content: DESCRIPTION },

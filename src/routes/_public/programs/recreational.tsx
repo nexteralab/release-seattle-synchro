@@ -4,13 +4,13 @@ import { usePageDraft } from "#/features/site-blocks/preview";
 import type { PageBlock } from "#/lib/page-blocks";
 import { createFileRoute } from "@tanstack/react-router";
 import { faqJsonLd } from "#/lib/seo";
+import { SEO_SEED, withSeo } from "#/lib/page-seo";
 
 const SITE_URL = "https://seattlesynchro.com";
 const PAGE_URL = `${SITE_URL}/programs/recreational`;
-const OG_IMAGE = `${SITE_URL}/images/recreational_hero.png`;
-const TITLE = "Recreational Artistic Swimming | Seattle Synchro";
-const DESCRIPTION =
-  "Build technique, fitness and friendships in our recreational artistic swimming program. Designed for swimmers who love the sport and want a balanced training schedule.";
+const OG_IMAGE = `${SITE_URL}${SEO_SEED["/programs/recreational"].image}`;
+const TITLE = SEO_SEED["/programs/recreational"].title;
+const DESCRIPTION = SEO_SEED["/programs/recreational"].description;
 const KEYWORDS =
   "recreational swimming, artistic swimming for fun, synchronized swimming class, Seattle swim community, balanced swim training, Bellevue WA, swim fitness";
 
@@ -40,7 +40,7 @@ function faqItems(blocks: PageBlock[] | undefined) {
 }
 
 export const Route = createFileRoute("/_public/programs/recreational")({
-  head: ({ loaderData }) => ({
+  head: ({ loaderData, match }) => withSeo(match, "/programs/recreational", {
     meta: [
       { title: TITLE },
       { name: "description", content: DESCRIPTION },

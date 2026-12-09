@@ -2,13 +2,13 @@ import { PageBlocks } from "#/features/site-blocks/page-blocks";
 import { loadPageBlocks } from "#/features/site-blocks/designs";
 import { usePageDraft } from "#/features/site-blocks/preview";
 import { createFileRoute } from "@tanstack/react-router";
+import { SEO_SEED, withSeo } from "#/lib/page-seo";
 
 const SITE_URL = "https://seattlesynchro.com";
 const PAGE_URL = `${SITE_URL}/programs/shows`;
-const OG_IMAGE = `${SITE_URL}/images/shows_hero.jpg`;
-const TITLE = "Artistic Swimming Shows | Seattle Synchro";
-const DESCRIPTION =
-  "Watch Seattle Synchro's artistic swimming performances and exhibitions. Choreographed routines that combine athleticism, music and storytelling for the Pacific Northwest community.";
+const OG_IMAGE = `${SITE_URL}${SEO_SEED["/programs/shows"].image}`;
+const TITLE = SEO_SEED["/programs/shows"].title;
+const DESCRIPTION = SEO_SEED["/programs/shows"].description;
 const KEYWORDS =
   "artistic swimming shows, synchronized swimming performance, Seattle swim exhibition, choreographed routines, water performance, Pacific Northwest, Seattle Synchro shows";
 
@@ -31,7 +31,7 @@ const SCHEMA_JSONLD = JSON.stringify({
 });
 
 export const Route = createFileRoute("/_public/programs/shows")({
-  head: () => ({
+  head: ({ match }) => withSeo(match, "/programs/shows", {
     meta: [
       { title: TITLE },
       { name: "description", content: DESCRIPTION },

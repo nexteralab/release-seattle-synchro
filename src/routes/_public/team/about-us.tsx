@@ -1,12 +1,12 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { AboutUsPage } from '#/features/team/about-us/AboutUsPage'
+import { SEO_SEED, withSeo } from '#/lib/page-seo'
 
 const SITE_URL = 'https://seattlesynchro.com'
 const PAGE_URL = `${SITE_URL}/team/about-us`
-const OG_IMAGE = `${SITE_URL}/images/about_us_hero.webp`
-const TITLE = 'About Us | Seattle Synchro'
-const DESCRIPTION =
-  'Learn about Seattle Synchro — the Pacific Northwest\'s premier artistic swimming team. Our story, mission and the values that drive our athletes and community since 2001.'
+const OG_IMAGE = `${SITE_URL}${SEO_SEED['/team/about-us'].image}`
+const TITLE = SEO_SEED['/team/about-us'].title
+const DESCRIPTION = SEO_SEED['/team/about-us'].description
 const KEYWORDS =
   'about Seattle Synchro, artistic swimming team history, synchronized swimming Seattle, swim team mission, swim club Pacific Northwest, Seattle Synchro values'
 
@@ -35,7 +35,7 @@ const SCHEMA_JSONLD = JSON.stringify({
 })
 
 export const Route = createFileRoute('/_public/team/about-us')({
-  head: () => ({
+  head: ({ match }) => withSeo(match, '/team/about-us', {
     meta: [
       { title: TITLE },
       { name: 'description', content: DESCRIPTION },

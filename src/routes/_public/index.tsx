@@ -3,13 +3,13 @@ import { PageBlocks } from "#/features/site-blocks/page-blocks";
 import { getPageBlocks } from "#/features/site-blocks/page-blocks.service";
 import { usePageDraft } from "#/features/site-blocks/preview";
 import { defaultBlocks } from "#/lib/page-blocks";
+import { SEO_SEED, withSeo } from "#/lib/page-seo";
 
 const SITE_URL = "https://seattlesynchro.com";
 const HOME_URL = `${SITE_URL}`;
-const OG_IMAGE = `${SITE_URL}/images/header.png`;
-const TITLE = "Seattle Synchro | Premier Artistic Swimming Team";
-const DESCRIPTION =
-  "Seattle Synchro is the Pacific Northwest's premier artistic swimming team. Competitive, recreational, beginner and summer camp programs in Washington since 2001.";
+const OG_IMAGE = `${SITE_URL}${SEO_SEED["/"].image}`;
+const TITLE = SEO_SEED["/"].title;
+const DESCRIPTION = SEO_SEED["/"].description;
 const KEYWORDS =
   "artistic swimming, synchronized swimming, Seattle, Bellevue, Pacific Northwest, Washington, swim team, competitive swimming, kids swimming, summer camp, water sports";
 
@@ -37,7 +37,7 @@ const ORGANIZATION_JSONLD = JSON.stringify({
 });
 
 export const Route = createFileRoute("/_public/")({
-  head: () => ({
+  head: ({ match }) => withSeo(match, "/", {
     meta: [
       { title: TITLE },
       { name: "description", content: DESCRIPTION },

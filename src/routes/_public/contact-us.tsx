@@ -1,12 +1,12 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { ContactPage } from '#/features/contact-us'
+import { SEO_SEED, withSeo } from '#/lib/page-seo'
 
 const SITE_URL = 'https://seattlesynchro.com'
 const PAGE_URL = `${SITE_URL}/contact-us`
-const OG_IMAGE = `${SITE_URL}/images/contact-us.jpg`
-const TITLE = 'Contact Us | Seattle Synchro'
-const DESCRIPTION =
-  'Get in touch with Seattle Synchro. Reach out about programs, registration, fundraising, or partnership opportunities — we typically reply within one business day.'
+const OG_IMAGE = `${SITE_URL}${SEO_SEED['/contact-us'].image}`
+const TITLE = SEO_SEED['/contact-us'].title
+const DESCRIPTION = SEO_SEED['/contact-us'].description
 const KEYWORDS =
   'contact Seattle Synchro, artistic swimming Seattle, synchronized swimming contact, Seattle swim team contact, Bellevue swim program inquiry'
 
@@ -36,7 +36,7 @@ const SCHEMA_JSONLD = JSON.stringify({
 })
 
 export const Route = createFileRoute('/_public/contact-us')({
-  head: () => ({
+  head: ({ match }) => withSeo(match, '/contact-us', {
     meta: [
       { title: TITLE },
       { name: 'description', content: DESCRIPTION },

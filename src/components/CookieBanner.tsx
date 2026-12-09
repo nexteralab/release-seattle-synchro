@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import { Cookie } from 'lucide-react'
 import { useCookieConsent } from '#/hooks/use-cookie-consent'
@@ -5,10 +6,13 @@ import { isPreview } from '#/features/site-blocks/preview'
 
 export function CookieBanner() {
   const { consent, accept, decline } = useCookieConsent()
+  // Se lee después de hidratar: en el servidor no hay URL de vista previa (evita hydration mismatch).
+  const [preview, setPreview] = useState(false)
+  useEffect(() => setPreview(isPreview()), [])
 
   return (
     <AnimatePresence>
-      {consent === 'pending' && !isPreview() && (
+      {consent === 'pending' && !preview && (
         <motion.div
           initial={{ y: 100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}

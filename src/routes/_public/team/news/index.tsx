@@ -1,13 +1,13 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { NewsListPage } from '#/features/team/news/NewsListPage'
 import { publishedNewsQueryOptions } from '#/features/team/news/hooks/use-news-posts'
+import { SEO_SEED, withSeo } from '#/lib/page-seo'
 
 const SITE_URL = 'https://seattlesynchro.com'
 const PAGE_URL = `${SITE_URL}/team/news`
-const OG_IMAGE = `${SITE_URL}/images/header.png`
-const TITLE = 'News & Announcements | Seattle Synchro'
-const DESCRIPTION =
-  'Latest news, results and announcements from Seattle Synchro — competition recaps, team updates and program highlights from the Pacific Northwest.'
+const OG_IMAGE = `${SITE_URL}${SEO_SEED['/team/news'].image}`
+const TITLE = SEO_SEED['/team/news'].title
+const DESCRIPTION = SEO_SEED['/team/news'].description
 const KEYWORDS =
   'Seattle Synchro news, swim team announcements, competition recaps, artistic swimming results, synchronized swimming news, swim updates, Pacific Northwest swimming'
 
@@ -31,7 +31,7 @@ const SCHEMA_JSONLD = JSON.stringify({
 export const Route = createFileRoute('/_public/team/news/')({
   loader: ({ context: { queryClient } }) =>
     queryClient.ensureQueryData(publishedNewsQueryOptions),
-  head: () => ({
+  head: ({ match }) => withSeo(match, '/team/news', {
     meta: [
       { title: TITLE },
       { name: 'description', content: DESCRIPTION },

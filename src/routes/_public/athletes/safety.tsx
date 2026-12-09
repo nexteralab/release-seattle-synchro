@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SafetyPage } from "#/features/athletes/safety/SafetyPage";
+import { SEO_SEED, withSeo } from "#/lib/page-seo";
 
 const SITE_URL = "https://seattlesynchro.com";
 const PAGE_URL = `${SITE_URL}/athletes/safety`;
-const OG_IMAGE = `${SITE_URL}/images/header.png`;
-const TITLE = "Athlete Safety | Seattle Synchro";
-const DESCRIPTION =
-  "How Seattle Synchro keeps athletes safe — SafeSport policies, training environment standards, abuse prevention and reporting resources for swimmers, parents and coaches.";
+const OG_IMAGE = `${SITE_URL}${SEO_SEED["/athletes/safety"].image}`;
+const TITLE = SEO_SEED["/athletes/safety"].title;
+const DESCRIPTION = SEO_SEED["/athletes/safety"].description;
 const KEYWORDS =
   "athlete safety, SafeSport, abuse prevention, swim safety policies, child athlete protection, reporting resources, Seattle Synchro safety, training standards";
 
@@ -33,7 +33,7 @@ const SCHEMA_JSONLD = JSON.stringify({
 });
 
 export const Route = createFileRoute("/_public/athletes/safety")({
-  head: () => ({
+  head: ({ match }) => withSeo(match, "/athletes/safety", {
     meta: [
       { title: TITLE },
       { name: "description", content: DESCRIPTION },

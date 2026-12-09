@@ -2,13 +2,13 @@ import { createFileRoute } from '@tanstack/react-router'
 import { loadPageBlocks } from '#/features/site-blocks/designs'
 import { PageBlocks } from '#/features/site-blocks/page-blocks'
 import { usePageDraft } from '#/features/site-blocks/preview'
+import { SEO_SEED, withSeo } from '#/lib/page-seo'
 
 const SITE_URL = 'https://seattlesynchro.com'
 const PAGE_URL = `${SITE_URL}/programs/elite-clinic`
-const OG_IMAGE = `${SITE_URL}/images/header.png`
-const TITLE = 'International Elite Clinic 2026 | Seattle Synchro'
-const DESCRIPTION =
-  'International artistic swimming Elite Clinic July 27–30, 2026 in Bellevue, WA. Led by top-level coaches — Tammy Mcgregor, Paula Klamburg and more. Limited spots. Early-bird discounts available.'
+const OG_IMAGE = `${SITE_URL}${SEO_SEED['/programs/elite-clinic'].image}`
+const TITLE = SEO_SEED['/programs/elite-clinic'].title
+const DESCRIPTION = SEO_SEED['/programs/elite-clinic'].description
 const KEYWORDS =
   'elite clinic, artistic swimming, synchronized swimming clinic 2026, advanced swim training, Tammy Mcgregor, Paula Klamburg, Newport Hills, Bellevue WA, Seattle Synchro'
 
@@ -60,7 +60,7 @@ const SCHEMA_JSONLD = JSON.stringify({
 export const Route = createFileRoute('/_public/programs/elite-clinic')({
   // Secciones de Admin › Pages (sin editar = lo publicado en config['elite-clinic']).
   loader: () => loadPageBlocks('/programs/elite-clinic'),
-  head: () => ({
+  head: ({ match }) => withSeo(match, '/programs/elite-clinic', {
     meta: [
       { title: TITLE },
       { name: 'description', content: DESCRIPTION },

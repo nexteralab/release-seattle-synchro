@@ -5,6 +5,7 @@ import { loadPageBlocks } from '#/features/site-blocks/designs'
 import { usePageDraft } from '#/features/site-blocks/preview'
 import type { BuilderPath } from '#/lib/page-blocks'
 import { faqJsonLd } from '#/lib/seo'
+import { SEO_SEED, withSeo } from '#/lib/page-seo'
 
 const SITE_URL = 'https://seattlesynchro.com'
 
@@ -22,7 +23,7 @@ export const Route = createFileRoute('/_public/programs/summer-camp/$id')({
     if (!location) throw notFound()
     return loadPageBlocks(`/programs/summer-camp/${location.slug}` as BuilderPath)
   },
-  head: ({ loaderData, params }) => {
+  head: ({ loaderData, params, match }) => {
     const loc = getLocation(params.id)
     if (!loc || !loaderData) return {}
     // FAQ del JSON-LD = las preguntas visibles (bloques campCityFaq no ocultos).
@@ -30,8 +31,8 @@ export const Route = createFileRoute('/_public/programs/summer-camp/$id')({
       (b.type as string) === 'campCityFaq' && !b.hidden ? (b.props.items as { q: string; a: string }[]) : [],
     )
     const url = `${SITE_URL}/programs/summer-camp/${loc.slug}`
-    const title = `${loc.metaTitle} | Seattle Synchro`
-    const description = loc.heroSubtitle
+    const path = `/programs/summer-camp/${loc.slug}`
+    const { title, description } = SEO_SEED[path]
     // Datos estructurados: le dicen a Google qué es, dónde queda y sus coordenadas
     // (señal local para búsquedas "near me").
     const jsonLd = {
@@ -55,7 +56,7 @@ export const Route = createFileRoute('/_public/programs/summer-camp/$id')({
         geo: { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lng },
       })),
     }
-    return {
+    return withSeo(match, path, {
       meta: [
         { title },
         { name: 'description', content: description },
@@ -71,7 +72,7 @@ export const Route = createFileRoute('/_public/programs/summer-camp/$id')({
         { type: 'application/ld+json', children: JSON.stringify(jsonLd) },
         ...(faqs.length ? [faqJsonLd(faqs.map((f) => ({ question: f.q, answer: f.a })))] : []),
       ],
-    }
+    })
   },
   component: RouteComponent,
 })

@@ -509,7 +509,7 @@ function ImageInput({ value, onChange, disabled, aspect, title, upload, bucket }
   )
 }
 
-function Counter({ n, max }: { n: number; max: number }) {
+export function Counter({ n, max }: { n: number; max: number }) {
   return (
     <span className={cn('text-xs tabular-nums', n > max ? 'font-medium text-destructive' : n > max * 0.9 ? 'text-amber-600' : 'text-muted-foreground')}>
       {n}/{max}
@@ -591,7 +591,7 @@ function SharingFields({ control, disabled, upload, bucket }: { control: Control
 }
 
 /** Aproximación de un resultado de Google. */
-function GooglePreview({ title, description, path }: { title: string; description: string; path: string }) {
+export function GooglePreview({ title, description, path }: { title: string; description: string; path: string }) {
   return (
     <div className="min-w-0 overflow-hidden rounded-md border border-border bg-white p-4 text-left font-[arial,sans-serif]">
       <p className="mb-2 text-[11px] font-medium tracking-wide text-neutral-500 uppercase">Google preview</p>

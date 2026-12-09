@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { KnoxingPage } from "#/features/athletes/knoxing/KnoxingPage";
+import { SEO_SEED, withSeo } from "#/lib/page-seo";
 
 const SITE_URL = "https://seattlesynchro.com";
 const PAGE_URL = `${SITE_URL}/athletes/knoxing`;
-const OG_IMAGE = `${SITE_URL}/images/header.png`;
-const TITLE = "Knoxing — Hair Gel Guide | Seattle Synchro";
-const DESCRIPTION =
-  "Step-by-step guide to gelling (knoxing) hair for an artistic swimming meet. Supplies, technique and tips to keep your bun rock-solid from warm-up to the final bow.";
+const OG_IMAGE = `${SITE_URL}${SEO_SEED["/athletes/knoxing"].image}`;
+const TITLE = SEO_SEED["/athletes/knoxing"].title;
+const DESCRIPTION = SEO_SEED["/athletes/knoxing"].description;
 const KEYWORDS =
   "knoxing, hair gel artistic swimming, synchronized swimming bun, hair preparation swim meet, swimming hair tutorial, knox gelatine, swim bun guide";
 
@@ -50,7 +50,7 @@ const HOWTO_JSONLD = JSON.stringify({
 });
 
 export const Route = createFileRoute("/_public/athletes/knoxing")({
-  head: () => ({
+  head: ({ match }) => withSeo(match, "/athletes/knoxing", {
     meta: [
       { title: TITLE },
       { name: "description", content: DESCRIPTION },

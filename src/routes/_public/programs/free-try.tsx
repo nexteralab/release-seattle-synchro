@@ -5,13 +5,13 @@ import { usePageDraft } from '#/features/site-blocks/preview'
 import type { PageBlock } from '#/lib/page-blocks'
 import type { FreeTryBlockProps } from '#/lib/page-blocks/programs/free-try'
 import { faqJsonLd } from '#/lib/seo'
+import { SEO_SEED, withSeo } from '#/lib/page-seo'
 
 const SITE_URL = 'https://seattlesynchro.com'
 const PAGE_URL = `${SITE_URL}/programs/free-try`
-const OG_IMAGE = `${SITE_URL}/images/image_free_try.png`
-const TITLE = 'Free Artistic Swimming Trial 2026 | Seattle Synchro'
-const DESCRIPTION =
-  'Try artistic swimming for free in Bellevue, WA. Saturday June 7, 2026, 11:30am at Newport Hills Swim & Tennis Club. Ages 7–11. Limited spots — register now.'
+const OG_IMAGE = `${SITE_URL}${SEO_SEED['/programs/free-try'].image}`
+const TITLE = SEO_SEED['/programs/free-try'].title
+const DESCRIPTION = SEO_SEED['/programs/free-try'].description
 const EVENT_DATE = '2026-06-07T11:30:00-07:00'
 const EVENT_END = '2026-06-07T12:00:00-07:00'
 
@@ -66,7 +66,7 @@ function faqOf(blocks: PageBlock[] | undefined) {
 export const Route = createFileRoute('/_public/programs/free-try')({
   // Secciones de Admin › Pages (sin editar = lo publicado en config['free-try']).
   loader: () => loadPageBlocks('/programs/free-try'),
-  head: ({ loaderData }) => ({
+  head: ({ loaderData, match }) => withSeo(match, '/programs/free-try', {
     meta: [
       { title: TITLE },
       { name: 'description', content: DESCRIPTION },
