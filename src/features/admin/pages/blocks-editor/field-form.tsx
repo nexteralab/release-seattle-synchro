@@ -45,6 +45,8 @@ function Field({ schema, value, onChange, path, ctx }: { schema: z.ZodType; valu
         return <Textarea id={id} rows={3} value={str} disabled={ctx.disabled} onChange={(e) => onChange(e.target.value)} />
       case 'title':
         return <Textarea id={id} rows={2} value={str} disabled={ctx.disabled} onChange={(e) => onChange(e.target.value)} className="font-semibold" />
+      case 'date':
+        return <Input id={id} type="date" value={str} disabled={ctx.disabled} onChange={(e) => onChange(e.target.value)} className="w-44" />
       case 'number':
         return <Input id={id} type="number" value={typeof value === 'number' ? value : 0} disabled={ctx.disabled} onChange={(e) => onChange(Number(e.target.value))} className="w-32" />
       case 'toggle':

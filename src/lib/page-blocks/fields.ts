@@ -3,7 +3,7 @@ import { z } from 'zod'
 // Campos del constructor de páginas (Admin › Pages › Edit page). Mismo patrón que bison / Cleaning Paradise.
 // Page builder fields. Each block's props are a zod object whose fields carry
 // `.meta({ kind, label })`: the server validates with it and the editor draws its form from it (admin/pages/blocks-editor/field-form.tsx).
-export type FieldKind = 'text' | 'textarea' | 'title' | 'image' | 'link' | 'list' | 'select' | 'toggle' | 'number' | 'group'
+export type FieldKind = 'text' | 'textarea' | 'title' | 'image' | 'link' | 'list' | 'select' | 'toggle' | 'number' | 'group' | 'date'
 export interface FieldMeta {
   kind: FieldKind
   label: string
@@ -54,6 +54,9 @@ export const F = {
   /** Grupo de campos (ej. los datos de un equipo): se edita como una caja con sus campos. */
   group: <S extends z.ZodRawShape>(label: string, shape: S, help?: string) => z.object(shape).meta(meta({ kind: 'group', label, help })),
   toggle: (label: string, help?: string) => z.boolean().meta(meta({ kind: 'toggle', label, help })),
+  /** Fecha AAAA-MM-DD; vacío = sin fecha. */
+  date: (label: string, help?: string) =>
+    z.union([z.literal(''), z.iso.date('Pick a date')]).meta(meta({ kind: 'date', label, help })),
   number: (label: string, min: number, max: number, help?: string) => z.number().int().min(min).max(max).meta(meta({ kind: 'number', label, help })),
 }
 

@@ -79,7 +79,7 @@ Hero, email, teléfono, horario y título del formulario. Fijo: los asuntos del 
 ### Piezas globales — todo ❌
 - **Menú:** 4 menús desplegables con textos e imágenes.
 - **Footer:** frase, redes sociales, links, teléfono, horario, copyright.
-- **Modal de anuncio:** "Recreational Programs". Aparece en todas las rutas, incluido `/app`.
+- **Aviso emergente:** ✅ Admin › Pop-up (contenido, imagen, botón, páginas, fechas, retraso, frecuencia, "mostrar de nuevo").
 - **Banner de cookies.**
 - **SEO de cada página:** title, description, OG y JSON-LD. Solo es editable en blog y news.
 

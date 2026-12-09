@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import type { LucideIcon } from 'lucide-react'
-import { LayoutDashboard, FileText, Newspaper, Users, LogOut, Mail, Home, Shield, ChartLine, HandHeart, LayoutTemplate } from 'lucide-react'
+import { LayoutDashboard, FileText, Newspaper, Users, LogOut, Mail, Home, Shield, ChartLine, HandHeart, LayoutTemplate, Megaphone } from 'lucide-react'
 import { useAdminAuth } from '#/features/admin/auth/use-admin-auth'
 import {
   Sidebar,
@@ -20,6 +20,7 @@ import logo from '/images/logo_white.png'
 const navItems = [
   { label: 'Dashboard', icon: LayoutDashboard, to: '/app', exact: true },
   { label: 'Pages', icon: LayoutTemplate, to: '/app/pages', exact: false },
+  { label: 'Pop-up', icon: Megaphone, to: '/app/announcement', exact: false },
   { label: 'Blogs', icon: FileText, to: '/app/blogs', exact: false },
   { label: 'News', icon: Newspaper, to: '/app/news', exact: false },
   { label: 'Coaches', icon: Users, to: '/app/coaches', exact: false },

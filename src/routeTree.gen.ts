@@ -39,6 +39,7 @@ import { Route as AppNewsIndexRouteImport } from './routes/app/news/index'
 import { Route as AppCoachesIndexRouteImport } from './routes/app/coaches.index'
 import { Route as AppBoosterIndexRouteImport } from './routes/app/booster/index'
 import { Route as AppBlogsIndexRouteImport } from './routes/app/blogs.index'
+import { Route as AppAnnouncementIndexRouteImport } from './routes/app/announcement/index'
 import { Route as AppAnalyticsIndexRouteImport } from './routes/app/analytics/index'
 import { Route as PublicProgramsIndexRouteImport } from './routes/_public/programs/index'
 import { Route as PublicBoosterIndexRouteImport } from './routes/_public/booster/index'
@@ -229,6 +230,11 @@ const AppBlogsIndexRoute = AppBlogsIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AppBlogsRoute,
+} as any)
+const AppAnnouncementIndexRoute = AppAnnouncementIndexRouteImport.update({
+  id: '/announcement/',
+  path: '/announcement/',
+  getParentRoute: () => AppRouteRoute,
 } as any)
 const AppAnalyticsIndexRoute = AppAnalyticsIndexRouteImport.update({
   id: '/analytics/',
@@ -501,6 +507,7 @@ export interface FileRoutesByFullPath {
   '/booster/': typeof PublicBoosterIndexRoute
   '/programs/': typeof PublicProgramsIndexRoute
   '/app/analytics/': typeof AppAnalyticsIndexRoute
+  '/app/announcement/': typeof AppAnnouncementIndexRoute
   '/app/blogs/': typeof AppBlogsIndexRoute
   '/app/booster/': typeof AppBoosterIndexRoute
   '/app/coaches/': typeof AppCoachesIndexRoute
@@ -567,6 +574,7 @@ export interface FileRoutesByTo {
   '/booster': typeof PublicBoosterIndexRoute
   '/programs': typeof PublicProgramsIndexRoute
   '/app/analytics': typeof AppAnalyticsIndexRoute
+  '/app/announcement': typeof AppAnnouncementIndexRoute
   '/app/blogs': typeof AppBlogsIndexRoute
   '/app/booster': typeof AppBoosterIndexRoute
   '/app/coaches': typeof AppCoachesIndexRoute
@@ -641,6 +649,7 @@ export interface FileRoutesById {
   '/_public/booster/': typeof PublicBoosterIndexRoute
   '/_public/programs/': typeof PublicProgramsIndexRoute
   '/app/analytics/': typeof AppAnalyticsIndexRoute
+  '/app/announcement/': typeof AppAnnouncementIndexRoute
   '/app/blogs/': typeof AppBlogsIndexRoute
   '/app/booster/': typeof AppBoosterIndexRoute
   '/app/coaches/': typeof AppCoachesIndexRoute
@@ -715,6 +724,7 @@ export interface FileRouteTypes {
     | '/booster/'
     | '/programs/'
     | '/app/analytics/'
+    | '/app/announcement/'
     | '/app/blogs/'
     | '/app/booster/'
     | '/app/coaches/'
@@ -781,6 +791,7 @@ export interface FileRouteTypes {
     | '/booster'
     | '/programs'
     | '/app/analytics'
+    | '/app/announcement'
     | '/app/blogs'
     | '/app/booster'
     | '/app/coaches'
@@ -854,6 +865,7 @@ export interface FileRouteTypes {
     | '/_public/booster/'
     | '/_public/programs/'
     | '/app/analytics/'
+    | '/app/announcement/'
     | '/app/blogs/'
     | '/app/booster/'
     | '/app/coaches/'
@@ -1100,6 +1112,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/app/blogs/'
       preLoaderRoute: typeof AppBlogsIndexRouteImport
       parentRoute: typeof AppBlogsRoute
+    }
+    '/app/announcement/': {
+      id: '/app/announcement/'
+      path: '/announcement'
+      fullPath: '/app/announcement/'
+      preLoaderRoute: typeof AppAnnouncementIndexRouteImport
+      parentRoute: typeof AppRouteRoute
     }
     '/app/analytics/': {
       id: '/app/analytics/'
@@ -1483,6 +1502,7 @@ interface AppRouteRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
   AppPagesEditRoute: typeof AppPagesEditRoute
   AppAnalyticsIndexRoute: typeof AppAnalyticsIndexRoute
+  AppAnnouncementIndexRoute: typeof AppAnnouncementIndexRoute
   AppBoosterIndexRoute: typeof AppBoosterIndexRoute
   AppPagesIndexRoute: typeof AppPagesIndexRoute
   AppUsersIndexRoute: typeof AppUsersIndexRoute
@@ -1497,6 +1517,7 @@ const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppIndexRoute: AppIndexRoute,
   AppPagesEditRoute: AppPagesEditRoute,
   AppAnalyticsIndexRoute: AppAnalyticsIndexRoute,
+  AppAnnouncementIndexRoute: AppAnnouncementIndexRoute,
   AppBoosterIndexRoute: AppBoosterIndexRoute,
   AppPagesIndexRoute: AppPagesIndexRoute,
   AppUsersIndexRoute: AppUsersIndexRoute,
