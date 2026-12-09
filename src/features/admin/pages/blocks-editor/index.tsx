@@ -4,6 +4,7 @@ import { Loader2, Plus, RotateCcw } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { toast } from 'sonner'
 import { Button } from '#/components/ui/button'
+import { useConfirm } from '#/components/confirm-dialog'
 import { publishDraft } from '#/features/site-blocks/preview'
 import { savePageBlocks } from '#/features/site-blocks/page-blocks.service'
 import { blockWithDefaults, newBlockId, pageBlocksInput, type BlockType, type BuilderPath, type PageBlock } from '#/lib/page-blocks'
@@ -46,7 +47,8 @@ export function SectionsEditor({ path, saved, design, onFocus }: { path: Builder
   }, [blocks, path])
   useEffect(() => onFocus(open), [open]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  useBlocker({ shouldBlockFn: () => dirty && !window.confirm('You have unsaved changes to this page. Leave anyway?'), enableBeforeUnload: () => dirty })
+  const [confirmDialog, confirm] = useConfirm()
+  useBlocker({ shouldBlockFn: async () => dirty && !(await confirm({ title: 'Leave without saving?', description: 'You have unsaved changes to this page. They will be lost.', confirmLabel: 'Leave', cancelLabel: 'Stay', destructive: true })), enableBeforeUnload: () => dirty })
 
   const check = useMemo(() => pageBlocksInput.safeParse({ blocks }), [blocks])
   const issues = check.success ? [] : check.error.issues
@@ -101,9 +103,10 @@ export function SectionsEditor({ path, saved, design, onFocus }: { path: Builder
             variant="outline"
             size="sm"
             disabled={disabled}
-            onClick={() => {
+            onClick={async () => {
               // No es destructivo: nada se publica hasta Save.
-              if (window.confirm('Replace every section with the original design? Nothing is published until you save.')) (setBlocks(structuredClone(design)), setOpen(null))
+              if (await confirm({ title: 'Reset to the original design?', description: 'Every section is replaced with the original design. Nothing is published until you save.', confirmLabel: 'Reset' }))
+                (setBlocks(structuredClone(design)), setOpen(null))
             }}
           >
             <RotateCcw /> Reset to design
@@ -130,13 +133,17 @@ export function SectionsEditor({ path, saved, design, onFocus }: { path: Builder
               onChange={(nb) => update(i, nb)}
               onMove={(d) => move(i, d)}
               onDuplicate={() => setBlocks((bs) => [...bs.slice(0, i + 1), { ...structuredClone(b), id: newBlockId() }, ...bs.slice(i + 1)])}
-              onRemove={() => window.confirm('Remove this section? Nothing is published until you save.') && setBlocks((bs) => bs.filter((x) => x.id !== b.id))}
+              onRemove={async () => {
+                const ok = await confirm({ title: 'Remove this section?', description: 'Nothing is published until you save.', confirmLabel: 'Remove', destructive: true })
+                if (ok) setBlocks((bs) => bs.filter((x) => x.id !== b.id))
+              }}
             />
             <AddHere at={i + 1} />
           </div>
         ))}
       </div>
       <AddBlockDialog open={insertAt !== null} onOpenChange={(o) => !o && setInsertAt(null)} onPick={insert} />
+      {confirmDialog}
     </div>
   )
 }

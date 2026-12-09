@@ -7,6 +7,7 @@ import { ImageIcon, Trash2, Upload, X } from 'lucide-react'
 import { useBlocker } from '@tanstack/react-router'
 import { Badge } from '#/components/ui/badge'
 import { Button } from '#/components/ui/button'
+import { useConfirm } from '#/components/confirm-dialog'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#/components/ui/card'
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '#/components/ui/form'
 import { Input } from '#/components/ui/input'
@@ -150,8 +151,9 @@ export function ArticleEditor<T extends ArticleRow>({ kind, item, pending, save,
   }, [title, slugTouched]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Avisar antes de salir con cambios sin guardar.
+  const [confirmDialog, confirm] = useConfirm()
   useBlocker({
-    shouldBlockFn: () => form.formState.isDirty && !leaving.current && !window.confirm('You have unsaved changes. Leave anyway?'),
+    shouldBlockFn: async () => form.formState.isDirty && !leaving.current && !(await confirm({ title: 'Leave without saving?', description: 'You have unsaved changes. They will be lost.', confirmLabel: 'Leave', cancelLabel: 'Stay', destructive: true })),
     enableBeforeUnload: () => dirty && !leaving.current,
   })
 
@@ -203,6 +205,7 @@ export function ArticleEditor<T extends ArticleRow>({ kind, item, pending, save,
 
   return (
     <Form {...form}>
+      {confirmDialog}
       <div className="peer-[.header-fixed]/header:mt-16 flex flex-col">
         {/* Header pegado bajo la barra del admin; el scroll es el de la página (uno solo) */}
         <div className="sticky top-16 z-20 flex items-center gap-3 px-6 py-3 border-b border-border bg-background">
